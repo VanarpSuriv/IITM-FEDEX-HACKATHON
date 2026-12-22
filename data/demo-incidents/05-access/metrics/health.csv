@@ -1,0 +1,3 @@
+timestamp,component,observation
+2026-12-14T09:54:00Z,label_service,baseline normal
+2026-12-14T10:04:00Z,label_service,authorization failed for shipment requests

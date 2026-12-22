@@ -1,0 +1,7 @@
+services:
+  relay:
+    environment:
+      PROVIDER: openai
+      MODEL: qwen3.5:4b
+      OPENAI_BASE_URL: http://host.docker.internal:11434/v1
+      OPENAI_API_KEY: ""

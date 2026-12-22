@@ -1,0 +1,2 @@
+2026-12-14T09:55:00Z component=tracking_api INFO previous cycle completed
+2026-12-14T10:02:00Z component=tracking_api ERROR HTTP 429 request throttled by endpoint

@@ -1,0 +1,10 @@
+[
+  {
+    "from": "order_ingestion",
+    "to": "fulfillment_view"
+  },
+  {
+    "from": "fulfillment_view",
+    "to": "operations_portal"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "timestamp": "2026-12-14T10:03:00Z",
+    "component": "route_sync",
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-12-14T10:12:00Z",
+    "component": "route_index",
+    "status": "success"
+  }
+]

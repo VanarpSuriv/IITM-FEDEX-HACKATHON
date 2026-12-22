@@ -1,0 +1,6 @@
+{
+  "name": "Label service access denied",
+  "signal": "Shipment labels missing at dispatch",
+  "component": "dispatch_queue",
+  "timestamp": "2026-12-14T10:15:00Z"
+}

@@ -1,0 +1,2 @@
+component: order_ingestion
+setting: scheduler paused

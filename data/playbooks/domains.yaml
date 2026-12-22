@@ -1,0 +1,72 @@
+- id: data_pipeline
+  description: An upstream execution or scheduling interruption stopped delivery
+  match: 'scheduler|pipeline|ingestion|extract|batch|worker|dag|job|freshness|partition|stale|queue|backlog|task'
+  mechanism: 'paused|disabled|missed schedule|queue full|deadlock|exhausted|no workers|no slots|stalled|worker lost|out of memory|upstream failed|no input'
+  counter: 'scheduler healthy|workers available|pipeline completed'
+  sources: [runs, metrics, configuration, changes, dependencies, logs]
+  change: Restore the last healthy scheduling and worker settings, then reconcile missed runs.
+  risk: Replaying a batch can create duplicates. Check idempotency and available capacity.
+- id: schema_contract
+  description: Producer and consumer data contracts diverged
+  match: 'schema|contract|column|field|type mismatch|nullable|renamed|incompatible'
+  mechanism: 'missing (field|column)|removed|renamed|incompatible|type mismatch|unknown (column|field)|changed type|field definitions changed|expected .+ got|contract violation'
+  counter: 'schema unchanged|schema valid|contract passed|backward compatible'
+  sources: [schema, changes, git, samples, runs, logs]
+  change: Restore a backward-compatible field mapping and verify producer and consumer types.
+  risk: A lossy conversion can silently corrupt downstream aggregates.
+- id: sql_transformation
+  description: A query or transformation failed during compilation or execution
+  match: 'sql|query|transform|join|syntax|identifier|aggregate|division|cast'
+  mechanism: 'syntax|ambiguous|invalid identifier|division by zero|divide by zero|invalid cast|unrecognized name|parse error|invalid query'
+  counter: 'query passed|sql valid|query compiled'
+  sources: [git, changes, runs, schema, logs]
+  change: Correct the failing expression against a known input snapshot and compare row counts.
+  risk: Query semantics may change historical results.
+- id: gcp_service
+  description: A cloud service or regional resource became unavailable
+  match: 'gcp|google cloud|bigquery|dataflow|pub.sub|cloud storage|gcs|cloud run'
+  mechanism: 'degraded|region mismatch|unavailable|quota exceeded|wrong region|outage|service disabled'
+  counter: 'region healthy|service operational|quota normal'
+  sources: [metrics, changes, configuration, logs, metadata]
+  change: Verify regional availability and align resource location and quota with the healthy baseline.
+  risk: Moving traffic can increase cost or violate data residency constraints.
+- id: access_connectivity
+  description: An identity, permission or network path blocked access
+  match: 'permission|access|credential|role|token|iam|auth|403|401|denied|dns|connection|certificate|principal|grant'
+  mechanism: 'denied|forbidden|unauthorized|expired|revoked|removed|missing permission|invalid credential|401|403|refused|unreachable|nxdomain'
+  counter: 'access granted|permissions intact|authentication successful|connection healthy'
+  sources: [changes, configuration, logs, metrics, metadata]
+  change: Compare effective access with the last successful request and restore only the required access path.
+  risk: Excess access can expose restricted resources. Review scope with the owner.
+- id: infrastructure_configuration
+  description: A resource limit or runtime setting disrupted execution
+  match: 'configuration|config|memory|cpu|replica|instance|disk|storage|container|kubernetes|oom|pod|capacity'
+  mechanism: 'exhausted|out of memory|oom|evicted|full|no space|misconfigured|invalid setting|reduced|saturated|crashloop|limit exceeded'
+  counter: 'capacity normal|configuration unchanged|resources healthy|disk healthy'
+  sources: [configuration, metrics, changes, logs, git]
+  change: Restore the verified resource settings from the most recent healthy revision.
+  risk: Capacity adjustments may increase spend or displace another workload.
+- id: api_dependency
+  description: An external endpoint failed or throttled requests
+  match: 'api|endpoint|http|rate.?limit|429|50[0234]|gateway|request|dependency|throttl|latency'
+  mechanism: 'throttl|429|50[0234]|rate.?limit exceeded|timeout|timed out|unavailable|bad gateway'
+  counter: 'endpoint healthy|api healthy|latency normal|no throttling'
+  sources: [metrics, logs, dependencies, configuration, changes]
+  change: Confirm the dependency budget and tune bounded retries, backoff and concurrency in staging.
+  risk: Retries may amplify overload or repeat a non-idempotent request.
+- id: data_quality
+  description: Source records violated quality constraints
+  match: 'quality|null|duplicate|invalid record|unexpected value|malformed|outlier|empty batch|invalid row'
+  mechanism: 'null|duplicate|malformed|unexpected value|outlier|empty batch|invalid record|invalid row'
+  counter: 'quality passed|no duplicates|no nulls|quality healthy'
+  sources: [samples, schema, metrics, runs, logs]
+  change: Isolate the affected batch for review and validate corrected records against the source contract.
+  risk: Quarantine can delay valid records. Reconcile accepted and rejected counts.
+- id: application_code
+  description: A code regression interrupted the application
+  match: 'exception|traceback|stack trace|panic|defect|framework|bug|regression|typeerror|valueerror|nullpointer|crash'
+  mechanism: 'exception|panic|traceback|unhandled|segfault|typeerror|valueerror|nullpointer|regression|crash'
+  counter: 'tests passed|application healthy|no exceptions'
+  sources: [git, changes, logs, metrics, configuration]
+  change: Reproduce the failing code path with a regression test and review the last known good implementation.
+  risk: A code rollback can break compatibility with newer clients.

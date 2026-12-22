@@ -1,0 +1,7 @@
+[
+  {
+    "timestamp": "2026-12-14T09:59:00Z",
+    "component": "parcel_transform",
+    "change": "Schema field parcel_mass_kg renamed to weight_kg"
+  }
+]

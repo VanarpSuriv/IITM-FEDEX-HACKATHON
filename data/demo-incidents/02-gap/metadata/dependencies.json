@@ -1,0 +1,10 @@
+[
+  {
+    "from": "scan_router",
+    "to": "scan_view"
+  },
+  {
+    "from": "scan_view",
+    "to": "operations_portal"
+  }
+]

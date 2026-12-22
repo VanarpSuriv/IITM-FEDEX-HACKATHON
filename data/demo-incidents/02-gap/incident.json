@@ -1,0 +1,6 @@
+{
+  "name": "Intermittent scan latency",
+  "signal": "Scan completion briefly exceeded target",
+  "component": "scan_view",
+  "timestamp": "2026-12-14T10:15:00Z"
+}

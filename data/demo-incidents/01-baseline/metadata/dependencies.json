@@ -1,0 +1,10 @@
+[
+  {
+    "from": "route_sync",
+    "to": "route_index"
+  },
+  {
+    "from": "route_index",
+    "to": "operations_portal"
+  }
+]

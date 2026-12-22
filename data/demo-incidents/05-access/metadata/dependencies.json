@@ -1,0 +1,10 @@
+[
+  {
+    "from": "label_service",
+    "to": "dispatch_queue"
+  },
+  {
+    "from": "dispatch_queue",
+    "to": "operations_portal"
+  }
+]

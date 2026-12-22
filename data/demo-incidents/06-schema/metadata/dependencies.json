@@ -1,0 +1,10 @@
+[
+  {
+    "from": "parcel_transform",
+    "to": "delivery_summary"
+  },
+  {
+    "from": "delivery_summary",
+    "to": "operations_portal"
+  }
+]

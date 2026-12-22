@@ -1,0 +1,2 @@
+2026-12-14T09:55:00Z component=parcel_transform INFO previous cycle completed
+2026-12-14T10:02:00Z component=parcel_transform ERROR contract violation, missing field parcel_mass_kg

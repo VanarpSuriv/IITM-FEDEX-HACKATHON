@@ -1,0 +1,6 @@
+{
+  "component": "parcel_transform",
+  "expected": "parcel_mass_kg",
+  "received": "weight_kg",
+  "validation": "incompatible schema"
+}

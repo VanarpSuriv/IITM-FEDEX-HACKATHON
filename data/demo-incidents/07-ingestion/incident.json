@@ -1,0 +1,6 @@
+{
+  "name": "Order ingestion stalled",
+  "signal": "Order freshness SLA breached on fulfillment dashboard",
+  "component": "fulfillment_view",
+  "timestamp": "2026-12-14T10:15:00Z"
+}

@@ -1,0 +1,205 @@
+[
+  {
+    "bundle": "01-baseline",
+    "started_at": "2026-12-21T14:48:13.601868+00:00",
+    "classification": "false_alarm",
+    "domain": "unknown",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 68,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "02-gap",
+    "started_at": "2026-12-21T14:48:13.734479+00:00",
+    "classification": "inconclusive",
+    "domain": "unknown",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 51,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "03-capacity",
+    "started_at": "2026-12-21T14:48:13.838745+00:00",
+    "classification": "real_incident",
+    "domain": "infrastructure_configuration",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 54,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "04-api",
+    "started_at": "2026-12-21T14:48:13.950989+00:00",
+    "classification": "real_incident",
+    "domain": "api_dependency",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 53,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "05-access",
+    "started_at": "2026-12-21T14:48:14.057827+00:00",
+    "classification": "real_incident",
+    "domain": "access_connectivity",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 55,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "06-schema",
+    "started_at": "2026-12-21T14:48:14.170687+00:00",
+    "classification": "real_incident",
+    "domain": "schema_contract",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 9,
+      "rounds": 2,
+      "duration_ms": 93,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Available sources exhausted",
+      "playbook_version": "496074d7afef"
+    }
+  },
+  {
+    "bundle": "07-ingestion",
+    "started_at": "2026-12-21T14:48:14.320100+00:00",
+    "classification": "real_incident",
+    "domain": "data_pipeline",
+    "usage": {
+      "provider": "mock",
+      "model": "local-rules-v1",
+      "returned_model": null,
+      "prompt_version": "planner-1.0",
+      "temperature": null,
+      "seed": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 7,
+      "rounds": 1,
+      "duration_ms": 50,
+      "external_services": [],
+      "limits": {
+        "seconds": 900.0,
+        "calls": 12,
+        "hypotheses": 4,
+        "rounds": 4,
+        "tokens": 4096
+      },
+      "stop_reason": "Corroborated mechanism",
+      "playbook_version": "496074d7afef"
+    }
+  }
+]

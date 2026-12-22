@@ -1,0 +1,6 @@
+{
+  "name": "Rate limits on tracking API",
+  "signal": "Tracking requests are intermittently unavailable",
+  "component": "tracking_feed",
+  "timestamp": "2026-12-14T10:15:00Z"
+}

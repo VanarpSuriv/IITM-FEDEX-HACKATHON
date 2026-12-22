@@ -1,0 +1,2 @@
+2026-12-14T09:55:00Z component=order_ingestion INFO previous cycle completed
+2026-12-14T10:02:00Z component=order_ingestion ERROR missed schedule, ingestion scheduler paused

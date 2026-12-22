@@ -1,0 +1,6 @@
+{
+  "name": "Duplicate alert on route sync",
+  "signal": "Two delay notifications for the same route",
+  "component": "route_index",
+  "timestamp": "2026-12-14T10:15:00Z"
+}

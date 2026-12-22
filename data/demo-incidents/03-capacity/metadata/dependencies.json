@@ -1,0 +1,10 @@
+[
+  {
+    "from": "manifest_worker",
+    "to": "manifest_index"
+  },
+  {
+    "from": "manifest_index",
+    "to": "operations_portal"
+  }
+]

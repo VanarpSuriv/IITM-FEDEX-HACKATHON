@@ -1,0 +1,7 @@
+[
+  {
+    "timestamp": "2026-12-14T09:59:00Z",
+    "component": "manifest_worker",
+    "change": "Container memory limit reduced from 2 GiB to 256 MiB"
+  }
+]

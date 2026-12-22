@@ -1,0 +1,12 @@
+[
+  {
+    "timestamp": "2026-12-14T10:03:00Z",
+    "component": "order_ingestion",
+    "status": "failed"
+  },
+  {
+    "timestamp": "2026-12-14T10:12:00Z",
+    "component": "fulfillment_view",
+    "status": "blocked"
+  }
+]

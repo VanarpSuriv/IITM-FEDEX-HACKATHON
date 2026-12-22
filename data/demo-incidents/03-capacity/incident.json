@@ -1,0 +1,6 @@
+{
+  "name": "Manifest worker crash",
+  "signal": "Manifest processing stopped",
+  "component": "manifest_index",
+  "timestamp": "2026-12-14T10:15:00Z"
+}
