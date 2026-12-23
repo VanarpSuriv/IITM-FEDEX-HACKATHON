@@ -1,0 +1,933 @@
+# Misleading gateway timeout alert on invoice portal
+
+**HIGH** · strongly\_supported · schema\_contract · real\_incident · invoice\_transform
+
+**Symptom** Gateway API latency spike and timeout reported for invoice\_portal
+
+**Root cause (90%, confidence_basis: heuristic)** Producer and consumer data contracts diverged \(schema\_contract\): \{"timestamp": "2026-12-17T08:02:00Z", "component": "invoice\_transform", "commit": "c44e119", "message": "renamed schema field tax\_amount\_cents to vat\_amount\_cents"\} \| \{"timestamp": "2026-12-17T08:05:00Z", "component": "invoice\_transform", "change": "Schema contract renamed tax\_amount\_cents to vat\_amount\_cents"\} \| 2026-12-17T08:12:00Z component=invoice\_transform ERROR schema contract violation: missing field tax\_amount\_cents, unknown field vat\_amount\_cents, incompatible schema EV-1-011 EV-1-010 EV-1-003 EV-1-012 EV-1-006 EV-1-004 EV-1-009
+
+**Execution** mode: model\_multi\_round · rounds: 2 · tool calls: 8 · model calls: 4 · stop reason: Evidence assessment stabilized across retrieved sources
+
+**Next step** Restore a backward-compatible field mapping and verify producer and consumer types.
+
+**pending\_approval · PROPOSED — NOT APPLIED**
+
+**Affected components** invoice\_transform, invoice\_portal
+
+**Causal sequence**
+- invoice\_transform: \{"timestamp": "2026-12-17T08:02:00Z", "component": "invoice\_transform", "commit": "c44e119", "message": "renamed schema field tax\_amount\_cents to vat\_amount\_cen
+
+**Alternative explanations**
+- H-01 \(api\_dependency, abandoned\): Abandoned/refuted api\_dependency hypothesis after contradicting telemetry
+
+**Limitations**
+- Produced by scripted\_test\_provider \(not a live LLM\).
+
+<details><summary>Incident details</summary>
+
+- Name · Misleading gateway timeout alert on invoice portal
+- Signal · Gateway API latency spike and timeout reported for invoice\_portal
+- Component · invoice\_portal
+- Timestamp · 2026-12-17T08:30:00\+00:00
+- Id · TRACE-H14-REV
+- Origin · evaluation
+- Created at · 2026-12-23T17:22:42.795837\+00:00
+
+</details>
+
+<details><summary>Detection</summary>
+
+- Incident status · real\_incident
+- Failure domain · schema\_contract
+- Severity · high
+- First affected component · invoice\_transform
+- Business impact · Assessed by model-driven investigation
+- **Affected components**
+  - invoice\_transform
+  - invoice\_portal
+- **Related alerts**
+  - EV-1-001
+- **Detection rationale**
+  - Corroborated across 6 distinct unflagged source files.
+  - Outcome: strongly\_supported
+- **Evidence refs**
+  - EV-1-011
+  - EV-1-010
+  - EV-1-003
+  - EV-1-012
+  - EV-1-006
+  - EV-1-004
+  - EV-1-009
+- Confidence · 0.9
+
+</details>
+
+<details><summary>Diagnosis and causal chain</summary>
+
+- Status · likely
+- Symptom · Gateway API latency spike and timeout reported for invoice\_portal
+- Root cause · Producer and consumer data contracts diverged \(schema\_contract\): \{"timestamp": "2026-12-17T08:02:00Z", "component": "invoice\_transform", "commit": "c44e119", "message": "renamed schema field tax\_amount\_cents to vat\_amount\_cents"\} \| \{"timestamp": "2026-12-17T08:05:00Z", "component": "invoice\_transform", "change": "Schema contract renamed tax\_amount\_cents to vat\_amount\_cents"\} \| 2026-12-17T08:12:00Z component=invoice\_transform ERROR schema contract violation: missing field tax\_amount\_cents, unknown field vat\_amount\_cents, incompatible schema
+- **Evidence refs**
+  - EV-1-011
+  - EV-1-010
+  - EV-1-003
+  - EV-1-012
+  - EV-1-006
+  - EV-1-004
+  - EV-1-009
+- Affected component · invoice\_transform
+- **Causal chain**
+  - **1**
+    - Description · invoice\_transform · renamed schema field tax\_amount\_cents to vat\_amount\_cents
+    - **Evidence refs**
+      - EV-1-011
+    - Timestamp · 2026-12-17T08:02:00\+00:00
+  - **2**
+    - Description · invoice\_transform · Schema contract renamed tax\_amount\_cents to vat\_amount\_cents
+    - **Evidence refs**
+      - EV-1-010
+    - Timestamp · 2026-12-17T08:05:00\+00:00
+  - **3**
+    - Description · 2026-12-17T08:12:00Z component=invoice\_transform ERROR schema contract violation: missing field tax\_amount\_cents, unknown field vat\_amount\_cents, incompatible schema
+    - **Evidence refs**
+      - EV-1-003
+    - Timestamp · 2026-12-17T08:12:00\+00:00
+  - **4**
+    - Description · invoice\_transform · schema contract violation missing field tax\_amount\_cents
+    - **Evidence refs**
+      - EV-1-012
+    - Timestamp · 2026-12-17T08:12:00\+00:00
+  - **5**
+    - Description · invoice\_transform · schema contract violation missing field tax\_amount\_cents
+    - **Evidence refs**
+      - EV-1-006
+    - Timestamp · 2026-12-17T08:14:00\+00:00
+  - **6**
+    - Description · 2026-12-17T08:23:00Z component=invoice\_portal ERROR upstream invoice\_transform contract violation blocked portal refresh
+    - **Evidence refs**
+      - EV-1-004
+    - Timestamp · 2026-12-17T08:23:00\+00:00
+  - **7**
+    - Description · \{"component": "invoice\_transform", "expected": "tax\_amount\_cents", "received": "vat\_amount\_cents", "validation": "incompatible schema: field tax\_amount\_cents renamed to vat\_amount\_cents"\}
+    - **Evidence refs**
+      - EV-1-009
+    - Timestamp · —
+- Confidence · 0.9
+- Confidence basis · heuristic
+- Missing evidence · —
+- **Alternative explanations**
+  - H-01 \(api\_dependency, abandoned\): Abandoned/refuted api\_dependency hypothesis after contradicting telemetry
+- Outcome · strongly\_supported
+- Severity · high
+- Domain · schema\_contract
+- **Affected components**
+  - invoice\_transform
+  - invoice\_portal
+- **Causal sequence**
+  - invoice\_transform: \{"timestamp": "2026-12-17T08:02:00Z", "component": "invoice\_transform", "commit": "c44e119", "message": "renamed schema field tax\_amount\_cents to vat\_amount\_cen
+- **Limitations**
+  - Produced by scripted\_test\_provider \(not a live LLM\).
+
+</details>
+
+<details><summary>Timeline</summary>
+
+- **1**
+  - Description · invoice\_transform · renamed schema field tax\_amount\_cents to vat\_amount\_cents
+  - **Evidence refs**
+    - EV-1-011
+  - Timestamp · 2026-12-17T08:02:00\+00:00
+- **2**
+  - Description · invoice\_transform · Schema contract renamed tax\_amount\_cents to vat\_amount\_cents
+  - **Evidence refs**
+    - EV-1-010
+  - Timestamp · 2026-12-17T08:05:00\+00:00
+- **3**
+  - Description · 2026-12-17T08:12:00Z component=invoice\_transform ERROR schema contract violation: missing field tax\_amount\_cents, unknown field vat\_amount\_cents, incompatible schema
+  - **Evidence refs**
+    - EV-1-003
+  - Timestamp · 2026-12-17T08:12:00\+00:00
+- **4**
+  - Description · invoice\_transform · schema contract violation missing field tax\_amount\_cents
+  - **Evidence refs**
+    - EV-1-012
+  - Timestamp · 2026-12-17T08:12:00\+00:00
+- **5**
+  - Description · invoice\_transform · schema contract violation missing field tax\_amount\_cents
+  - **Evidence refs**
+    - EV-1-006
+  - Timestamp · 2026-12-17T08:14:00\+00:00
+- **6**
+  - Description · invoice\_api · endpoint healthy api healthy latency normal no throttling
+  - **Evidence refs**
+    - EV-1-005
+  - Timestamp · 2026-12-17T08:15:00\+00:00
+- **7**
+  - Description · 2026-12-17T08:16:00Z component=invoice\_api INFO HTTP 200 OK endpoint healthy api healthy latency normal no throttling
+  - **Evidence refs**
+    - EV-1-002
+  - Timestamp · 2026-12-17T08:16:00\+00:00
+- **8**
+  - Description · invoice\_api · success
+  - **Evidence refs**
+    - EV-1-013
+  - Timestamp · 2026-12-17T08:18:00\+00:00
+- **9**
+  - Description · invoice\_portal · blocked
+  - **Evidence refs**
+    - EV-1-014
+  - Timestamp · 2026-12-17T08:22:00\+00:00
+- **10**
+  - Description · 2026-12-17T08:23:00Z component=invoice\_portal ERROR upstream invoice\_transform contract violation blocked portal refresh
+  - **Evidence refs**
+    - EV-1-004
+  - Timestamp · 2026-12-17T08:23:00\+00:00
+- **11**
+  - Description · Gateway API latency spike and timeout reported for invoice\_portal
+  - **Evidence refs**
+    - EV-1-001
+  - Timestamp · 2026-12-17T08:30:00\+00:00
+
+</details>
+
+<details><summary>Hypotheses</summary>
+
+- **1**
+  - Id · H-01
+  - Domain · api\_dependency
+  - Description · Abandoned/refuted api\_dependency hypothesis after contradicting telemetry
+  - Status · abandoned
+  - Supporting evidence · —
+  - **Contradicting evidence**
+    - EV-1-005
+    - EV-1-002
+  - Reasoning summary · Contradicting healthy signals refuted api\_dependency; pivoting toward schema\_contract.
+  - Confidence · 0.0
+  - Origin · model
+  - Mechanism · Endpoint latency, HTTP 429/503, or gateway timeout
+  - Rationale · Initial signal mentions API/gateway timeout or latency.
+  - Evidence needed · —
+  - **Revision history**
+    - Round 1: status unresolved -\> abandoned
+    - Round 1: revised description
+- **2**
+  - Id · H-02
+  - Domain · schema\_contract
+  - Description · Producer and consumer data contracts diverged
+  - Status · supported
+  - **Supporting evidence**
+    - EV-1-011
+    - EV-1-010
+    - EV-1-012
+    - EV-1-003
+    - EV-1-006
+    - EV-1-004
+    - EV-1-009
+  - Contradicting evidence · —
+  - Reasoning summary · Corroborated across 6 distinct sources with active schema\_contract mechanism.
+  - Confidence · 0.92
+  - Origin · model
+  - Mechanism · Upstream schema/contract change blocking downstream component
+  - Rationale · Downstream gateway symptoms can mask upstream contract violations.
+  - Evidence needed · —
+  - **Revision history**
+    - Round 1: status unresolved -\> supported
+
+</details>
+
+<details><summary>Dependency graph</summary>
+
+- Upstream · —
+- **Downstream**
+  - invoice\_api
+  - invoice\_portal
+- **Evidence refs**
+  - EV-1-007
+  - EV-1-008
+
+</details>
+
+<details><summary>Evidence</summary>
+
+- **1**
+  - Path · intake/signal
+  - Record · 1
+  - Kind · signal
+  - Content · Gateway API latency spike and timeout reported for invoice\_portal
+  - Component · invoice\_portal
+  - Timestamp · 2026-12-17T08:30:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-001
+  - Retrieved at · 2026-12-23T17:22:42.796447\+00:00
+  - Tool · read\_signal
+  - Content ref · intake/signal\#1
+- **2**
+  - Path · logs/service.log
+  - Record · 1
+  - Kind · logs
+  - Content · 2026-12-17T08:16:00Z component=invoice\_api INFO HTTP 200 OK endpoint healthy api healthy latency normal no throttling
+  - Component · invoice\_api
+  - Timestamp · 2026-12-17T08:16:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-002
+  - Retrieved at · 2026-12-23T17:22:42.800264\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#1
+- **3**
+  - Path · logs/service.log
+  - Record · 2
+  - Kind · logs
+  - Content · 2026-12-17T08:12:00Z component=invoice\_transform ERROR schema contract violation: missing field tax\_amount\_cents, unknown field vat\_amount\_cents, incompatible schema
+  - Component · invoice\_transform
+  - Timestamp · 2026-12-17T08:12:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-003
+  - Retrieved at · 2026-12-23T17:22:42.800323\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#2
+- **4**
+  - Path · logs/service.log
+  - Record · 3
+  - Kind · logs
+  - Content · 2026-12-17T08:23:00Z component=invoice\_portal ERROR upstream invoice\_transform contract violation blocked portal refresh
+  - Component · invoice\_portal
+  - Timestamp · 2026-12-17T08:23:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-004
+  - Retrieved at · 2026-12-23T17:22:42.800363\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#3
+- **5**
+  - Path · metrics/health.csv
+  - Record · 1
+  - Kind · metrics
+  - Content · \{"timestamp": "2026-12-17T08:15:00Z", "component": "invoice\_api", "metric": "http\_200\_pct", "value": "100", "observation": "endpoint healthy api healthy latency normal no throttling"\}
+  - Component · invoice\_api
+  - Timestamp · 2026-12-17T08:15:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-005
+  - Retrieved at · 2026-12-23T17:22:42.800514\+00:00
+  - Tool · get\_metric\_series
+  - Content ref · metrics/health.csv\#1
+- **6**
+  - Path · metrics/health.csv
+  - Record · 2
+  - Kind · metrics
+  - Content · \{"timestamp": "2026-12-17T08:14:00Z", "component": "invoice\_transform", "metric": "rejected\_rows", "value": "3820", "observation": "schema contract violation missing field tax\_amount\_cents"\}
+  - Component · invoice\_transform
+  - Timestamp · 2026-12-17T08:14:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-006
+  - Retrieved at · 2026-12-23T17:22:42.800551\+00:00
+  - Tool · get\_metric\_series
+  - Content ref · metrics/health.csv\#2
+- **7**
+  - Path · metadata/dependencies.json
+  - Record · 1
+  - Kind · dependencies
+  - Content · \{"from": "invoice\_transform", "to": "invoice\_api"\}
+  - Component · 
+  - Timestamp · —
+  - Flagged · False
+  - Upstream · \('invoice\_transform',\)
+  - Downstream · \('invoice\_api',\)
+  - Id · EV-1-007
+  - Retrieved at · 2026-12-23T17:22:42.800674\+00:00
+  - Tool · trace\_dependencies
+  - Content ref · metadata/dependencies.json\#1
+- **8**
+  - Path · metadata/dependencies.json
+  - Record · 2
+  - Kind · dependencies
+  - Content · \{"from": "invoice\_api", "to": "invoice\_portal"\}
+  - Component · 
+  - Timestamp · —
+  - Flagged · False
+  - Upstream · \('invoice\_api',\)
+  - Downstream · \('invoice\_portal',\)
+  - Id · EV-1-008
+  - Retrieved at · 2026-12-23T17:22:42.800716\+00:00
+  - Tool · trace\_dependencies
+  - Content ref · metadata/dependencies.json\#2
+- **9**
+  - Path · schemas/contract.json
+  - Record · 1
+  - Kind · schema
+  - Content · \{"component": "invoice\_transform", "expected": "tax\_amount\_cents", "received": "vat\_amount\_cents", "validation": "incompatible schema: field tax\_amount\_cents renamed to vat\_amount\_cents"\}
+  - Component · invoice\_transform
+  - Timestamp · —
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-009
+  - Retrieved at · 2026-12-23T17:22:42.800832\+00:00
+  - Tool · inspect\_schema
+  - Content ref · schemas/contract.json\#1
+- **10**
+  - Path · changes/deployments.json
+  - Record · 1
+  - Kind · changes
+  - Content · \{"timestamp": "2026-12-17T08:05:00Z", "component": "invoice\_transform", "change": "Schema contract renamed tax\_amount\_cents to vat\_amount\_cents"\}
+  - Component · invoice\_transform
+  - Timestamp · 2026-12-17T08:05:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-010
+  - Retrieved at · 2026-12-23T17:22:42.813203\+00:00
+  - Tool · get\_recent\_changes
+  - Content ref · changes/deployments.json\#1
+- **11**
+  - Path · repository/commits.jsonl
+  - Record · 1
+  - Kind · git
+  - Content · \{"timestamp": "2026-12-17T08:02:00Z", "component": "invoice\_transform", "commit": "c44e119", "message": "renamed schema field tax\_amount\_cents to vat\_amount\_cents"\}
+  - Component · invoice\_transform
+  - Timestamp · 2026-12-17T08:02:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-011
+  - Retrieved at · 2026-12-23T17:22:42.813455\+00:00
+  - Tool · inspect\_git\_history
+  - Content ref · repository/commits.jsonl\#1
+- **12**
+  - Path · metadata/pipeline\_runs.json
+  - Record · 1
+  - Kind · runs
+  - Content · \{"timestamp": "2026-12-17T08:12:00Z", "component": "invoice\_transform", "status": "failed", "reason": "schema contract violation missing field tax\_amount\_cents"\}
+  - Component · invoice\_transform
+  - Timestamp · 2026-12-17T08:12:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-012
+  - Retrieved at · 2026-12-23T17:22:42.813605\+00:00
+  - Tool · get\_pipeline\_runs
+  - Content ref · metadata/pipeline\_runs.json\#1
+- **13**
+  - Path · metadata/pipeline\_runs.json
+  - Record · 2
+  - Kind · runs
+  - Content · \{"timestamp": "2026-12-17T08:18:00Z", "component": "invoice\_api", "status": "success", "http\_status": 200\}
+  - Component · invoice\_api
+  - Timestamp · 2026-12-17T08:18:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-013
+  - Retrieved at · 2026-12-23T17:22:42.813644\+00:00
+  - Tool · get\_pipeline\_runs
+  - Content ref · metadata/pipeline\_runs.json\#2
+- **14**
+  - Path · metadata/pipeline\_runs.json
+  - Record · 3
+  - Kind · runs
+  - Content · \{"timestamp": "2026-12-17T08:22:00Z", "component": "invoice\_portal", "status": "blocked"\}
+  - Component · invoice\_portal
+  - Timestamp · 2026-12-17T08:22:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-014
+  - Retrieved at · 2026-12-23T17:22:42.813679\+00:00
+  - Tool · get\_pipeline\_runs
+  - Content ref · metadata/pipeline\_runs.json\#3
+
+</details>
+
+<details><summary>Remediation, validation and rollback</summary>
+
+- Action · Review and remediate schema\_contract
+- **Target**
+  - Component · invoice\_transform
+  - File · repository/commits.jsonl
+- Proposed change · Restore a backward-compatible field mapping and verify producer and consumer types.
+- Reason · Evidence supports schema\_contract across 6 sources.
+- Status · proposed\_not\_applied
+- Risk · A lossy conversion can silently corrupt downstream aggregates.
+- **Impact**
+  - invoice\_transform
+  - invoice\_portal
+  - invoice\_api
+- **Validation plan**
+  - Verify healthy baseline metrics and logs in staging before production rollout.
+- Rollback plan · Revert proposed change if error rate or latency regresses.
+- **Evidence refs**
+  - EV-1-011
+  - EV-1-010
+  - EV-1-003
+  - EV-1-012
+  - EV-1-006
+  - EV-1-004
+  - EV-1-009
+
+</details>
+
+<details><summary>Approval</summary>
+
+- Status · pending\_approval
+- Reviewer · —
+- Decision · —
+- Comments · —
+- Decided at · —
+- Changes applied · False
+
+</details>
+
+<details><summary>Audit trace</summary>
+
+- Incident id · TRACE-H14-REV
+- Run · 1
+- **Trace**
+  - **1**
+    - Sequence · 1
+    - Stage · observe
+    - Event · Signal received · 9 source types · scripted\_test\_provider / scripted-test-v1 \(multi-round\)
+    - Timestamp · 2026-12-23T17:22:42.796113\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - **Detail**
+      - Mode · model\_multi\_round
+      - **Available sources**
+        - changes
+        - configuration
+        - dependencies
+        - git
+        - logs
+        - metrics
+        - runs
+        - schema
+        - signal
+  - **2**
+    - Sequence · 2
+    - Stage · observe
+    - Event · Retrieved 1 signal records
+    - Timestamp · 2026-12-23T17:22:42.796698\+00:00
+    - Tool · read\_signal
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-001
+    - Round · 0
+    - **Detail**
+      - Tool · read\_signal
+      - Purpose · Read initial incident signal
+      - Retrieved · 1
+      - Truncated · False
+  - **3**
+    - Sequence · 3
+    - Stage · investigate
+    - Event · Generated 2 competing hypotheses
+    - Timestamp · 2026-12-23T17:22:42.800048\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - **Detail**
+      - **Hypotheses**
+        - **1**
+          - Id · H-01
+          - Domain · api\_dependency
+          - Description · An external endpoint failed or throttled requests
+        - **2**
+          - Id · H-02
+          - Domain · schema\_contract
+          - Description · Producer and consumer data contracts diverged
+      - **Planned tools**
+        - search\_logs
+        - get\_metric\_series
+        - trace\_dependencies
+        - inspect\_schema
+  - **4**
+    - Sequence · 4
+    - Stage · investigate
+    - Event · Round 1 · execute selected read-only tools
+    - Timestamp · 2026-12-23T17:22:42.800112\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 1
+    - **Detail**
+      - **Requested tools**
+        - search\_logs
+        - get\_metric\_series
+        - trace\_dependencies
+        - inspect\_schema
+  - **5**
+    - Sequence · 5
+    - Stage · investigate
+    - Event · Retrieved 3 logs records
+    - Timestamp · 2026-12-23T17:22:42.800415\+00:00
+    - Tool · search\_logs
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-002
+      - EV-1-003
+      - EV-1-004
+    - Round · 1
+    - **Detail**
+      - Tool · search\_logs
+      - Purpose · Check API health and execution runs
+      - Retrieved · 3
+      - Truncated · False
+  - **6**
+    - Sequence · 6
+    - Stage · investigate
+    - Event · Retrieved 2 metrics records
+    - Timestamp · 2026-12-23T17:22:42.800589\+00:00
+    - Tool · get\_metric\_series
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-005
+      - EV-1-006
+    - Round · 1
+    - **Detail**
+      - Tool · get\_metric\_series
+      - Purpose · Check API health and execution runs
+      - Retrieved · 2
+      - Truncated · False
+  - **7**
+    - Sequence · 7
+    - Stage · investigate
+    - Event · Retrieved 2 dependencies records
+    - Timestamp · 2026-12-23T17:22:42.800754\+00:00
+    - Tool · trace\_dependencies
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-007
+      - EV-1-008
+    - Round · 1
+    - **Detail**
+      - Tool · trace\_dependencies
+      - Purpose · Check upstream dependencies and contract changes
+      - Retrieved · 2
+      - Truncated · False
+  - **8**
+    - Sequence · 8
+    - Stage · investigate
+    - Event · Retrieved 1 schema records
+    - Timestamp · 2026-12-23T17:22:42.800874\+00:00
+    - Tool · inspect\_schema
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-009
+    - Round · 1
+    - **Detail**
+      - Tool · inspect\_schema
+      - Purpose · Check upstream dependencies and contract changes
+      - Retrieved · 1
+      - Truncated · False
+  - **9**
+    - Sequence · 9
+    - Stage · investigate
+    - Event · Round 1 assessment · 2 hypothesis update\(s\)
+    - Timestamp · 2026-12-23T17:22:42.812769\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-005
+      - EV-1-002
+      - EV-1-003
+      - EV-1-006
+      - EV-1-004
+      - EV-1-009
+    - Round · 1
+    - **Detail**
+      - Round · 1
+      - **Assessments**
+        - **1**
+          - Hypothesis id · H-01
+          - Status · abandoned
+          - Supporting · —
+          - **Contradicting**
+            - EV-1-005
+            - EV-1-002
+        - **2**
+          - Hypothesis id · H-02
+          - Status · supported
+          - **Supporting**
+            - EV-1-003
+            - EV-1-006
+            - EV-1-004
+            - EV-1-009
+          - Contradicting · —
+      - Gaps · —
+      - **Revisions**
+        - H-01: Round 1: status unresolved -\> abandoned
+        - H-01: Round 1: revised description
+        - H-02: Round 1: status unresolved -\> supported
+      - **Next tools**
+        - get\_recent\_changes
+        - inspect\_git\_history
+        - get\_pipeline\_runs
+      - Continue investigation · True
+  - **10**
+    - Sequence · 10
+    - Stage · investigate
+    - Event · Round 2 · execute selected read-only tools
+    - Timestamp · 2026-12-23T17:22:42.813082\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 2
+    - **Detail**
+      - **Requested tools**
+        - get\_recent\_changes
+        - inspect\_git\_history
+        - get\_pipeline\_runs
+  - **11**
+    - Sequence · 11
+    - Stage · investigate
+    - Event · Retrieved 1 changes records
+    - Timestamp · 2026-12-23T17:22:42.813346\+00:00
+    - Tool · get\_recent\_changes
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-010
+    - Round · 2
+    - **Detail**
+      - Tool · get\_recent\_changes
+      - Purpose · Round 1 follow-up
+      - Retrieved · 1
+      - Truncated · False
+  - **12**
+    - Sequence · 12
+    - Stage · investigate
+    - Event · Retrieved 1 git records
+    - Timestamp · 2026-12-23T17:22:42.813517\+00:00
+    - Tool · inspect\_git\_history
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-011
+    - Round · 2
+    - **Detail**
+      - Tool · inspect\_git\_history
+      - Purpose · Round 1 follow-up
+      - Retrieved · 1
+      - Truncated · False
+  - **13**
+    - Sequence · 13
+    - Stage · investigate
+    - Event · Retrieved 3 runs records
+    - Timestamp · 2026-12-23T17:22:42.813721\+00:00
+    - Tool · get\_pipeline\_runs
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-17T08:30:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-012
+      - EV-1-013
+      - EV-1-014
+    - Round · 2
+    - **Detail**
+      - Tool · get\_pipeline\_runs
+      - Purpose · Round 1 follow-up
+      - Retrieved · 3
+      - Truncated · False
+  - **14**
+    - Sequence · 14
+    - Stage · investigate
+    - Event · Round 2 assessment · 2 hypothesis update\(s\)
+    - Timestamp · 2026-12-23T17:22:42.830813\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-005
+      - EV-1-002
+      - EV-1-011
+      - EV-1-010
+      - EV-1-012
+      - EV-1-003
+      - EV-1-006
+      - EV-1-004
+      - EV-1-009
+    - Round · 2
+    - **Detail**
+      - Round · 2
+      - **Assessments**
+        - **1**
+          - Hypothesis id · H-01
+          - Status · abandoned
+          - Supporting · —
+          - **Contradicting**
+            - EV-1-005
+            - EV-1-002
+        - **2**
+          - Hypothesis id · H-02
+          - Status · supported
+          - **Supporting**
+            - EV-1-011
+            - EV-1-010
+            - EV-1-012
+            - EV-1-003
+            - EV-1-006
+            - EV-1-004
+            - EV-1-009
+          - Contradicting · —
+      - Gaps · —
+      - Revisions · —
+      - Next tools · —
+      - Continue investigation · False
+  - **15**
+    - Sequence · 15
+    - Stage · diagnose
+    - Event · real\_incident · strongly\_supported · 90%
+    - Timestamp · 2026-12-23T17:22:42.848204\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-011
+      - EV-1-010
+      - EV-1-003
+      - EV-1-012
+      - EV-1-006
+      - EV-1-004
+      - EV-1-009
+    - Round · 2
+    - **Detail**
+      - Outcome · strongly\_supported
+      - Downgraded from · —
+      - **Supporting**
+        - EV-1-011
+        - EV-1-010
+        - EV-1-003
+        - EV-1-012
+        - EV-1-006
+        - EV-1-004
+        - EV-1-009
+      - Contradicting · —
+      - Domain · schema\_contract
+      - Severity · high
+  - **16**
+    - Sequence · 16
+    - Stage · diagnose
+    - Event · Produced by scripted\_test\_provider \(not a live LLM\).
+    - Timestamp · 2026-12-23T17:22:42.848271\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 2
+    - Detail · —
+  - **17**
+    - Sequence · 17
+    - Stage · recommend
+    - Event · Review and remediate schema\_contract · proposed only
+    - Timestamp · 2026-12-23T17:22:42.848294\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-011
+      - EV-1-010
+      - EV-1-003
+      - EV-1-012
+      - EV-1-006
+      - EV-1-004
+      - EV-1-009
+    - Round · 2
+    - Detail · —
+  - **18**
+    - Sequence · 18
+    - Stage · approval
+    - Event · Awaiting human review · no changes applied
+    - Timestamp · 2026-12-23T17:22:42.848801\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 2
+    - Detail · —
+
+</details>
+
+<details><summary>Usage</summary>
+
+- Provider · scripted\_test\_provider
+- Model · scripted-test-v1
+- Returned model · scripted-test-v1
+- Prompt version · agent-1.0
+- Temperature · 0.0
+- Seed · —
+- Input tokens · —
+- Output tokens · —
+- Tool calls · 8
+- Rounds · 2
+- Rounds completed · 2
+- Duration ms · 53
+- **External services**
+  - scripted\_test\_provider
+- **Limits**
+  - Seconds · 900.0
+  - Calls · 12
+  - Hypotheses · 4
+  - Rounds · 4
+  - Tokens · 4096
+  - Model calls · 12
+  - Evidence records · 200
+  - Evidence bytes · 24000
+  - Model timeout seconds · 60.0
+- Stop reason · Evidence assessment stabilized across retrieved sources
+- Playbook version · 597c91b952f2
+- Mode · model\_multi\_round
+- Model calls · 4
+- Fallback count · 0
+
+</details>

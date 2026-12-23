@@ -1,19 +1,29 @@
-import asyncio, json, os, logging, secrets
-from contextlib import asynccontextmanager
+import asyncio
+import json
+import logging
+import os
+import secrets
+import time
 from collections import Counter
-from fastapi import FastAPI, BackgroundTasks, HTTPException, Request
+from contextlib import asynccontextmanager
+
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi import Query as QueryParam
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse, Response
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import Field
 from starlette.datastructures import UploadFile
+
+from . import airflow
 from . import database as db
-from .config import ROOT, DATA, MODEL, PROVIDER, LIMITS
-from .schemas import Incident, Intake, Record, Package, Review, Event, Approval
-from .bundle import parse, unpack, MAX_UPLOAD, signal_record, timestamp
-from .safety import redact, clean
-from .tools import now
+from .bundle import MAX_UPLOAD, parse, signal_record, timestamp, unpack
+from .config import DATA, LIMITS, MODEL, PROVIDER, ROOT
 from .orchestrator import investigate
 from .report import report
+from .safety import clean, redact
+from .schemas import Approval, Event, Incident, Intake, Package, Record, Review, Strict
+from .tools import now
 
 BASE = "/api/incidents"
 ONE = BASE + "/{incident_id}"
@@ -83,6 +93,18 @@ async def lifespan(app):
 app = FastAPI(title="Relay Incident Intelligence", version="1.0", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    """Attach baseline hardening headers; SSE preserves its explicit no-cache policy."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    if request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid(request, exc):
     return JSONResponse(
@@ -95,18 +117,77 @@ async def invalid(request, exc):
 
 @app.get("/api/health")
 def health():
+    """Return service status, provider/model settings, limits, and additive connector/mode flags."""
     return {
         "status": "ok",
         "provider": PROVIDER,
         "model": MODEL,
         "limits": LIMITS,
         "read_only": True,
+        "airflow_configured": airflow.is_configured(),
+        "agent_mode": "deterministic" if PROVIDER == "mock" else "model_multi_round",
     }
 
 
 @app.get("/api/demos")
 def demos():
     return [{"id": key, **demo(key)[0].model_dump()} for key in DEMOS]
+
+
+class AirflowIntake(Strict):
+    dag_id: str = Field(min_length=1, max_length=200)
+    signal: str = Field(min_length=1, max_length=1800)
+    run_id: str | None = Field(default=None, max_length=200)
+
+
+@app.get("/api/connectors/airflow/health")
+def airflow_health():
+    """Return Airflow component health (ok or degraded) from /api/v1/health."""
+    try:
+        return airflow.health()
+    except airflow.AirflowError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.get("/api/connectors/airflow/dags")
+def airflow_dags(
+    limit: int = QueryParam(default=100, ge=1, le=airflow.MAX_DAGS_LIMIT),
+    offset: int = QueryParam(default=0, ge=0, le=airflow.MAX_OFFSET),
+):
+    """List DAG identifiers with bounded pagination."""
+    try:
+        return airflow.list_dags(limit=limit, offset=offset)
+    except airflow.AirflowError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.get("/api/connectors/airflow/dags/{dag_id}/runs")
+def airflow_runs(
+    dag_id: str,
+    limit: int = QueryParam(default=20, ge=1, le=airflow.MAX_RUNS_LIMIT),
+    offset: int = QueryParam(default=0, ge=0, le=airflow.MAX_OFFSET),
+):
+    """List DAG runs with bounded pagination and URL-safe DAG encoding."""
+    try:
+        return airflow.list_runs(dag_id, limit=limit, offset=offset)
+    except airflow.AirflowError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.post("/api/connectors/airflow/incidents", status_code=201)
+def airflow_incident(data: AirflowIntake):
+    """Create a read-only incident from a configured Airflow DAG snapshot."""
+    try:
+        records = airflow.snapshot(data.dag_id, data.run_id)
+    except airflow.AirflowError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+    component = airflow.canonical_component(data.dag_id)
+    intake = Intake(
+        name=("Airflow DAG " + data.dag_id)[:160],
+        signal=clean(data.signal),
+        component=component,
+    )
+    return create(intake, records, "airflow")
 
 
 @app.post("/api/demos/{key}", status_code=201)
@@ -172,7 +253,7 @@ async def upload(request: Request):
     except Exception as exc:
         msg = (
             str(exc)
-            if type(exc) == ValueError and len(str(exc)) < 100 and bool(str(exc))
+            if type(exc) is ValueError and len(str(exc)) < 100 and bool(str(exc))
             else "Invalid archive, source format or manifest"
         )
         raise HTTPException(422, redact(msg)) from None
@@ -233,16 +314,27 @@ async def stream(incident_id: str, run: int | None = None):
 
     async def events():
         sent = 0
+        started = time.monotonic()
+        last_emit = started
+        max_stream_seconds = max(120.0, float(LIMITS.seconds) + 60.0)
         while True:
             row = await asyncio.to_thread(db.lookup, incident_id, number)
             for e in row["trace"][sent:]:
                 yield "data: " + json.dumps(e) + "\n\n"
                 sent += 1
+                last_emit = time.monotonic()
             if row["state"] != "running":
                 yield (
                     "event: done\ndata: " + json.dumps({"state": row["state"]}) + "\n\n"
                 )
                 return
+            now_mono = time.monotonic()
+            if now_mono - started >= max_stream_seconds:
+                yield 'event: done\ndata: {"state": "timeout"}\n\n'
+                return
+            if now_mono - last_emit >= 15.0:
+                yield ": keepalive\n\n"
+                last_emit = now_mono
             await asyncio.sleep(0.1)
 
     return StreamingResponse(

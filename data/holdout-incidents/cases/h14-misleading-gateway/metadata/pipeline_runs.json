@@ -1,0 +1,5 @@
+[
+  {"timestamp": "2026-12-17T08:12:00Z", "component": "invoice_transform", "status": "failed", "reason": "schema contract violation missing field tax_amount_cents"},
+  {"timestamp": "2026-12-17T08:18:00Z", "component": "invoice_api", "status": "success", "http_status": 200},
+  {"timestamp": "2026-12-17T08:22:00Z", "component": "invoice_portal", "status": "blocked"}
+]

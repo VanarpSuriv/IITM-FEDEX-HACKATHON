@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-17T08:05:00Z", "component": "invoice_transform", "change": "Schema contract renamed tax_amount_cents to vat_amount_cents"}
+]

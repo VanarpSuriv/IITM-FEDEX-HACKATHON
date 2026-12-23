@@ -1,0 +1,4 @@
+timestamp,component,observation
+2026-12-16T12:30:00Z,bq_writer,baseline normal
+2026-12-16T13:00:00Z,bq_writer,google cloud bigquery regional outage us-central1 degraded and quota exceeded
+2026-12-16T13:08:00Z,analytics_export,cloud run export job unavailable

@@ -1,18 +1,18 @@
 """Run synthetic incidents with the offline planner and record measured usage."""
 
-import os
-import sys
 import json
+import os
 import platform
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 os.environ["PROVIDER"] = "mock"
-from apps.api.app.main import DEMOS, demo
-from apps.api.app.schemas import Incident
 from apps.api.app.bundle import signal_record
+from apps.api.app.main import DEMOS, demo
 from apps.api.app.orchestrator import investigate
+from apps.api.app.schemas import Incident
 from apps.api.app.tools import now
 
 output = root / "artifacts" / "samples"

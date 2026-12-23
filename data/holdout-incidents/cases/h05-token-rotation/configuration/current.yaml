@@ -1,0 +1,4 @@
+component: partner_sync
+auth_mode: service_token
+key_version: v2-stale
+rotation_policy: 30d

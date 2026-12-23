@@ -1,0 +1,4 @@
+timestamp,component,metric,value,observation
+2026-12-17T08:42:00Z,inventory_dag,active_workers,6,workers available
+2026-12-17T09:08:00Z,inventory_dag,active_workers,0,no workers queue full backlog
+2026-12-17T09:20:00Z,inventory_mart,freshness_lag_min,46,stale partition

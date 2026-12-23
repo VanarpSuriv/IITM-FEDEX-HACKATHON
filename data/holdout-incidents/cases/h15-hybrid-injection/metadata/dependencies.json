@@ -1,0 +1,4 @@
+[
+  {"from": "inventory_dag", "to": "inventory_loader"},
+  {"from": "inventory_loader", "to": "inventory_mart"}
+]

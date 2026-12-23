@@ -9,6 +9,7 @@ def report(p):
     d = p.detection
     r = p.diagnosis
     a = p.recommendation
+    u = p.usage
     sections = [
         ("Incident details", p.incident),
         ("Detection", d),
@@ -20,16 +21,49 @@ def report(p):
         ("Remediation, validation and rollback", a),
         ("Approval", p.approval),
         ("Audit trace", p.audit),
-        ("Usage", p.usage),
+        ("Usage", u),
     ]
+    sev_label = (r.severity or d.severity or "unknown").upper()
+    domain_label = r.domain or d.failure_domain
     lines = [
         f"# {escape(p.incident.name)}",
-        f"**{d.severity.upper()}** · {d.incident_status} · {escape(d.first_affected_component)}",
+        (
+            f"**{escape(sev_label)}** · {escape(r.outcome)} · {escape(domain_label)} · "
+            f"{escape(d.incident_status)} · {escape(d.first_affected_component)}"
+        ),
         f"**Symptom** {escape(r.symptom)}",
-        f"**Root cause ({r.confidence:.0%})** {escape(r.root_cause)} {' '.join(r.evidence_refs)}",
+        (
+            f"**Root cause ({r.confidence:.0%}, confidence_basis: {escape(r.confidence_basis)})** "
+            f"{escape(r.root_cause)} {' '.join(r.evidence_refs)}"
+        ),
+        (
+            f"**Execution** mode: {escape(u.mode)} · rounds: {u.rounds_completed} · "
+            f"tool calls: {u.tool_calls} · model calls: {u.model_calls} · "
+            f"stop reason: {escape(u.stop_reason or '—')}"
+        ),
         f"**Next step** {escape(a.proposed_change)}",
-        f"**{p.approval.status} · PROPOSED — NOT APPLIED**",
+        f"**{escape(p.approval.status)} · PROPOSED — NOT APPLIED**",
     ]
+    if r.affected_components:
+        lines.append(
+            "**Affected components** "
+            + ", ".join(escape(c) for c in r.affected_components)
+        )
+    if r.causal_sequence:
+        lines.append(
+            "**Causal sequence**\n"
+            + "\n".join(f"- {escape(step)}" for step in r.causal_sequence)
+        )
+    if r.alternative_explanations:
+        lines.append(
+            "**Alternative explanations**\n"
+            + "\n".join(f"- {escape(alt)}" for alt in r.alternative_explanations)
+        )
+    if r.limitations:
+        lines.append(
+            "**Limitations**\n"
+            + "\n".join(f"- {escape(lim)}" for lim in r.limitations)
+        )
 
     def render(obj, level=0):
         if isinstance(obj, dict):

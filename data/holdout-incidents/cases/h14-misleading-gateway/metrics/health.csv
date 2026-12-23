@@ -1,0 +1,3 @@
+timestamp,component,metric,value,observation
+2026-12-17T08:15:00Z,invoice_api,http_200_pct,100,endpoint healthy api healthy latency normal no throttling
+2026-12-17T08:14:00Z,invoice_transform,rejected_rows,3820,schema contract violation missing field tax_amount_cents

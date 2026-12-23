@@ -1,0 +1,5 @@
+[
+  {"timestamp": "2026-12-16T10:30:00Z", "component": "orders_producer", "status": "success", "schema_version": "v5"},
+  {"timestamp": "2026-12-16T10:42:00Z", "component": "orders_loader", "status": "failed", "reason": "incompatible schema contract violation"},
+  {"timestamp": "2026-12-16T10:50:00Z", "component": "orders_mart", "status": "blocked"}
+]

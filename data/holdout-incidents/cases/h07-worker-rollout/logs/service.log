@@ -1,0 +1,3 @@
+2026-12-16T15:10:00Z component=fulfillment_worker INFO resources healthy memory usage 62%
+2026-12-16T15:42:00Z component=fulfillment_worker ERROR container evicted: out of memory (OOM) limit exceeded at 512Mi, pod entering crashloop
+2026-12-16T15:48:00Z component=fulfillment_worker ERROR kubernetes pod memory saturated and misconfigured memory limit

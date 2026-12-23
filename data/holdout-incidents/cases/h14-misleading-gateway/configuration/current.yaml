@@ -1,0 +1,3 @@
+component: invoice_transform
+contract_version: v8
+upstream_api: invoice_api

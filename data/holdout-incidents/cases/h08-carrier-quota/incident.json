@@ -1,0 +1,6 @@
+{
+  "name": "Carrier tracking API throttled",
+  "signal": "Tracking updates delayed by repeated HTTP 429 responses from carrier endpoint",
+  "component": "tracking_client",
+  "timestamp": "2026-12-16T17:00:00Z"
+}

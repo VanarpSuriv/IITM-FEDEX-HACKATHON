@@ -1,0 +1,739 @@
+# Brief alert during planned failover test
+
+**LOW** · false\_alarm · unknown · false\_alarm · none
+
+**Symptom** Transient health warning fired on search\_index during scheduled maintenance window
+
+**Root cause (95%, confidence_basis: heuristic · 0 failure sources, 3 healthy sources. 0 observed components, 0 SLA or freshness signals, 0 business signals.)** Independent health checks show no corroborating failure. EV-1-006 EV-1-005 EV-1-002 EV-1-003 EV-1-007 EV-1-004
+
+**Execution** mode: deterministic · rounds: 1 · tool calls: 6 · model calls: 0 · stop reason: Available sources exhausted
+
+**Next step** Compare the alert threshold with current health checks before changing anything.
+
+**pending\_approval · PROPOSED — NOT APPLIED**
+
+**Causal sequence**
+- search\_index · baseline normal
+- search\_sync · success
+- 2026-12-16T20:46:00Z component=search\_sync INFO pipeline completed cleanly
+- 2026-12-16T20:52:00Z component=search\_index INFO endpoint healthy, api healthy, no throttling, latency normal
+- search\_index · latency normal endpoint healthy capacity normal
+- 2026-12-16T20:55:00Z component=search\_index INFO resources healthy, configuration unchanged, application healthy, no exceptions
+
+**Alternative explanations**
+- A resource limit or runtime setting disrupted execution
+- An external endpoint failed or throttled requests
+- An upstream execution or scheduling interruption stopped delivery
+- A code regression interrupted the application
+
+<details><summary>Incident details</summary>
+
+- Name · Brief alert during planned failover test
+- Signal · Transient health warning fired on search\_index during scheduled maintenance window
+- Component · search\_index
+- Timestamp · 2026-12-16T21:00:00\+00:00
+- Id · INC-1A4421
+- Origin · upload
+- Created at · 2026-12-23T17:22:42.549107\+00:00
+
+</details>
+
+<details><summary>Detection</summary>
+
+- Incident status · false\_alarm
+- Failure domain · unknown
+- Severity · low
+- First affected component · none
+- Business impact · No verified business impact
+- Affected components · —
+- **Related alerts**
+  - EV-1-001
+- **Detection rationale**
+  - 0 failure sources, 3 healthy sources. 0 observed components, 0 SLA or freshness signals, 0 business signals.
+  - 0 downstream dependencies mapped. Spread requires observed failure.
+- **Evidence refs**
+  - EV-1-006
+  - EV-1-005
+  - EV-1-002
+  - EV-1-003
+  - EV-1-007
+  - EV-1-004
+- Confidence · 0.95
+
+</details>
+
+<details><summary>Diagnosis and causal chain</summary>
+
+- Status · false\_alarm
+- Symptom · Transient health warning fired on search\_index during scheduled maintenance window
+- Root cause · Independent health checks show no corroborating failure.
+- **Evidence refs**
+  - EV-1-006
+  - EV-1-005
+  - EV-1-002
+  - EV-1-003
+  - EV-1-007
+  - EV-1-004
+- Affected component · none
+- **Causal chain**
+  - **1**
+    - Description · search\_index · baseline normal
+    - **Evidence refs**
+      - EV-1-006
+    - Timestamp · 2026-12-16T20:40:00\+00:00
+  - **2**
+    - Description · search\_sync · success
+    - **Evidence refs**
+      - EV-1-005
+    - Timestamp · 2026-12-16T20:45:00\+00:00
+  - **3**
+    - Description · 2026-12-16T20:46:00Z component=search\_sync INFO pipeline completed cleanly
+    - **Evidence refs**
+      - EV-1-002
+    - Timestamp · 2026-12-16T20:46:00\+00:00
+  - **4**
+    - Description · 2026-12-16T20:52:00Z component=search\_index INFO endpoint healthy, api healthy, no throttling, latency normal
+    - **Evidence refs**
+      - EV-1-003
+    - Timestamp · 2026-12-16T20:52:00\+00:00
+  - **5**
+    - Description · search\_index · latency normal endpoint healthy capacity normal
+    - **Evidence refs**
+      - EV-1-007
+    - Timestamp · 2026-12-16T20:53:00\+00:00
+  - **6**
+    - Description · 2026-12-16T20:55:00Z component=search\_index INFO resources healthy, configuration unchanged, application healthy, no exceptions
+    - **Evidence refs**
+      - EV-1-004
+    - Timestamp · 2026-12-16T20:55:00\+00:00
+- Confidence · 0.95
+- Confidence basis · heuristic · 0 failure sources, 3 healthy sources. 0 observed components, 0 SLA or freshness signals, 0 business signals.
+- Missing evidence · —
+- **Alternative explanations**
+  - A resource limit or runtime setting disrupted execution
+  - An external endpoint failed or throttled requests
+  - An upstream execution or scheduling interruption stopped delivery
+  - A code regression interrupted the application
+- Outcome · false\_alarm
+- Severity · low
+- Domain · unknown
+- Affected components · —
+- **Causal sequence**
+  - search\_index · baseline normal
+  - search\_sync · success
+  - 2026-12-16T20:46:00Z component=search\_sync INFO pipeline completed cleanly
+  - 2026-12-16T20:52:00Z component=search\_index INFO endpoint healthy, api healthy, no throttling, latency normal
+  - search\_index · latency normal endpoint healthy capacity normal
+  - 2026-12-16T20:55:00Z component=search\_index INFO resources healthy, configuration unchanged, application healthy, no exceptions
+- Limitations · —
+
+</details>
+
+<details><summary>Timeline</summary>
+
+- **1**
+  - Description · search\_index · baseline normal
+  - **Evidence refs**
+    - EV-1-006
+  - Timestamp · 2026-12-16T20:40:00\+00:00
+- **2**
+  - Description · search\_sync · success
+  - **Evidence refs**
+    - EV-1-005
+  - Timestamp · 2026-12-16T20:45:00\+00:00
+- **3**
+  - Description · 2026-12-16T20:46:00Z component=search\_sync INFO pipeline completed cleanly
+  - **Evidence refs**
+    - EV-1-002
+  - Timestamp · 2026-12-16T20:46:00\+00:00
+- **4**
+  - Description · 2026-12-16T20:52:00Z component=search\_index INFO endpoint healthy, api healthy, no throttling, latency normal
+  - **Evidence refs**
+    - EV-1-003
+  - Timestamp · 2026-12-16T20:52:00\+00:00
+- **5**
+  - Description · search\_index · latency normal endpoint healthy capacity normal
+  - **Evidence refs**
+    - EV-1-007
+  - Timestamp · 2026-12-16T20:53:00\+00:00
+- **6**
+  - Description · 2026-12-16T20:55:00Z component=search\_index INFO resources healthy, configuration unchanged, application healthy, no exceptions
+  - **Evidence refs**
+    - EV-1-004
+  - Timestamp · 2026-12-16T20:55:00\+00:00
+- **7**
+  - Description · Transient health warning fired on search\_index during scheduled maintenance window
+  - **Evidence refs**
+    - EV-1-001
+  - Timestamp · 2026-12-16T21:00:00\+00:00
+
+</details>
+
+<details><summary>Hypotheses</summary>
+
+- **1**
+  - Id · H-01
+  - Domain · infrastructure\_configuration
+  - Description · A resource limit or runtime setting disrupted execution
+  - Status · contradicted
+  - Supporting evidence · —
+  - **Contradicting evidence**
+    - EV-1-007
+    - EV-1-004
+  - Reasoning summary · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.
+  - Confidence · 0.0
+  - Origin · playbook
+  - Mechanism · —
+  - Rationale · —
+  - Evidence needed · —
+  - Revision history · —
+- **2**
+  - Id · H-02
+  - Domain · api\_dependency
+  - Description · An external endpoint failed or throttled requests
+  - Status · contradicted
+  - Supporting evidence · —
+  - **Contradicting evidence**
+    - EV-1-003
+    - EV-1-007
+  - Reasoning summary · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.
+  - Confidence · 0.0
+  - Origin · playbook
+  - Mechanism · —
+  - Rationale · —
+  - Evidence needed · —
+  - Revision history · —
+- **3**
+  - Id · H-03
+  - Domain · data\_pipeline
+  - Description · An upstream execution or scheduling interruption stopped delivery
+  - Status · contradicted
+  - Supporting evidence · —
+  - **Contradicting evidence**
+    - EV-1-002
+  - Reasoning summary · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.
+  - Confidence · 0.0
+  - Origin · playbook
+  - Mechanism · —
+  - Rationale · —
+  - Evidence needed · —
+  - Revision history · —
+- **4**
+  - Id · H-04
+  - Domain · application\_code
+  - Description · A code regression interrupted the application
+  - Status · contradicted
+  - Supporting evidence · —
+  - **Contradicting evidence**
+    - EV-1-004
+  - Reasoning summary · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.
+  - Confidence · 0.0
+  - Origin · playbook
+  - Mechanism · —
+  - Rationale · —
+  - Evidence needed · —
+  - Revision history · —
+
+</details>
+
+<details><summary>Dependency graph</summary>
+
+- **Upstream**
+  - search\_sync
+- Downstream · —
+- **Evidence refs**
+  - EV-1-008
+
+</details>
+
+<details><summary>Evidence</summary>
+
+- **1**
+  - Path · intake/signal
+  - Record · 1
+  - Kind · signal
+  - Content · Transient health warning fired on search\_index during scheduled maintenance window
+  - Component · search\_index
+  - Timestamp · 2026-12-16T21:00:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-001
+  - Retrieved at · 2026-12-23T17:22:42.582442\+00:00
+  - Tool · read\_signal
+  - Content ref · intake/signal\#1
+- **2**
+  - Path · logs/service.log
+  - Record · 1
+  - Kind · logs
+  - Content · 2026-12-16T20:46:00Z component=search\_sync INFO pipeline completed cleanly
+  - Component · search\_sync
+  - Timestamp · 2026-12-16T20:46:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-002
+  - Retrieved at · 2026-12-23T17:22:42.587323\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#1
+- **3**
+  - Path · logs/service.log
+  - Record · 2
+  - Kind · logs
+  - Content · 2026-12-16T20:52:00Z component=search\_index INFO endpoint healthy, api healthy, no throttling, latency normal
+  - Component · search\_index
+  - Timestamp · 2026-12-16T20:52:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-003
+  - Retrieved at · 2026-12-23T17:22:42.587490\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#2
+- **4**
+  - Path · logs/service.log
+  - Record · 3
+  - Kind · logs
+  - Content · 2026-12-16T20:55:00Z component=search\_index INFO resources healthy, configuration unchanged, application healthy, no exceptions
+  - Component · search\_index
+  - Timestamp · 2026-12-16T20:55:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-004
+  - Retrieved at · 2026-12-23T17:22:42.587536\+00:00
+  - Tool · search\_logs
+  - Content ref · logs/service.log\#3
+- **5**
+  - Path · metadata/pipeline\_runs.json
+  - Record · 1
+  - Kind · runs
+  - Content · \{"timestamp": "2026-12-16T20:45:00Z", "component": "search\_sync", "status": "success"\}
+  - Component · search\_sync
+  - Timestamp · 2026-12-16T20:45:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-005
+  - Retrieved at · 2026-12-23T17:22:42.591610\+00:00
+  - Tool · get\_pipeline\_runs
+  - Content ref · metadata/pipeline\_runs.json\#1
+- **6**
+  - Path · metrics/health.csv
+  - Record · 1
+  - Kind · metrics
+  - Content · \{"timestamp": "2026-12-16T20:40:00Z", "component": "search\_index", "observation": "baseline normal"\}
+  - Component · search\_index
+  - Timestamp · 2026-12-16T20:40:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-006
+  - Retrieved at · 2026-12-23T17:22:42.593765\+00:00
+  - Tool · get\_metric\_series
+  - Content ref · metrics/health.csv\#1
+- **7**
+  - Path · metrics/health.csv
+  - Record · 2
+  - Kind · metrics
+  - Content · \{"timestamp": "2026-12-16T20:53:00Z", "component": "search\_index", "observation": "latency normal endpoint healthy capacity normal"\}
+  - Component · search\_index
+  - Timestamp · 2026-12-16T20:53:00\+00:00
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-007
+  - Retrieved at · 2026-12-23T17:22:42.593828\+00:00
+  - Tool · get\_metric\_series
+  - Content ref · metrics/health.csv\#2
+- **8**
+  - Path · metadata/dependencies.json
+  - Record · 1
+  - Kind · dependencies
+  - Content · \{"from": "search\_sync", "to": "search\_index"\}
+  - Component · 
+  - Timestamp · —
+  - Flagged · False
+  - Upstream · \('search\_sync',\)
+  - Downstream · \('search\_index',\)
+  - Id · EV-1-008
+  - Retrieved at · 2026-12-23T17:22:42.596435\+00:00
+  - Tool · trace\_dependencies
+  - Content ref · metadata/dependencies.json\#1
+- **9**
+  - Path · configuration/current.yaml
+  - Record · 1
+  - Kind · configuration
+  - Content · \{"component": "search\_index", "maintenance\_window": "scheduled", "auto\_recovery": "enabled"\}
+  - Component · search\_index
+  - Timestamp · —
+  - Flagged · False
+  - Upstream · \(\)
+  - Downstream · \(\)
+  - Id · EV-1-009
+  - Retrieved at · 2026-12-23T17:22:42.627210\+00:00
+  - Tool · inspect\_configuration
+  - Content ref · configuration/current.yaml\#1
+
+</details>
+
+<details><summary>Remediation, validation and rollback</summary>
+
+- Action · Verify alert conditions
+- **Target**
+  - Component · none
+  - File · —
+- Proposed change · Compare the alert threshold with current health checks before changing anything.
+- Reason · Independent health checks show no corroborating failure.
+- Status · proposed\_not\_applied
+- Risk · Acting on incomplete evidence may worsen the incident.
+- Impact · —
+- **Validation plan**
+  - Reproduce the signal in an isolated environment.
+  - Compare against the last healthy observation.
+  - Check downstream outputs and SLA compliance with the service owner.
+- Rollback plan · No system change proposed.
+- **Evidence refs**
+  - EV-1-006
+  - EV-1-005
+  - EV-1-002
+  - EV-1-003
+  - EV-1-007
+  - EV-1-004
+
+</details>
+
+<details><summary>Approval</summary>
+
+- Status · pending\_approval
+- Reviewer · —
+- Decision · —
+- Comments · —
+- Decided at · —
+- Changes applied · False
+
+</details>
+
+<details><summary>Audit trace</summary>
+
+- Incident id · INC-1A4421
+- Run · 1
+- **Trace**
+  - **1**
+    - Sequence · 1
+    - Stage · observe
+    - Event · Signal received · 6 source types · mock / local-rules-v1
+    - Timestamp · 2026-12-23T17:22:42.577904\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **2**
+    - Sequence · 2
+    - Stage · observe
+    - Event · Retrieved 1 signal records
+    - Timestamp · 2026-12-23T17:22:42.582540\+00:00
+    - Tool · read\_signal
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-001
+    - Round · 0
+    - Detail · —
+  - **3**
+    - Sequence · 3
+    - Stage · detect
+    - Event · Checking for independent failure and health signals
+    - Timestamp · 2026-12-23T17:22:42.584705\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **4**
+    - Sequence · 4
+    - Stage · detect
+    - Event · Retrieved 3 logs records
+    - Timestamp · 2026-12-23T17:22:42.587623\+00:00
+    - Tool · search\_logs
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-002
+      - EV-1-003
+      - EV-1-004
+    - Round · 0
+    - Detail · —
+  - **5**
+    - Sequence · 5
+    - Stage · detect
+    - Event · Retrieved 1 runs records
+    - Timestamp · 2026-12-23T17:22:42.591690\+00:00
+    - Tool · get\_pipeline\_runs
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-005
+    - Round · 0
+    - Detail · —
+  - **6**
+    - Sequence · 6
+    - Stage · detect
+    - Event · Retrieved 2 metrics records
+    - Timestamp · 2026-12-23T17:22:42.593876\+00:00
+    - Tool · get\_metric\_series
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-006
+      - EV-1-007
+    - Round · 0
+    - Detail · —
+  - **7**
+    - Sequence · 7
+    - Stage · detect
+    - Event · Retrieved 1 dependencies records
+    - Timestamp · 2026-12-23T17:22:42.596535\+00:00
+    - Tool · trace\_dependencies
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-008
+    - Round · 0
+    - Detail · —
+  - **8**
+    - Sequence · 8
+    - Stage · detect
+    - Event · Scoring dated observations from 24 hours before through one hour after the signal
+    - Timestamp · 2026-12-23T17:22:42.604125\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **9**
+    - Sequence · 9
+    - Stage · investigate
+    - Event · Opened H-01 · A resource limit or runtime setting disrupted execution
+    - Timestamp · 2026-12-23T17:22:42.608862\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **10**
+    - Sequence · 10
+    - Stage · investigate
+    - Event · Opened H-02 · An external endpoint failed or throttled requests
+    - Timestamp · 2026-12-23T17:22:42.611896\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **11**
+    - Sequence · 11
+    - Stage · investigate
+    - Event · Opened H-03 · An upstream execution or scheduling interruption stopped delivery
+    - Timestamp · 2026-12-23T17:22:42.617464\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **12**
+    - Sequence · 12
+    - Stage · investigate
+    - Event · Opened H-04 · A code regression interrupted the application
+    - Timestamp · 2026-12-23T17:22:42.620100\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 0
+    - Detail · —
+  - **13**
+    - Sequence · 13
+    - Stage · investigate
+    - Event · Round 1 · compare candidates against retrieved sources
+    - Timestamp · 2026-12-23T17:22:42.624904\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 1
+    - Detail · —
+  - **14**
+    - Sequence · 14
+    - Stage · investigate
+    - Event · Retrieved 1 configuration records
+    - Timestamp · 2026-12-23T17:22:42.627289\+00:00
+    - Tool · inspect\_configuration
+    - **Parameters**
+      - Component · —
+      - Keywords · —
+      - Start · —
+      - End · —
+      - Near · 2026-12-16T21:00:00\+00:00
+      - Limit · 40
+    - **Evidence refs**
+      - EV-1-009
+    - Round · 1
+    - Detail · —
+  - **15**
+    - Sequence · 15
+    - Stage · investigate
+    - Event · H-01 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.
+    - Timestamp · 2026-12-23T17:22:42.638209\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-007
+      - EV-1-004
+    - Round · 1
+    - Detail · —
+  - **16**
+    - Sequence · 16
+    - Stage · investigate
+    - Event · H-02 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.
+    - Timestamp · 2026-12-23T17:22:42.644893\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-003
+      - EV-1-007
+    - Round · 1
+    - Detail · —
+  - **17**
+    - Sequence · 17
+    - Stage · investigate
+    - Event · H-03 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.
+    - Timestamp · 2026-12-23T17:22:42.652587\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-002
+    - Round · 1
+    - Detail · —
+  - **18**
+    - Sequence · 18
+    - Stage · investigate
+    - Event · H-04 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.
+    - Timestamp · 2026-12-23T17:22:42.659585\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-004
+    - Round · 1
+    - Detail · —
+  - **19**
+    - Sequence · 19
+    - Stage · diagnose
+    - Event · Available sources exhausted
+    - Timestamp · 2026-12-23T17:22:42.663139\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 1
+    - Detail · —
+  - **20**
+    - Sequence · 20
+    - Stage · diagnose
+    - Event · false\_alarm · false\_alarm · 95%
+    - Timestamp · 2026-12-23T17:22:42.668163\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-006
+      - EV-1-005
+      - EV-1-002
+      - EV-1-003
+      - EV-1-007
+      - EV-1-004
+    - Round · 1
+    - Detail · —
+  - **21**
+    - Sequence · 21
+    - Stage · recommend
+    - Event · Verify alert conditions · proposed only
+    - Timestamp · 2026-12-23T17:22:42.672055\+00:00
+    - Tool · —
+    - Parameters · —
+    - **Evidence refs**
+      - EV-1-006
+      - EV-1-005
+      - EV-1-002
+      - EV-1-003
+      - EV-1-007
+      - EV-1-004
+    - Round · 1
+    - Detail · —
+  - **22**
+    - Sequence · 22
+    - Stage · approval
+    - Event · Awaiting human review · no changes applied
+    - Timestamp · 2026-12-23T17:22:42.684414\+00:00
+    - Tool · —
+    - Parameters · —
+    - Evidence refs · —
+    - Round · 1
+    - Detail · —
+
+</details>
+
+<details><summary>Usage</summary>
+
+- Provider · mock
+- Model · local-rules-v1
+- Returned model · —
+- Prompt version · planner-1.0
+- Temperature · —
+- Seed · —
+- Input tokens · —
+- Output tokens · —
+- Tool calls · 6
+- Rounds · 1
+- Rounds completed · 1
+- Duration ms · 110
+- External services · —
+- **Limits**
+  - Seconds · 900.0
+  - Calls · 12
+  - Hypotheses · 4
+  - Rounds · 4
+  - Tokens · 4096
+  - Model calls · 12
+  - Evidence records · 200
+  - Evidence bytes · 24000
+  - Model timeout seconds · 60.0
+- Stop reason · Available sources exhausted
+- Playbook version · 597c91b952f2
+- Mode · deterministic
+- Model calls · 0
+- Fallback count · 0
+
+</details>

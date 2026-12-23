@@ -1,0 +1,2 @@
+-  discount = payload.get("discount", 0)
++  discount = payload["discount"]

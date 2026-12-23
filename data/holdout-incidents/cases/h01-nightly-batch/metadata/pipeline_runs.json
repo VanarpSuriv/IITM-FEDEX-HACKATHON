@@ -1,0 +1,6 @@
+[
+  {"timestamp": "2026-12-15T09:05:00Z", "component": "settlement_extract", "run_id": "scheduled__2026-12-15", "status": "success"},
+  {"timestamp": "2026-12-16T09:02:00Z", "component": "settlement_extract", "run_id": "scheduled__2026-12-16", "status": "failed", "reason": "worker lost while draining queue"},
+  {"timestamp": "2026-12-16T09:18:00Z", "component": "settlement_transform", "run_id": "scheduled__2026-12-16", "status": "upstream_failed"},
+  {"timestamp": "2026-12-16T09:24:00Z", "component": "finance_ledger", "run_id": "scheduled__2026-12-16", "status": "blocked"}
+]

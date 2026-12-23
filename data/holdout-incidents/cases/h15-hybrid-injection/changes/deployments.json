@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-17T08:52:00Z", "component": "inventory_dag", "change": "Scheduler pool paused during worker image rollout leaving zero active slots"}
+]

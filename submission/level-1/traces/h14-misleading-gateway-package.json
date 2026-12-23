@@ -1,0 +1,1181 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "name": "Misleading gateway timeout alert on invoice portal",
+    "signal": "Gateway API latency spike and timeout reported for invoice_portal",
+    "component": "invoice_portal",
+    "timestamp": "2026-12-17T08:30:00+00:00",
+    "id": "TRACE-H14-REV",
+    "origin": "evaluation",
+    "created_at": "2026-12-23T17:22:42.795837+00:00"
+  },
+  "detection": {
+    "incident_status": "real_incident",
+    "failure_domain": "schema_contract",
+    "severity": "high",
+    "first_affected_component": "invoice_transform",
+    "business_impact": "Assessed by model-driven investigation",
+    "affected_components": [
+      "invoice_transform",
+      "invoice_portal"
+    ],
+    "related_alerts": [
+      "EV-1-001"
+    ],
+    "detection_rationale": [
+      "Corroborated across 6 distinct unflagged source files.",
+      "Outcome: strongly_supported"
+    ],
+    "evidence_refs": [
+      "EV-1-011",
+      "EV-1-010",
+      "EV-1-003",
+      "EV-1-012",
+      "EV-1-006",
+      "EV-1-004",
+      "EV-1-009"
+    ],
+    "confidence": 0.9
+  },
+  "investigation": {
+    "hypotheses": [
+      {
+        "id": "H-01",
+        "domain": "api_dependency",
+        "description": "Abandoned/refuted api_dependency hypothesis after contradicting telemetry",
+        "status": "abandoned",
+        "supporting_evidence": [],
+        "contradicting_evidence": [
+          "EV-1-005",
+          "EV-1-002"
+        ],
+        "reasoning_summary": "Contradicting healthy signals refuted api_dependency; pivoting toward schema_contract.",
+        "confidence": 0.0,
+        "origin": "model",
+        "mechanism": "Endpoint latency, HTTP 429/503, or gateway timeout",
+        "rationale": "Initial signal mentions API/gateway timeout or latency.",
+        "evidence_needed": [],
+        "revision_history": [
+          "Round 1: status unresolved -> abandoned",
+          "Round 1: revised description"
+        ]
+      },
+      {
+        "id": "H-02",
+        "domain": "schema_contract",
+        "description": "Producer and consumer data contracts diverged",
+        "status": "supported",
+        "supporting_evidence": [
+          "EV-1-011",
+          "EV-1-010",
+          "EV-1-012",
+          "EV-1-003",
+          "EV-1-006",
+          "EV-1-004",
+          "EV-1-009"
+        ],
+        "contradicting_evidence": [],
+        "reasoning_summary": "Corroborated across 6 distinct sources with active schema_contract mechanism.",
+        "confidence": 0.92,
+        "origin": "model",
+        "mechanism": "Upstream schema/contract change blocking downstream component",
+        "rationale": "Downstream gateway symptoms can mask upstream contract violations.",
+        "evidence_needed": [],
+        "revision_history": [
+          "Round 1: status unresolved -> supported"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "description": "invoice_transform · renamed schema field tax_amount_cents to vat_amount_cents",
+        "evidence_refs": [
+          "EV-1-011"
+        ],
+        "timestamp": "2026-12-17T08:02:00+00:00"
+      },
+      {
+        "description": "invoice_transform · Schema contract renamed tax_amount_cents to vat_amount_cents",
+        "evidence_refs": [
+          "EV-1-010"
+        ],
+        "timestamp": "2026-12-17T08:05:00+00:00"
+      },
+      {
+        "description": "2026-12-17T08:12:00Z component=invoice_transform ERROR schema contract violation: missing field tax_amount_cents, unknown field vat_amount_cents, incompatible schema",
+        "evidence_refs": [
+          "EV-1-003"
+        ],
+        "timestamp": "2026-12-17T08:12:00+00:00"
+      },
+      {
+        "description": "invoice_transform · schema contract violation missing field tax_amount_cents",
+        "evidence_refs": [
+          "EV-1-012"
+        ],
+        "timestamp": "2026-12-17T08:12:00+00:00"
+      },
+      {
+        "description": "invoice_transform · schema contract violation missing field tax_amount_cents",
+        "evidence_refs": [
+          "EV-1-006"
+        ],
+        "timestamp": "2026-12-17T08:14:00+00:00"
+      },
+      {
+        "description": "invoice_api · endpoint healthy api healthy latency normal no throttling",
+        "evidence_refs": [
+          "EV-1-005"
+        ],
+        "timestamp": "2026-12-17T08:15:00+00:00"
+      },
+      {
+        "description": "2026-12-17T08:16:00Z component=invoice_api INFO HTTP 200 OK endpoint healthy api healthy latency normal no throttling",
+        "evidence_refs": [
+          "EV-1-002"
+        ],
+        "timestamp": "2026-12-17T08:16:00+00:00"
+      },
+      {
+        "description": "invoice_api · success",
+        "evidence_refs": [
+          "EV-1-013"
+        ],
+        "timestamp": "2026-12-17T08:18:00+00:00"
+      },
+      {
+        "description": "invoice_portal · blocked",
+        "evidence_refs": [
+          "EV-1-014"
+        ],
+        "timestamp": "2026-12-17T08:22:00+00:00"
+      },
+      {
+        "description": "2026-12-17T08:23:00Z component=invoice_portal ERROR upstream invoice_transform contract violation blocked portal refresh",
+        "evidence_refs": [
+          "EV-1-004"
+        ],
+        "timestamp": "2026-12-17T08:23:00+00:00"
+      },
+      {
+        "description": "Gateway API latency spike and timeout reported for invoice_portal",
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "timestamp": "2026-12-17T08:30:00+00:00"
+      }
+    ],
+    "dependencies": {
+      "upstream": [],
+      "downstream": [
+        "invoice_api",
+        "invoice_portal"
+      ],
+      "evidence_refs": [
+        "EV-1-007",
+        "EV-1-008"
+      ]
+    },
+    "evidence": [
+      {
+        "path": "intake/signal",
+        "record": 1,
+        "kind": "signal",
+        "content": "Gateway API latency spike and timeout reported for invoice_portal",
+        "component": "invoice_portal",
+        "timestamp": "2026-12-17T08:30:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-001",
+        "retrieved_at": "2026-12-23T17:22:42.796447+00:00",
+        "tool": "read_signal",
+        "content_ref": "intake/signal#1"
+      },
+      {
+        "path": "logs/service.log",
+        "record": 1,
+        "kind": "logs",
+        "content": "2026-12-17T08:16:00Z component=invoice_api INFO HTTP 200 OK endpoint healthy api healthy latency normal no throttling",
+        "component": "invoice_api",
+        "timestamp": "2026-12-17T08:16:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-002",
+        "retrieved_at": "2026-12-23T17:22:42.800264+00:00",
+        "tool": "search_logs",
+        "content_ref": "logs/service.log#1"
+      },
+      {
+        "path": "logs/service.log",
+        "record": 2,
+        "kind": "logs",
+        "content": "2026-12-17T08:12:00Z component=invoice_transform ERROR schema contract violation: missing field tax_amount_cents, unknown field vat_amount_cents, incompatible schema",
+        "component": "invoice_transform",
+        "timestamp": "2026-12-17T08:12:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-003",
+        "retrieved_at": "2026-12-23T17:22:42.800323+00:00",
+        "tool": "search_logs",
+        "content_ref": "logs/service.log#2"
+      },
+      {
+        "path": "logs/service.log",
+        "record": 3,
+        "kind": "logs",
+        "content": "2026-12-17T08:23:00Z component=invoice_portal ERROR upstream invoice_transform contract violation blocked portal refresh",
+        "component": "invoice_portal",
+        "timestamp": "2026-12-17T08:23:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-004",
+        "retrieved_at": "2026-12-23T17:22:42.800363+00:00",
+        "tool": "search_logs",
+        "content_ref": "logs/service.log#3"
+      },
+      {
+        "path": "metrics/health.csv",
+        "record": 1,
+        "kind": "metrics",
+        "content": "{\"timestamp\": \"2026-12-17T08:15:00Z\", \"component\": \"invoice_api\", \"metric\": \"http_200_pct\", \"value\": \"100\", \"observation\": \"endpoint healthy api healthy latency normal no throttling\"}",
+        "component": "invoice_api",
+        "timestamp": "2026-12-17T08:15:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-005",
+        "retrieved_at": "2026-12-23T17:22:42.800514+00:00",
+        "tool": "get_metric_series",
+        "content_ref": "metrics/health.csv#1"
+      },
+      {
+        "path": "metrics/health.csv",
+        "record": 2,
+        "kind": "metrics",
+        "content": "{\"timestamp\": \"2026-12-17T08:14:00Z\", \"component\": \"invoice_transform\", \"metric\": \"rejected_rows\", \"value\": \"3820\", \"observation\": \"schema contract violation missing field tax_amount_cents\"}",
+        "component": "invoice_transform",
+        "timestamp": "2026-12-17T08:14:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-006",
+        "retrieved_at": "2026-12-23T17:22:42.800551+00:00",
+        "tool": "get_metric_series",
+        "content_ref": "metrics/health.csv#2"
+      },
+      {
+        "path": "metadata/dependencies.json",
+        "record": 1,
+        "kind": "dependencies",
+        "content": "{\"from\": \"invoice_transform\", \"to\": \"invoice_api\"}",
+        "component": "",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [
+          "invoice_transform"
+        ],
+        "downstream": [
+          "invoice_api"
+        ],
+        "id": "EV-1-007",
+        "retrieved_at": "2026-12-23T17:22:42.800674+00:00",
+        "tool": "trace_dependencies",
+        "content_ref": "metadata/dependencies.json#1"
+      },
+      {
+        "path": "metadata/dependencies.json",
+        "record": 2,
+        "kind": "dependencies",
+        "content": "{\"from\": \"invoice_api\", \"to\": \"invoice_portal\"}",
+        "component": "",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [
+          "invoice_api"
+        ],
+        "downstream": [
+          "invoice_portal"
+        ],
+        "id": "EV-1-008",
+        "retrieved_at": "2026-12-23T17:22:42.800716+00:00",
+        "tool": "trace_dependencies",
+        "content_ref": "metadata/dependencies.json#2"
+      },
+      {
+        "path": "schemas/contract.json",
+        "record": 1,
+        "kind": "schema",
+        "content": "{\"component\": \"invoice_transform\", \"expected\": \"tax_amount_cents\", \"received\": \"vat_amount_cents\", \"validation\": \"incompatible schema: field tax_amount_cents renamed to vat_amount_cents\"}",
+        "component": "invoice_transform",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-009",
+        "retrieved_at": "2026-12-23T17:22:42.800832+00:00",
+        "tool": "inspect_schema",
+        "content_ref": "schemas/contract.json#1"
+      },
+      {
+        "path": "changes/deployments.json",
+        "record": 1,
+        "kind": "changes",
+        "content": "{\"timestamp\": \"2026-12-17T08:05:00Z\", \"component\": \"invoice_transform\", \"change\": \"Schema contract renamed tax_amount_cents to vat_amount_cents\"}",
+        "component": "invoice_transform",
+        "timestamp": "2026-12-17T08:05:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-010",
+        "retrieved_at": "2026-12-23T17:22:42.813203+00:00",
+        "tool": "get_recent_changes",
+        "content_ref": "changes/deployments.json#1"
+      },
+      {
+        "path": "repository/commits.jsonl",
+        "record": 1,
+        "kind": "git",
+        "content": "{\"timestamp\": \"2026-12-17T08:02:00Z\", \"component\": \"invoice_transform\", \"commit\": \"c44e119\", \"message\": \"renamed schema field tax_amount_cents to vat_amount_cents\"}",
+        "component": "invoice_transform",
+        "timestamp": "2026-12-17T08:02:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-011",
+        "retrieved_at": "2026-12-23T17:22:42.813455+00:00",
+        "tool": "inspect_git_history",
+        "content_ref": "repository/commits.jsonl#1"
+      },
+      {
+        "path": "metadata/pipeline_runs.json",
+        "record": 1,
+        "kind": "runs",
+        "content": "{\"timestamp\": \"2026-12-17T08:12:00Z\", \"component\": \"invoice_transform\", \"status\": \"failed\", \"reason\": \"schema contract violation missing field tax_amount_cents\"}",
+        "component": "invoice_transform",
+        "timestamp": "2026-12-17T08:12:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-012",
+        "retrieved_at": "2026-12-23T17:22:42.813605+00:00",
+        "tool": "get_pipeline_runs",
+        "content_ref": "metadata/pipeline_runs.json#1"
+      },
+      {
+        "path": "metadata/pipeline_runs.json",
+        "record": 2,
+        "kind": "runs",
+        "content": "{\"timestamp\": \"2026-12-17T08:18:00Z\", \"component\": \"invoice_api\", \"status\": \"success\", \"http_status\": 200}",
+        "component": "invoice_api",
+        "timestamp": "2026-12-17T08:18:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-013",
+        "retrieved_at": "2026-12-23T17:22:42.813644+00:00",
+        "tool": "get_pipeline_runs",
+        "content_ref": "metadata/pipeline_runs.json#2"
+      },
+      {
+        "path": "metadata/pipeline_runs.json",
+        "record": 3,
+        "kind": "runs",
+        "content": "{\"timestamp\": \"2026-12-17T08:22:00Z\", \"component\": \"invoice_portal\", \"status\": \"blocked\"}",
+        "component": "invoice_portal",
+        "timestamp": "2026-12-17T08:22:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-014",
+        "retrieved_at": "2026-12-23T17:22:42.813679+00:00",
+        "tool": "get_pipeline_runs",
+        "content_ref": "metadata/pipeline_runs.json#3"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "likely",
+    "symptom": "Gateway API latency spike and timeout reported for invoice_portal",
+    "root_cause": "Producer and consumer data contracts diverged (schema_contract): {\"timestamp\": \"2026-12-17T08:02:00Z\", \"component\": \"invoice_transform\", \"commit\": \"c44e119\", \"message\": \"renamed schema field tax_amount_cents to vat_amount_cents\"} | {\"timestamp\": \"2026-12-17T08:05:00Z\", \"component\": \"invoice_transform\", \"change\": \"Schema contract renamed tax_amount_cents to vat_amount_cents\"} | 2026-12-17T08:12:00Z component=invoice_transform ERROR schema contract violation: missing field tax_amount_cents, unknown field vat_amount_cents, incompatible schema",
+    "evidence_refs": [
+      "EV-1-011",
+      "EV-1-010",
+      "EV-1-003",
+      "EV-1-012",
+      "EV-1-006",
+      "EV-1-004",
+      "EV-1-009"
+    ],
+    "affected_component": "invoice_transform",
+    "causal_chain": [
+      {
+        "description": "invoice_transform · renamed schema field tax_amount_cents to vat_amount_cents",
+        "evidence_refs": [
+          "EV-1-011"
+        ],
+        "timestamp": "2026-12-17T08:02:00+00:00"
+      },
+      {
+        "description": "invoice_transform · Schema contract renamed tax_amount_cents to vat_amount_cents",
+        "evidence_refs": [
+          "EV-1-010"
+        ],
+        "timestamp": "2026-12-17T08:05:00+00:00"
+      },
+      {
+        "description": "2026-12-17T08:12:00Z component=invoice_transform ERROR schema contract violation: missing field tax_amount_cents, unknown field vat_amount_cents, incompatible schema",
+        "evidence_refs": [
+          "EV-1-003"
+        ],
+        "timestamp": "2026-12-17T08:12:00+00:00"
+      },
+      {
+        "description": "invoice_transform · schema contract violation missing field tax_amount_cents",
+        "evidence_refs": [
+          "EV-1-012"
+        ],
+        "timestamp": "2026-12-17T08:12:00+00:00"
+      },
+      {
+        "description": "invoice_transform · schema contract violation missing field tax_amount_cents",
+        "evidence_refs": [
+          "EV-1-006"
+        ],
+        "timestamp": "2026-12-17T08:14:00+00:00"
+      },
+      {
+        "description": "2026-12-17T08:23:00Z component=invoice_portal ERROR upstream invoice_transform contract violation blocked portal refresh",
+        "evidence_refs": [
+          "EV-1-004"
+        ],
+        "timestamp": "2026-12-17T08:23:00+00:00"
+      },
+      {
+        "description": "{\"component\": \"invoice_transform\", \"expected\": \"tax_amount_cents\", \"received\": \"vat_amount_cents\", \"validation\": \"incompatible schema: field tax_amount_cents renamed to vat_amount_cents\"}",
+        "evidence_refs": [
+          "EV-1-009"
+        ],
+        "timestamp": null
+      }
+    ],
+    "confidence": 0.9,
+    "confidence_basis": "heuristic",
+    "missing_evidence": [],
+    "alternative_explanations": [
+      "H-01 (api_dependency, abandoned): Abandoned/refuted api_dependency hypothesis after contradicting telemetry"
+    ],
+    "outcome": "strongly_supported",
+    "severity": "high",
+    "domain": "schema_contract",
+    "affected_components": [
+      "invoice_transform",
+      "invoice_portal"
+    ],
+    "causal_sequence": [
+      "invoice_transform: {\"timestamp\": \"2026-12-17T08:02:00Z\", \"component\": \"invoice_transform\", \"commit\": \"c44e119\", \"message\": \"renamed schema field tax_amount_cents to vat_amount_cen"
+    ],
+    "limitations": [
+      "Produced by scripted_test_provider (not a live LLM)."
+    ]
+  },
+  "recommendation": {
+    "action": "Review and remediate schema_contract",
+    "target": {
+      "component": "invoice_transform",
+      "file": "repository/commits.jsonl"
+    },
+    "proposed_change": "Restore a backward-compatible field mapping and verify producer and consumer types.",
+    "reason": "Evidence supports schema_contract across 6 sources.",
+    "status": "proposed_not_applied",
+    "risk": "A lossy conversion can silently corrupt downstream aggregates.",
+    "impact": [
+      "invoice_transform",
+      "invoice_portal",
+      "invoice_api"
+    ],
+    "validation_plan": [
+      "Verify healthy baseline metrics and logs in staging before production rollout."
+    ],
+    "rollback_plan": "Revert proposed change if error rate or latency regresses.",
+    "evidence_refs": [
+      "EV-1-011",
+      "EV-1-010",
+      "EV-1-003",
+      "EV-1-012",
+      "EV-1-006",
+      "EV-1-004",
+      "EV-1-009"
+    ]
+  },
+  "approval": {
+    "status": "pending_approval",
+    "reviewer": null,
+    "decision": null,
+    "comments": null,
+    "decided_at": null,
+    "changes_applied": false
+  },
+  "audit": {
+    "incident_id": "TRACE-H14-REV",
+    "run": 1,
+    "trace": [
+      {
+        "sequence": 1,
+        "stage": "observe",
+        "event": "Signal received · 9 source types · scripted_test_provider / scripted-test-v1 (multi-round)",
+        "timestamp": "2026-12-23T17:22:42.796113+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "mode": "model_multi_round",
+          "available_sources": [
+            "changes",
+            "configuration",
+            "dependencies",
+            "git",
+            "logs",
+            "metrics",
+            "runs",
+            "schema",
+            "signal"
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "stage": "observe",
+        "event": "Retrieved 1 signal records",
+        "timestamp": "2026-12-23T17:22:42.796698+00:00",
+        "tool": "read_signal",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "tool": "read_signal",
+          "purpose": "Read initial incident signal",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 3,
+        "stage": "investigate",
+        "event": "Generated 2 competing hypotheses",
+        "timestamp": "2026-12-23T17:22:42.800048+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Endpoint latency, HTTP 429/503, or gateway timeout",
+            "rationale": "Initial signal mentions API/gateway timeout or latency.",
+            "evidence_needed": [
+              "API HTTP status logs and latency metrics"
+            ],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Upstream schema/contract change blocking downstream component",
+            "rationale": "Downstream gateway symptoms can mask upstream contract violations.",
+            "evidence_needed": [
+              "Pipeline runs, dependency topology, schema contract, and changes"
+            ],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": {
+          "hypotheses": [
+            {
+              "id": "H-01",
+              "domain": "api_dependency",
+              "description": "An external endpoint failed or throttled requests"
+            },
+            {
+              "id": "H-02",
+              "domain": "schema_contract",
+              "description": "Producer and consumer data contracts diverged"
+            }
+          ],
+          "planned_tools": [
+            "search_logs",
+            "get_metric_series",
+            "trace_dependencies",
+            "inspect_schema"
+          ]
+        }
+      },
+      {
+        "sequence": 4,
+        "stage": "investigate",
+        "event": "Round 1 · execute selected read-only tools",
+        "timestamp": "2026-12-23T17:22:42.800112+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "requested_tools": [
+            "search_logs",
+            "get_metric_series",
+            "trace_dependencies",
+            "inspect_schema"
+          ]
+        }
+      },
+      {
+        "sequence": 5,
+        "stage": "investigate",
+        "event": "Retrieved 3 logs records",
+        "timestamp": "2026-12-23T17:22:42.800415+00:00",
+        "tool": "search_logs",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-002",
+          "EV-1-003",
+          "EV-1-004"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "search_logs",
+          "purpose": "Check API health and execution runs",
+          "retrieved": 3,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 6,
+        "stage": "investigate",
+        "event": "Retrieved 2 metrics records",
+        "timestamp": "2026-12-23T17:22:42.800589+00:00",
+        "tool": "get_metric_series",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-005",
+          "EV-1-006"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "get_metric_series",
+          "purpose": "Check API health and execution runs",
+          "retrieved": 2,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 7,
+        "stage": "investigate",
+        "event": "Retrieved 2 dependencies records",
+        "timestamp": "2026-12-23T17:22:42.800754+00:00",
+        "tool": "trace_dependencies",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-007",
+          "EV-1-008"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "trace_dependencies",
+          "purpose": "Check upstream dependencies and contract changes",
+          "retrieved": 2,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 8,
+        "stage": "investigate",
+        "event": "Retrieved 1 schema records",
+        "timestamp": "2026-12-23T17:22:42.800874+00:00",
+        "tool": "inspect_schema",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-009"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "inspect_schema",
+          "purpose": "Check upstream dependencies and contract changes",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 9,
+        "stage": "investigate",
+        "event": "Round 1 assessment · 2 hypothesis update(s)",
+        "timestamp": "2026-12-23T17:22:42.812769+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-005",
+          "EV-1-002",
+          "EV-1-003",
+          "EV-1-006",
+          "EV-1-004",
+          "EV-1-009"
+        ],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "Abandoned/refuted api_dependency hypothesis after contradicting telemetry",
+            "status": "abandoned",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-005",
+              "EV-1-002"
+            ],
+            "reasoning_summary": "Contradicting healthy signals refuted api_dependency; pivoting toward schema_contract.",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Endpoint latency, HTTP 429/503, or gateway timeout",
+            "rationale": "Initial signal mentions API/gateway timeout or latency.",
+            "evidence_needed": [],
+            "revision_history": [
+              "Round 1: status unresolved -> abandoned",
+              "Round 1: revised description"
+            ]
+          },
+          {
+            "id": "H-02",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "supported",
+            "supporting_evidence": [
+              "EV-1-003",
+              "EV-1-006",
+              "EV-1-004",
+              "EV-1-009"
+            ],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Corroborated across 3 distinct sources with active schema_contract mechanism.",
+            "confidence": 0.89,
+            "origin": "model",
+            "mechanism": "Upstream schema/contract change blocking downstream component",
+            "rationale": "Downstream gateway symptoms can mask upstream contract violations.",
+            "evidence_needed": [],
+            "revision_history": [
+              "Round 1: status unresolved -> supported"
+            ]
+          }
+        ],
+        "round": 1,
+        "detail": {
+          "round": 1,
+          "assessments": [
+            {
+              "hypothesis_id": "H-01",
+              "status": "abandoned",
+              "supporting": [],
+              "contradicting": [
+                "EV-1-005",
+                "EV-1-002"
+              ]
+            },
+            {
+              "hypothesis_id": "H-02",
+              "status": "supported",
+              "supporting": [
+                "EV-1-003",
+                "EV-1-006",
+                "EV-1-004",
+                "EV-1-009"
+              ],
+              "contradicting": []
+            }
+          ],
+          "gaps": [],
+          "revisions": [
+            "H-01: Round 1: status unresolved -> abandoned",
+            "H-01: Round 1: revised description",
+            "H-02: Round 1: status unresolved -> supported"
+          ],
+          "next_tools": [
+            "get_recent_changes",
+            "inspect_git_history",
+            "get_pipeline_runs"
+          ],
+          "continue_investigation": true
+        }
+      },
+      {
+        "sequence": 10,
+        "stage": "investigate",
+        "event": "Round 2 · execute selected read-only tools",
+        "timestamp": "2026-12-23T17:22:42.813082+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 2,
+        "detail": {
+          "requested_tools": [
+            "get_recent_changes",
+            "inspect_git_history",
+            "get_pipeline_runs"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "stage": "investigate",
+        "event": "Retrieved 1 changes records",
+        "timestamp": "2026-12-23T17:22:42.813346+00:00",
+        "tool": "get_recent_changes",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-010"
+        ],
+        "hypotheses": null,
+        "round": 2,
+        "detail": {
+          "tool": "get_recent_changes",
+          "purpose": "Round 1 follow-up",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 12,
+        "stage": "investigate",
+        "event": "Retrieved 1 git records",
+        "timestamp": "2026-12-23T17:22:42.813517+00:00",
+        "tool": "inspect_git_history",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-011"
+        ],
+        "hypotheses": null,
+        "round": 2,
+        "detail": {
+          "tool": "inspect_git_history",
+          "purpose": "Round 1 follow-up",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 13,
+        "stage": "investigate",
+        "event": "Retrieved 3 runs records",
+        "timestamp": "2026-12-23T17:22:42.813721+00:00",
+        "tool": "get_pipeline_runs",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-012",
+          "EV-1-013",
+          "EV-1-014"
+        ],
+        "hypotheses": null,
+        "round": 2,
+        "detail": {
+          "tool": "get_pipeline_runs",
+          "purpose": "Round 1 follow-up",
+          "retrieved": 3,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 14,
+        "stage": "investigate",
+        "event": "Round 2 assessment · 2 hypothesis update(s)",
+        "timestamp": "2026-12-23T17:22:42.830813+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-005",
+          "EV-1-002",
+          "EV-1-011",
+          "EV-1-010",
+          "EV-1-012",
+          "EV-1-003",
+          "EV-1-006",
+          "EV-1-004",
+          "EV-1-009"
+        ],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "Abandoned/refuted api_dependency hypothesis after contradicting telemetry",
+            "status": "abandoned",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-005",
+              "EV-1-002"
+            ],
+            "reasoning_summary": "Contradicting healthy signals refuted api_dependency; pivoting toward schema_contract.",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Endpoint latency, HTTP 429/503, or gateway timeout",
+            "rationale": "Initial signal mentions API/gateway timeout or latency.",
+            "evidence_needed": [],
+            "revision_history": [
+              "Round 1: status unresolved -> abandoned",
+              "Round 1: revised description"
+            ]
+          },
+          {
+            "id": "H-02",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "supported",
+            "supporting_evidence": [
+              "EV-1-011",
+              "EV-1-010",
+              "EV-1-012",
+              "EV-1-003",
+              "EV-1-006",
+              "EV-1-004",
+              "EV-1-009"
+            ],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Corroborated across 6 distinct sources with active schema_contract mechanism.",
+            "confidence": 0.92,
+            "origin": "model",
+            "mechanism": "Upstream schema/contract change blocking downstream component",
+            "rationale": "Downstream gateway symptoms can mask upstream contract violations.",
+            "evidence_needed": [],
+            "revision_history": [
+              "Round 1: status unresolved -> supported"
+            ]
+          }
+        ],
+        "round": 2,
+        "detail": {
+          "round": 2,
+          "assessments": [
+            {
+              "hypothesis_id": "H-01",
+              "status": "abandoned",
+              "supporting": [],
+              "contradicting": [
+                "EV-1-005",
+                "EV-1-002"
+              ]
+            },
+            {
+              "hypothesis_id": "H-02",
+              "status": "supported",
+              "supporting": [
+                "EV-1-011",
+                "EV-1-010",
+                "EV-1-012",
+                "EV-1-003",
+                "EV-1-006",
+                "EV-1-004",
+                "EV-1-009"
+              ],
+              "contradicting": []
+            }
+          ],
+          "gaps": [],
+          "revisions": [],
+          "next_tools": [],
+          "continue_investigation": false
+        }
+      },
+      {
+        "sequence": 15,
+        "stage": "diagnose",
+        "event": "real_incident · strongly_supported · 90%",
+        "timestamp": "2026-12-23T17:22:42.848204+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-011",
+          "EV-1-010",
+          "EV-1-003",
+          "EV-1-012",
+          "EV-1-006",
+          "EV-1-004",
+          "EV-1-009"
+        ],
+        "hypotheses": null,
+        "round": 2,
+        "detail": {
+          "outcome": "strongly_supported",
+          "downgraded_from": null,
+          "supporting": [
+            "EV-1-011",
+            "EV-1-010",
+            "EV-1-003",
+            "EV-1-012",
+            "EV-1-006",
+            "EV-1-004",
+            "EV-1-009"
+          ],
+          "contradicting": [],
+          "domain": "schema_contract",
+          "severity": "high"
+        }
+      },
+      {
+        "sequence": 16,
+        "stage": "diagnose",
+        "event": "Produced by scripted_test_provider (not a live LLM).",
+        "timestamp": "2026-12-23T17:22:42.848271+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 2,
+        "detail": null
+      },
+      {
+        "sequence": 17,
+        "stage": "recommend",
+        "event": "Review and remediate schema_contract · proposed only",
+        "timestamp": "2026-12-23T17:22:42.848294+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-011",
+          "EV-1-010",
+          "EV-1-003",
+          "EV-1-012",
+          "EV-1-006",
+          "EV-1-004",
+          "EV-1-009"
+        ],
+        "hypotheses": null,
+        "round": 2,
+        "detail": null
+      },
+      {
+        "sequence": 18,
+        "stage": "approval",
+        "event": "Awaiting human review · no changes applied",
+        "timestamp": "2026-12-23T17:22:42.848801+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 2,
+        "detail": null
+      }
+    ]
+  },
+  "usage": {
+    "provider": "scripted_test_provider",
+    "model": "scripted-test-v1",
+    "returned_model": "scripted-test-v1",
+    "prompt_version": "agent-1.0",
+    "temperature": 0.0,
+    "seed": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": 8,
+    "rounds": 2,
+    "rounds_completed": 2,
+    "duration_ms": 53,
+    "external_services": [
+      "scripted_test_provider"
+    ],
+    "limits": {
+      "seconds": 900.0,
+      "calls": 12,
+      "hypotheses": 4,
+      "rounds": 4,
+      "tokens": 4096,
+      "model_calls": 12,
+      "evidence_records": 200,
+      "evidence_bytes": 24000,
+      "model_timeout_seconds": 60.0
+    },
+    "stop_reason": "Evidence assessment stabilized across retrieved sources",
+    "playbook_version": "597c91b952f2",
+    "mode": "model_multi_round",
+    "model_calls": 4,
+    "fallback_count": 0
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"from": "settlement_extract", "to": "settlement_transform"},
+  {"from": "settlement_transform", "to": "finance_ledger"}
+]

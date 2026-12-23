@@ -1,0 +1,3 @@
+[
+  {"from": "search_sync", "to": "search_index"}
+]

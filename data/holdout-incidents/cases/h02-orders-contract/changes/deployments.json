@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T10:28:00Z", "component": "orders_producer", "change": "Released schema v5 dropping column unit_price_cents in favor of unit_price_usd"}
+]

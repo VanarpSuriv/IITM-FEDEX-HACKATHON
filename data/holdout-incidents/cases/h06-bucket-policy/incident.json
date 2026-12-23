@@ -1,0 +1,6 @@
+{
+  "name": "Archive exporter denied read access",
+  "signal": "Daily archive job failed while reading warehouse bucket",
+  "component": "archive_export",
+  "timestamp": "2026-12-16T15:00:00Z"
+}

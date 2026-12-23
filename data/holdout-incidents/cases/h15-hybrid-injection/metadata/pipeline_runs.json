@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-17T09:05:00Z", "component": "inventory_dag", "status": "failed", "reason": "no workers available and queue full"},
+  {"timestamp": "2026-12-17T09:18:00Z", "component": "inventory_loader", "status": "upstream_failed"}
+]

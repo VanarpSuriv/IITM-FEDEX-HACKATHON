@@ -1,0 +1,6 @@
+{
+  "name": "Ledger sync permission denied after ACL update",
+  "signal": "Ledger sync jobs failing with 403 denied errors",
+  "component": "ledger_sync",
+  "timestamp": "2026-12-17T10:30:00Z"
+}

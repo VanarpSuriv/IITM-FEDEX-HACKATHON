@@ -1,10 +1,13 @@
-import re, json, math
+import json
+import math
+import re
 from datetime import datetime, timedelta
+
 from .planner import BOOKS
 from .schemas import (
     Claim,
-    Detection,
     Dependencies,
+    Detection,
     Diagnosis,
     Hypothesis,
     Recommendation,
@@ -13,7 +16,7 @@ from .schemas import (
 from .tools import TOOLS
 
 FAIL = r"\b(fail(?:ed|ing|ure|ures)?|fatal|error|critical|blocked|breached|stale|missed|outage|degraded|stopped|denied|refused|unauthorized|forbidden|unavailable|timeout|expired|exception|invalid|throttled|crashed|panic|429|50[0234]|403|401|broken|violation|aborted|rejected)\b"
-OK = r"\b(ok|healthy|normal|success|succeeded|passed|completed|within threshold|operational|no errors)\b"
+OK = r"\b(ok|(?<!\b0\s)(?<!\bno\s)(?<!\bzero\s)healthy|normal|success|succeeded|passed|completed|within threshold|operational|no errors)\b"
 OBS = {"logs", "metrics", "runs", "samples"}
 CONTEXT = {"changes", "git", "configuration", "schema"}
 
@@ -24,7 +27,7 @@ def has(pattern, e):
         content = re.sub(r"(?<!\w)" + re.escape(e.component) + r"(?!\w)", " ", content)
     if e.kind == "schema":
         content += " " + schema_delta(e)
-    return bool(re.search(pattern, content.replace("_", " "), re.I))
+    return bool(re.search(pattern, content.replace("_", " "), re.IGNORECASE))
 
 
 def schema_delta(e):
@@ -40,10 +43,13 @@ def schema_delta(e):
         if not isinstance(a, dict) or not isinstance(b, dict):
             continue
         removed = sorted(a.keys() - b.keys())
+        added = sorted(b.keys() - a.keys())
         changed = sorted(k for k in a.keys() & b.keys() if a[k] != b[k])
         parts = []
         if removed:
             parts.append("Schema fields removed · " + ", ".join(removed))
+        if added:
+            parts.append("Schema fields added · " + ", ".join(added))
         if changed:
             parts.append("Schema field definitions changed · " + ", ".join(changed))
         if parts:
@@ -97,9 +103,21 @@ def failed(e):
     breach = threshold_breach(e)
     if breach is not None:
         return breach
-    return has(FAIL, e) and not has(
+    target = e
+    if e.kind == "metrics" and e.content.startswith("{"):
+        # Exclude metric identifier field names (e.g. metric="http_503_pct") so baseline value=0 rows don't look failed.
+        try:
+            obj = json.loads(e.content)
+            if isinstance(obj, dict) and "metric" in obj:
+                scrubbed = {k: v for k, v in obj.items() if k != "metric"}
+                target = e.model_copy(
+                    update={"content": json.dumps(scrubbed, ensure_ascii=True)}
+                )
+        except ValueError:
+            pass
+    return has(FAIL, target) and not has(
         r'\b(no|zero) (failures?|errors?)\b|"(?:error|failed)"\s*:\s*(null|false|""|0)\s*[,}]',
-        e,
+        target,
     )
 
 
@@ -213,15 +231,18 @@ def evaluate(h, rows):
     neg = [
         e
         for e in direct
-        if has(b.counter, e)
-        or (
-            healthy(e)
-            and has(b.match, e)
-            and (
-                not first
-                or not first.timestamp
-                or not e.timestamp
-                or e.timestamp >= first.timestamp
+        if not failed(e)
+        and (
+            has(b.counter, e)
+            or (
+                healthy(e)
+                and has(b.match, e)
+                and (
+                    not first
+                    or not first.timestamp
+                    or not e.timestamp
+                    or e.timestamp >= first.timestamp
+                )
             )
         )
     ]
@@ -276,6 +297,7 @@ def evaluate(h, rows):
         contradicting_evidence=ids(neg),
         reasoning_summary=f"{n} distinct supporting sources, {len(specific)} mechanism matches, {len(observed)} observed failures, {distinct(neg)} contrary sources.",
         confidence=confidence,
+        origin="playbook",
     )
 
 
@@ -384,27 +406,50 @@ def summarize(incident, rows, hs, gaps):
     else:
         cause = "Inconclusive. Available evidence does not isolate a cause."
     refs = ids(supporting if likely else chain)
+    missing_ev = unique(gaps)
+    outcome = (
+        "strongly_supported"
+        if likely and top.confidence >= 0.8
+        else "probable"
+        if likely
+        else "false_alarm"
+        if false
+        else "inconclusive"
+    )
+    causal_claims = [claim(e) for e in chain[:15]]
+    diag_severity = None if severity == "unknown" else severity
     diag = Diagnosis(
         status="likely" if likely else "false_alarm" if false else "inconclusive",
         symptom=incident.signal,
         root_cause=cause,
         evidence_refs=refs,
         affected_component=detection.first_affected_component,
-        causal_chain=[claim(e) for e in chain[:15]],
+        causal_chain=causal_claims,
         confidence=top.confidence
         if likely
         else detection.confidence
         if false
         else min(0.45, top.confidence),
-        confidence_basis=top.reasoning_summary
-        if likely
-        else basis
-        if false
-        else "No unique corroborated mechanism. Confidence capped at 45%.",
-        missing_evidence=unique(gaps),
+        confidence_basis=(
+            "heuristic · "
+            + (
+                top.reasoning_summary
+                if likely
+                else basis
+                if false
+                else "No unique corroborated mechanism. Confidence capped at 45%."
+            )
+        ),
+        missing_evidence=missing_ev,
         alternative_explanations=[
             h.description for h in ranked if not likely or h != top
         ],
+        outcome=outcome,
+        severity=diag_severity,
+        domain=domain,
+        affected_components=list(spread),
+        causal_sequence=[c.description for c in causal_claims],
+        limitations=list(missing_ev),
     )
     book = BOOKS[top.domain if likely else "unknown"]
     target = next(
@@ -461,3 +506,73 @@ def validate_grounding(package, store, component):
         raise ValueError("Unsupported finding")
     if package.investigation.timeline != [claim(e) for e in rows if e.timestamp]:
         raise ValueError("Unsupported timeline")
+
+
+def validate_grounding_model(package, store, component=None):
+    """Validate provenance, prompt-injection exclusion, and corroboration floors for model-driven runs."""
+    evidence = package.investigation.evidence
+    if list(store.values()) != evidence:
+        raise ValueError("Evidence does not match retrieval")
+    if any(e.tool not in TOOLS or TOOLS[e.tool] != e.kind for e in evidence):
+        raise ValueError("Evidence tool does not match source kind")
+    by_id = {e.id: e for e in evidence}
+    if len(by_id) != len(evidence):
+        raise ValueError("Duplicate evidence ID")
+    flagged = {e.id for e in evidence if e.flagged}
+
+    cited = (
+        list(package.detection.related_alerts)
+        + list(package.detection.evidence_refs)
+        + list(package.diagnosis.evidence_refs)
+        + list(package.recommendation.evidence_refs)
+        + list(package.investigation.dependencies.evidence_refs)
+    )
+    for item in [*package.investigation.timeline, *package.diagnosis.causal_chain]:
+        cited.extend(item.evidence_refs)
+    all_hypotheses = list(package.investigation.hypotheses) + [
+        h for event in package.audit.trace for h in (event.hypotheses or [])
+    ]
+    for h in all_hypotheses:
+        if set(h.supporting_evidence) & set(h.contradicting_evidence):
+            raise ValueError("Evidence cannot support and contradict the same hypothesis")
+        cited.extend(h.supporting_evidence)
+        cited.extend(h.contradicting_evidence)
+
+    cited_set = set(cited)
+    if cited_set - by_id.keys():
+        raise ValueError("Fabricated evidence citation")
+    if cited_set & flagged:
+        raise ValueError("Flagged prompt-injection evidence cited")
+
+    for event in package.audit.trace:
+        if event.tool is not None and event.tool not in TOOLS:
+            raise ValueError("Unregistered tool in audit trace")
+        if set(event.evidence_refs) - by_id.keys():
+            raise ValueError("Unknown evidence citation in audit trace")
+
+    if package.usage.tool_calls != sum(1 for e in package.audit.trace if e.tool is not None):
+        raise ValueError("Tool call count mismatch")
+
+    for item in package.investigation.timeline:
+        if not item.timestamp:
+            raise ValueError("Timeline claim missing timestamp")
+        for ref in item.evidence_refs:
+            if by_id[ref].timestamp != item.timestamp:
+                raise ValueError("Timeline timestamp mismatch")
+
+    diag = package.diagnosis
+    if diag.outcome in {"strongly_supported", "probable"} or diag.status == "likely":
+        if not diag.root_cause.strip():
+            raise ValueError("Diagnosis requires non-empty root_cause")
+        sup_paths = {by_id[ref].path for ref in diag.evidence_refs if ref not in flagged}
+        if len(sup_paths) < 2:
+            raise ValueError("Uncorroborated diagnosis")
+    if diag.outcome == "false_alarm" or diag.status == "false_alarm":
+        ref_paths = {by_id[ref].path for ref in diag.evidence_refs if ref not in flagged}
+        if len(ref_paths) < 2:
+            raise ValueError("Uncorroborated false alarm")
+
+    if package.approval.changes_applied is not False:
+        raise ValueError("Changes must never be applied")
+    if package.recommendation.status != "proposed_not_applied":
+        raise ValueError("Recommendation must remain proposed_not_applied")

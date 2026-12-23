@@ -48,12 +48,23 @@ if __name__ == "__main__":
             "tsconfig.json",
         )
     ]
-    if "--build" in sys.argv or not (web / "out/index.html").is_file():
+    index_out = web / "out/index.html"
+    app_sources = [p for p in (web / "app").rglob("*") if p.is_file()]
+    build_inputs = [*inputs, *app_sources]
+    out_stale = stale(index_out, build_inputs)
+    if "--build" in sys.argv or out_stale:
         if not npm:
-            sys.exit("Install Node.js 22+ with npm to build the console.")
-        if stale(web / "node_modules/.package-lock.json", inputs[:2]):
-            run(npm, "ci", "--no-audit", "--no-fund", cwd=web)
-        run(npm, "run", "build", cwd=web)
+            if not index_out.is_file():
+                sys.exit("Install Node.js 22+ with npm to build the console.")
+            print(
+                "Warning: apps/web/out/index.html is older than frontend sources; "
+                "install Node.js 22+ with npm or run --build to refresh it.",
+                flush=True,
+            )
+        else:
+            if stale(web / "node_modules/.package-lock.json", inputs[:2]):
+                run(npm, "ci", "--no-audit", "--no-fund", cwd=web)
+            run(npm, "run", "build", cwd=web)
     port = os.getenv("PORT", "8000")
     print(f"Relay · http://127.0.0.1:{port}", flush=True)
     try:

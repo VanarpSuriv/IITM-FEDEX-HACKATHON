@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T19:25:00Z", "component": "pricing_service", "change": "Deployed pricing_service v4.12.0 removing fallback for missing discount field"}
+]

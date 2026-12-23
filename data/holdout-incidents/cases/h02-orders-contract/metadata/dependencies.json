@@ -1,0 +1,4 @@
+[
+  {"from": "orders_producer", "to": "orders_loader"},
+  {"from": "orders_loader", "to": "orders_mart"}
+]

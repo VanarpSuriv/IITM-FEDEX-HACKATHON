@@ -2,7 +2,7 @@
   description: An upstream execution or scheduling interruption stopped delivery
   match: 'scheduler|pipeline|ingestion|extract|batch|worker|dag|job|freshness|partition|stale|queue|backlog|task'
   mechanism: 'paused|disabled|missed schedule|queue full|deadlock|exhausted|no workers|no slots|stalled|worker lost|out of memory|upstream failed|no input'
-  counter: 'scheduler healthy|workers available|pipeline completed'
+  counter: 'scheduler healthy|(?<!\bno\s)(?<!\bzero\s)workers available|pipeline completed'
   sources: [runs, metrics, configuration, changes, dependencies, logs]
   change: Restore the last healthy scheduling and worker settings, then reconcile missed runs.
   risk: Replaying a batch can create duplicates. Check idempotency and available capacity.
@@ -64,8 +64,8 @@
   risk: Quarantine can delay valid records. Reconcile accepted and rejected counts.
 - id: application_code
   description: A code regression interrupted the application
-  match: 'exception|traceback|stack trace|panic|defect|framework|bug|regression|typeerror|valueerror|nullpointer|crash'
-  mechanism: 'exception|panic|traceback|unhandled|segfault|typeerror|valueerror|nullpointer|regression|crash'
+  match: 'exception|traceback|stack trace|panic|defect|framework|bug|regression|typeerror|valueerror|nullpointer|\bcrash(?:es|ed|ing)?\b'
+  mechanism: 'exception|panic|traceback|unhandled|segfault|typeerror|valueerror|nullpointer|regression|\bcrash(?:es|ed|ing)?\b'
   counter: 'tests passed|application healthy|no exceptions'
   sources: [git, changes, logs, metrics, configuration]
   change: Reproduce the failing code path with a regression test and review the last known good implementation.

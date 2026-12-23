@@ -1,0 +1,6 @@
+{
+  "name": "Brief alert during planned failover test",
+  "signal": "Transient health warning fired on search_index during scheduled maintenance window",
+  "component": "search_index",
+  "timestamp": "2026-12-16T21:00:00Z"
+}

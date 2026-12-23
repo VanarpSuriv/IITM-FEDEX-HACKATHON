@@ -1,0 +1,6 @@
+{
+  "name": "Fulfillment worker pods restarting",
+  "signal": "Fulfillment worker deployment entered repeated restarts after config rollout",
+  "component": "fulfillment_worker",
+  "timestamp": "2026-12-16T16:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Misleading gateway timeout alert on invoice portal",
+  "signal": "Gateway API latency spike and timeout reported for invoice_portal",
+  "component": "invoice_portal",
+  "timestamp": "2026-12-17T08:30:00Z"
+}

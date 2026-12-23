@@ -1,0 +1,2 @@
+2026-12-16T18:20:00Z component=sensor_validator INFO quality passed no nulls no duplicates
+2026-12-16T18:48:00Z component=sensor_validator ERROR data quality failed: 68% null spike on temperature_c, duplicate sensor_id keys and malformed invalid record payloads

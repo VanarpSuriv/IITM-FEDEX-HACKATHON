@@ -1,0 +1,4 @@
+sensor_id,timestamp,temperature_c,status
+S-101,2026-12-16T18:35:00Z,,malformed
+S-101,2026-12-16T18:35:00Z,,duplicate
+S-102,2026-12-16T18:36:00Z,NaN,invalid row

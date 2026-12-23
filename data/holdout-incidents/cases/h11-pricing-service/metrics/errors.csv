@@ -1,0 +1,3 @@
+timestamp,component,metric,value,observation
+2026-12-16T19:18:00Z,pricing_service,exception_rate_pct,0,no exceptions
+2026-12-16T19:41:00Z,pricing_service,exception_rate_pct,38,unhandled exception crash regression traceback

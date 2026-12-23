@@ -1,0 +1,7 @@
+# Optional dependencies for generating the editable Level 1 PPTX deck.
+# Kept separate from requirements.txt so the Relay runtime .venv stays minimal.
+# Tested with system Python 3.13:
+#   C:\Users\manop\AppData\Local\Programs\Python\Python313\python.exe scripts/build_deck.py
+python-pptx>=1.0.2,<2
+Pillow>=12.0,<13
+matplotlib>=3.10,<4

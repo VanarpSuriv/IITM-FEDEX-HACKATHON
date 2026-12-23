@@ -1,0 +1,3 @@
+2026-12-16T11:20:00Z component=revenue_sql INFO query compiled cleanly
+2026-12-16T11:42:00Z component=revenue_sql ERROR SQL query execution failed: division by zero in aggregate expression SUM(net_revenue) / SUM(discount_count)
+2026-12-16T11:43:00Z component=revenue_sql ERROR invalid query aborted transaction on revenue_rollup.sql

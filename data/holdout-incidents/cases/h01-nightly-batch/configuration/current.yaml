@@ -1,0 +1,5 @@
+component: settlement_extract
+pool: batch_default
+max_workers: 0
+schedule: "0 9 * * *"
+concurrency: 4

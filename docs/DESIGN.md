@@ -1,35 +1,39 @@
 # Relay design
 
+For the concise Level 1 submission edition (<= 4 printed pages), see [submission/level-1/DESIGN.md](../submission/level-1/DESIGN.md).
+
 ## Execution boundary
 
-Relay advises a human reviewer. Its only persistent writes are to the local application store. The Next.js App Router console exports static assets served by the same FastAPI process as the JSON API and event stream. A single Uvicorn process runs bounded jobs on worker threads. SQLAlchemy stores incident snapshots, summary fields and versioned run records in SQLite. There are no live cloud, deployment, shell, database-query or repository capabilities in the investigation runtime.
+Relay advises a human reviewer. Its only persistent writes are to the local SQLite store (`PRAGMA journal_mode=WAL`, `PRAGMA busy_timeout=15000`). The Next.js `16.5.3` App Router console exports static assets (`apps/web/out/`) served by the same FastAPI process as the JSON API, security response headers middleware, and SSE event stream (`15s` keepalive + max-stream guard). An operator-configured **GET-only** Apache Airflow 2 `/api/v1/` adapter (`apps/api/app/airflow.py`) provides optional read-only snapshot intake (unit-tested with mocked HTTP only; no live Airflow server verified). There are no deployment, shell, database-write, trigger, or repository-write capabilities anywhere in the runtime.
 
 ## Ingestion and evidence
 
-ZIP bytes are bounded before parsing. Entries are decoded in memory, never extracted. A manifest overrides path classification. Only the redacted snapshot is persisted. The reader protocol exposes available kinds and a typed read. A fixed registry maps operations to kinds. Each invocation takes a validated Query and returns a Result containing evidence, truncation and error information. The record identity is its source path and one-based logical position. Evidence IDs are scoped to the incident and include the run number.
+ZIP bytes are bounded before parsing (`8 MiB` upload, `100` entries, `2 MiB`/file, `12 MiB` expanded, `200×` ratio). `_read_bounded()` stream-decompresses entries to defeat falsified ZIP headers, `.git/logs/` bypasses are removed, `manifest.json` `sources` entries are type-validated, and `yaml.scan()` rejects tags/aliases before `safe_load()`. Entries are decoded in memory, never extracted. Only the redacted snapshot is persisted.
 
-One run reads at most 40 records per kind. On review, the second run reads up to 80 and later runs up to 100. Large dated inputs favor records near the signal. Without a signal time, recent log, metric, execution and change records take priority. Dated observations outside the window from 24 hours before to one hour after the signal are excluded from scoring. A dependency walk follows upstream and downstream edges, with cycle detection. Untimed records can contribute, but an untimed failure raises a gap.
+The closed registry (`tools.py:TOOLS`, `MappingProxyType`) maps 12 read-only operations to source kinds. `Bundle.read()` parses timestamps as UTC-aware datetimes so `"Z"` and `"+00:00"` order accurately. Each unique `(path, record)` receives a run-scoped ID (`EV-{run}-{seq:03}`). One run reads at most 40 records per kind (run 2: 80; later runs: 100). Dated observations outside `[anchor - 24h, anchor + 1h]` are excluded from scoring.
 
-## Diagnosis
+## Multi-round orchestration & contracts
 
-Initial probes check available logs, metrics, runs and topology. The planner ranks candidate domains using domain matches, specific failure mechanisms and abnormal observations. The offline provider orders these features locally. An optional compatible Chat Completions provider can reorder candidates and rank subsequent source kinds. A strict schema rejects unknown domains or sources. Provider failure is recorded and deterministic ranking continues. The model never authors a finding or chooses an executable operation.
+`orchestrator.investigate()` supports three modes:
 
-Each round retrieves up to two additional kinds, guided by the ranked playbooks. New observations can replace a weak candidate. Hypotheses retain positive and negative record references. Supporting observations must be relevant to the first failing component. Changes dated after that failure cannot explain it. Explicit before/after schema maps expose removed or changed fields. Numeric measurements need an explicit threshold and operator. Pattern matching handles the remaining status and mechanism signals.
-
-Independent observations of failure or a corroborated hypothesis establish a real incident. Two distinct healthy source kinds without failure can support a false alarm. Everything else stays inconclusive. Critical markers, business impact, SLA evidence and observed spread determine severity. Reachable components alone do not establish impact.
+1. **Deterministic offline (`PROVIDER=mock`):** `Mock().plan()` over 9 YAML playbooks (`data/playbooks/domains.yaml`), iterative retrieval (<= 2 new source kinds per round), deterministic contradiction evaluation, and `validate_grounding()`.
+2. **Legacy single-turn (`provider=`):** `Compatible.plan()` (`planner-1.0`) ranks playbook domains from aggregate numeric features only.
+3. **Multi-round model-driven (`agent_provider=` or `PROVIDER=openai`, `agent-1.0`):** Uses strict Pydantic v2 contracts in `apps/api/app/agent_contracts.py` (`extra="forbid"`, `strict=True`): `ToolRequest`, `ModelHypothesis`, `InitialInvestigation`, `EvidenceAssessment`, `RoundAssessment`, `ModelDiagnosis`, and `ProposedRecommendation` (`status: Literal["proposed_not_applied"]`).
+   - Round 0 reads `signal` and requests 2–`MAX_HYPOTHESES` competing hypotheses.
+   - Rounds `1..MAX_ROUNDS` execute deduplicated read-only `TOOLS` requests, drop `flagged` records before building byte-capped untrusted-data prompt context, and apply revisions, abandonments (`status="abandoned"`), new hypotheses, and gaps.
+   - Synthesis produces `ModelDiagnosis`, followed by deterministic corroboration/safety floors (downgrading uncorroborated or contradicted overclaims to `inconclusive`) and `analysis.validate_grounding_model()`.
+   - `planner.py` enforces **HTTPS** for non-local `OPENAI_BASE_URL`, `trust_env=False`, `follow_redirects=False`, `256 KiB` response caps, cumulative token accounting, monotonic retry deadlines (skipping attempt 2 if `remaining <= 1.0s`), and sanitized `loc: msg` Pydantic retry feedback (never echoing untrusted input values).
 
 ## Grounding and confidence
 
-Each distinct supporting source adds 0.18 up to three. An observed failure adds 0.18, a specific mechanism 0.22 and corroboration 0.10. The ceiling is 0.96. Each contrary source subtracts 0.15 up to 0.45. Corroboration requires distinct contents, paths and source kinds, compatible component identities, a failure and a mechanism. Without it confidence cannot exceed 0.45. A likely cause requires at least 0.60 and no supported competitor within 0.08. These are heuristic scores, not calibrated probabilities.
-
-Claims combine trusted playbook language with excerpts from cited records. Validation checks citation membership, recomputes candidate support, timeline, detection, diagnosis and recommendation against the retrieval store and rejects discrepancies. The Markdown report is rendered from the same package. Audit events contain decisions and evidence, without private reasoning. Wall time limits stop new work. A running local read, validation and persistence can add overhead. Model calls have bounded wait time and one conservative token allowance.
+Confidence is explicitly **heuristic — not statistically calibrated probability**. Deterministic scoring adds `0.18` per distinct supporting source (up to 3), `0.18` for observed failure, `0.22` for specific mechanism, and `0.10` for corroboration (ceiling `0.96`); contrary sources subtract `0.15` (up to `0.45`). Uncorroborated findings are capped at `0.45`; `likely` requires `>= 0.60` and a `>= 0.08` margin over competitors. Model-driven `strongly_supported`, `probable`, and `false_alarm` outcomes require **>= 2 distinct unflagged source file paths**, zero fabricated or `flagged` citations, zero support/contradict overlap, and exact store/trace/timestamp parity.
 
 ## Safety and review
 
-Uploaded evidence is untrusted. Instruction-like records are visible but excluded from scoring. Neither raw text nor redacted incident strings enter the model request. The model receives only trusted domain and source identifiers and numeric features. Pattern-based local masking covers common credential keys, private keys, bearer values, URLs, high-entropy strings, IPs, email addresses, phone numbers and labeled personal fields. It cannot guarantee removal of arbitrary names or novel secrets. Use sanitized inputs and reviewer aliases. The local database is not encrypted by Relay.
+Uploaded evidence, Airflow payloads, and model responses are untrusted. `safety.py` masks secrets/PII while preserving benign long snake_case/kebab-case DAG/component IDs (`BENIGN_IDENTIFIERS`, matching `airflow.canonical_component`). Records matching `INSTRUCTIONS` are flagged, excluded from scoring, omitted from model prompts, and rejected if cited.
 
-Approval records a decision only. The schema fixes changes_applied to false. A lock serializes local review and run transitions. Stale run numbers and duplicate decisions return conflict. A further investigation atomically closes the previous package and opens another run against the original snapshot. A process restart marks unfinished jobs interrupted for explicit retry.
+Approval records a reviewer decision only (`changes_applied: Literal[False]`). An in-process `RLock` serializes review transitions; stale runs and duplicate decisions return `HTTP 409`. Restart marks interrupted runs for explicit retry.
 
 ## Limits
 
-This is a single-user local service without authentication. Keep it on loopback. The reviewer alias is self-reported. Chronology and record vocabulary matter. Missing component tags, uncertain clocks, very large bundles, unsupported layouts and correlated copies of the same event can mislead the heuristic. Review contradictory and missing evidence before relying on a finding. Live integrations require a separate read-only adapter.
+Single-user loopback service without authentication, RBAC, or rate limiting. Reviewer aliases are self-reported. SQLite is unencrypted. Regex redaction and injection detection are best-effort. Airflow is mocked-HTTP verified only. Local CPU-only `qwen3.5:4b` runs (`3.87 tok/s`) timed out safely at `120s` before completing multi-round synthesis. Synthetic evaluations do not establish unrestricted real-world performance.

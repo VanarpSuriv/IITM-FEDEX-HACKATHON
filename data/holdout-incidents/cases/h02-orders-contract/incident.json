@@ -1,0 +1,6 @@
+{
+  "name": "Orders warehouse load rejected",
+  "signal": "Orders analytics table stopped updating after consumer rejected incoming rows",
+  "component": "orders_mart",
+  "timestamp": "2026-12-16T11:00:00Z"
+}

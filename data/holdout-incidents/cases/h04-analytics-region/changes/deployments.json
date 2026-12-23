@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T12:55:00Z", "component": "bq_writer", "change": "Switched BigQuery export job region from eu-west1 to us-central1 with lower quota"}
+]

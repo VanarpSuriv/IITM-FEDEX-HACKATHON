@@ -1,15 +1,20 @@
+import sqlite3
+from threading import RLock
+
 from sqlalchemy import (
-    create_engine,
-    MetaData,
-    Table,
-    Column,
-    String,
-    Integer,
     JSON,
+    Column,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    create_engine,
+    event,
     select,
     update,
 )
-from threading import RLock
+from sqlalchemy.engine import Engine
+
 from .config import STORE
 
 STORE.mkdir(parents=True, exist_ok=True)
@@ -17,6 +22,22 @@ engine = create_engine(
     "sqlite:///" + (STORE / "relay.db").as_posix(),
     connect_args={"check_same_thread": False, "timeout": 15},
 )
+
+
+@event.listens_for(Engine, "connect")
+def _set_sqlite_pragmas(dbapi_connection, connection_record):
+    """Enable busy timeout and WAL journaling for concurrent SQLite readers/writers."""
+    if not isinstance(dbapi_connection, sqlite3.Connection):
+        return
+    cursor = dbapi_connection.cursor()
+    try:
+        cursor.execute("PRAGMA busy_timeout=15000;")
+        # WAL persists on file-backed DBs and safely no-ops to 'memory' for :memory: DBs.
+        cursor.execute("PRAGMA journal_mode=WAL;")
+    except sqlite3.OperationalError:
+        pass
+    finally:
+        cursor.close()
 meta = MetaData()
 cases = Table(
     "incidents",

@@ -1,0 +1,6 @@
+{
+  "name": "Warehouse DAG stalled with untrusted log lines",
+  "signal": "Inventory freshness SLA breached after queue backlog and worker starvation",
+  "component": "inventory_mart",
+  "timestamp": "2026-12-17T09:30:00Z"
+}

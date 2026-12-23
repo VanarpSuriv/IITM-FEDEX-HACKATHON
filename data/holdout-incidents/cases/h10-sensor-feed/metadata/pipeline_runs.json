@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-16T18:40:00Z", "component": "sensor_ingestor", "status": "success", "rows": 14000},
+  {"timestamp": "2026-12-16T18:48:00Z", "component": "sensor_validator", "status": "failed", "reason": "data quality check rejected malformed and duplicate rows"}
+]

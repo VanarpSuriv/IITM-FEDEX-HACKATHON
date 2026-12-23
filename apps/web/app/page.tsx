@@ -33,6 +33,8 @@ import {
 import {
   api,
   Item,
+  Health,
+  formatModelBadge,
   request,
   human,
   stamp,
@@ -343,7 +345,7 @@ export default function Page() {
   const [updated, sync] = useState("");
   const [route, routeTo] = useState("Overview"),
     [items, update] = useState<Item[]>([]),
-    [health, connected] = useState<{ provider: string; model: string }>(),
+    [health, connected] = useState<Health>(),
     [error, fail] = useState(""),
     [ready, loaded] = useState(false);
   const [menu, toggle] = useState(false),
@@ -354,7 +356,7 @@ export default function Page() {
   function refresh() {
     Promise.all([
       request<Item[]>(api),
-      request<{ provider: string; model: string }>("/api/health"),
+      request<Health>("/api/health"),
     ])
       .then(([data, h]) => {
         sync(new Date().toLocaleTimeString("en-GB"));
@@ -528,15 +530,33 @@ export default function Page() {
               <span>Search incidents…</span>
               <kbd>Ctrl K</kbd>
             </button>
-            <span className="model" title={health?.model}>
-              <i className={error ? "down" : ""} />
-              {error
-                ? "Disconnected"
-                : health?.provider === "mock"
-                  ? "Offline model"
-                  : health
-                    ? "OpenAI compatible"
-                    : "Connecting"}
+            <span
+              className="model"
+              title={
+                health
+                  ? [
+                      `provider: ${health.provider}`,
+                      `model: ${health.model}`,
+                      health.agent_mode ? `mode: ${health.agent_mode}` : "",
+                      health.airflow_configured !== undefined
+                        ? `airflow: ${health.airflow_configured ? "configured" : "unconfigured"}`
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")
+                  : undefined
+              }
+            >
+              <i
+                className={
+                  error
+                    ? "down"
+                    : (health?.agent_mode || "").toLowerCase().includes("fallback")
+                      ? "warn"
+                      : ""
+                }
+              />
+              <span>{formatModelBadge(health, error)}</span>
             </span>
           </div>
         </header>
@@ -560,7 +580,12 @@ export default function Page() {
             <>
               <div className="row title wrap">
                 <div><h1>{view === "Overview" ? "Incident overview" : view}</h1>
-                {view==="Overview"&& <small className="freshness">{error?"Stale data":"Updated "+updated} · {health?.provider==="mock"?"Offline mock provider":"OpenAI compatible"}</small>}</div>
+                {view === "Overview" && (
+                  <small className="freshness">
+                    {error ? "Stale data" : "Updated " + updated} ·{" "}
+                    {formatModelBadge(health, error)}
+                  </small>
+                )}</div>
                 <div className="actions">
                   {view === "Overview" && (
                     <label className="field">

@@ -1,0 +1,3 @@
+2026-12-16T10:15:00Z component=orders_loader INFO previous batch loaded 9120 rows
+2026-12-16T10:42:00Z component=orders_loader ERROR contract violation on orders_producer payload: missing column unit_price_cents, unknown column unit_price_usd, expected integer got string
+2026-12-16T10:43:00Z component=orders_mart ERROR upstream schema incompatible, load aborted

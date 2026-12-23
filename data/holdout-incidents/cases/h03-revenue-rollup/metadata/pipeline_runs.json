@@ -1,0 +1,5 @@
+[
+  {"timestamp": "2026-12-15T11:30:00Z", "component": "revenue_sql", "status": "success"},
+  {"timestamp": "2026-12-16T11:42:00Z", "component": "revenue_sql", "status": "failed", "reason": "division by zero during SQL aggregate"},
+  {"timestamp": "2026-12-16T11:50:00Z", "component": "revenue_dashboard", "status": "blocked"}
+]

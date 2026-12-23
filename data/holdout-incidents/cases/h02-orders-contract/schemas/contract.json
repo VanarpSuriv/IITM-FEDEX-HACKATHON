@@ -1,0 +1,6 @@
+{
+  "component": "orders_producer",
+  "expected": "unit_price_cents (integer)",
+  "received": "unit_price_usd (string)",
+  "validation": "incompatible schema: column unit_price_cents removed and renamed to unit_price_usd"
+}

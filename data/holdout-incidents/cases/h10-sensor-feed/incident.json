@@ -1,0 +1,6 @@
+{
+  "name": "IoT sensor batch failed quality gate",
+  "signal": "Quality monitor flagged unexpected null surge in telemetry warehouse load",
+  "component": "sensor_metrics",
+  "timestamp": "2026-12-16T19:00:00Z"
+}

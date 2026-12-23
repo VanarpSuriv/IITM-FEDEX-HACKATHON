@@ -1,11 +1,12 @@
-from datetime import datetime, timezone
-from typing import Protocol
+from datetime import UTC, datetime
 from types import MappingProxyType
-from .schemas import Record, Evidence, Query, Result
+from typing import Protocol
+
+from .schemas import Evidence, Query, Record, Result
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 TOOLS = MappingProxyType(
@@ -31,7 +32,18 @@ class Reader(Protocol):
     def read(self, kind: str, q: Query) -> list[Record]: ...
 
 
+def _parse_ts(value: str | None) -> datetime | None:
+    """Parse an ISO 8601 timestamp into UTC-aware datetime for consistent ordering."""
+    if not value:
+        return None
+    normalized = value[:-1] + "+00:00" if value.endswith(("Z", "z")) else value
+    dt = datetime.fromisoformat(normalized)
+    return (dt if dt.tzinfo else dt.replace(tzinfo=UTC)).astimezone(UTC)
+
+
 class Bundle:
+    """In-memory read-only evidence connector backed by parsed records."""
+
     def __init__(self, records):
         self._records = tuple(records)
 
@@ -39,6 +51,10 @@ class Bundle:
         return {r.kind for r in self._records}
 
     def read(self, kind, q):
+        q_start = _parse_ts(q.start)
+        q_end = _parse_ts(q.end)
+        epoch = datetime.min.replace(tzinfo=UTC)
+
         def match(r):
             if r.kind != kind:
                 return False
@@ -48,10 +64,14 @@ class Bundle:
                 and q.component.lower() not in r.content.lower()
             ):
                 return False
-            if q.start and (not r.timestamp or r.timestamp < q.start):
-                return False
-            if q.end and (not r.timestamp or r.timestamp > q.end):
-                return False
+            if q_start or q_end:
+                r_ts = _parse_ts(r.timestamp)
+                if not r_ts:
+                    return False
+                if q_start and r_ts < q_start:
+                    return False
+                if q_end and r_ts > q_end:
+                    return False
             return not q.keywords or any(
                 k.lower() in r.content.lower() for k in q.keywords
             )
@@ -59,20 +79,19 @@ class Bundle:
         rows = [r for r in self._records if match(r)]
         if len(rows) > q.limit:
             if q.near:
-                anchor = datetime.fromisoformat(q.near)
+                anchor = _parse_ts(q.near)
                 rows.sort(
                     key=lambda r: (
-                        abs(
-                            (
-                                datetime.fromisoformat(r.timestamp) - anchor
-                            ).total_seconds()
-                        )
-                        if r.timestamp
+                        abs((_parse_ts(r.timestamp) - anchor).total_seconds())
+                        if r.timestamp and anchor
                         else float("inf")
                     )
                 )
             elif kind in {"logs", "metrics", "changes", "runs", "git"}:
-                rows.sort(key=lambda r: (r.timestamp or "", r.record), reverse=True)
+                rows.sort(
+                    key=lambda r: (_parse_ts(r.timestamp) or epoch, r.record),
+                    reverse=True,
+                )
         return rows
 
 

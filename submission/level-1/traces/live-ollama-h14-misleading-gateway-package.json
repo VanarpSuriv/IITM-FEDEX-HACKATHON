@@ -1,0 +1,595 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "name": "Misleading gateway timeout alert on invoice portal",
+    "signal": "Gateway API latency spike and timeout reported for invoice_portal",
+    "component": "invoice_portal",
+    "timestamp": "2026-12-17T08:30:00+00:00",
+    "id": "LIVE-H14-QWEN",
+    "origin": "holdout/h14-misleading-gateway",
+    "created_at": "2026-12-23T16:02:34.065255+00:00"
+  },
+  "detection": {
+    "incident_status": "inconclusive",
+    "failure_domain": "unknown",
+    "severity": "unknown",
+    "first_affected_component": "invoice_portal",
+    "business_impact": "No verified business impact",
+    "affected_components": [
+      "invoice_portal"
+    ],
+    "related_alerts": [
+      "EV-1-001"
+    ],
+    "detection_rationale": [
+      "Model timeout"
+    ],
+    "evidence_refs": [],
+    "confidence": 0.25
+  },
+  "investigation": {
+    "hypotheses": [
+      {
+        "id": "H-01",
+        "domain": "infrastructure",
+        "description": "External network congestion or upstream gateway overload caused the timeout.",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "Awaiting evidence",
+        "confidence": 0.0,
+        "origin": "model",
+        "mechanism": "Network latency exceeding API timeout threshold",
+        "rationale": "Gateway timeouts often stem from external dependencies rather than internal code, especially when signal mentions 'Gateway API' specifically.",
+        "evidence_needed": [
+          "latency metrics",
+          "upstream gateway status"
+        ],
+        "revision_history": []
+      },
+      {
+        "id": "H-02",
+        "domain": "deployment",
+        "description": "A recent code change introduced a performance regression or infinite loop.",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "Awaiting evidence",
+        "confidence": 0.0,
+        "origin": "model",
+        "mechanism": "New logic causing excessive processing time before response",
+        "rationale": "The incident timestamp aligns with potential deployment windows; regressions are a common cause of sudden latency spikes.",
+        "evidence_needed": [
+          "recent commit diffs",
+          "pipeline run logs"
+        ],
+        "revision_history": []
+      },
+      {
+        "id": "H-03",
+        "domain": "configuration",
+        "description": "Misconfigured timeout settings or resource limits prevented proper error handling.",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "Awaiting evidence",
+        "confidence": 0.0,
+        "origin": "model",
+        "mechanism": "Timeout value too low for current load or insufficient memory/CPU allocation",
+        "rationale": "Configuration drift is a frequent root cause; the alert might be a symptom of misaligned thresholds rather than actual network issues.",
+        "evidence_needed": [
+          "runtime config",
+          "resource utilization metrics"
+        ],
+        "revision_history": []
+      }
+    ],
+    "timeline": [
+      {
+        "description": "Gateway API latency spike and timeout reported for invoice_portal",
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "timestamp": "2026-12-17T08:30:00+00:00"
+      }
+    ],
+    "dependencies": {
+      "upstream": [
+        "invoice_api"
+      ],
+      "downstream": [],
+      "evidence_refs": [
+        "EV-1-002"
+      ]
+    },
+    "evidence": [
+      {
+        "path": "intake/signal",
+        "record": 1,
+        "kind": "signal",
+        "content": "Gateway API latency spike and timeout reported for invoice_portal",
+        "component": "invoice_portal",
+        "timestamp": "2026-12-17T08:30:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-001",
+        "retrieved_at": "2026-12-23T16:02:34.075795+00:00",
+        "tool": "read_signal",
+        "content_ref": "intake/signal#1"
+      },
+      {
+        "path": "metadata/dependencies.json",
+        "record": 2,
+        "kind": "dependencies",
+        "content": "{\"from\": \"invoice_api\", \"to\": \"invoice_portal\"}",
+        "component": "",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [
+          "invoice_api"
+        ],
+        "downstream": [
+          "invoice_portal"
+        ],
+        "id": "EV-1-002",
+        "retrieved_at": "2026-12-23T16:05:19.865372+00:00",
+        "tool": "trace_dependencies",
+        "content_ref": "metadata/dependencies.json#2"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "inconclusive",
+    "symptom": "Gateway API latency spike and timeout reported for invoice_portal",
+    "root_cause": "Inconclusive. Model timeout.",
+    "evidence_refs": [],
+    "affected_component": "invoice_portal",
+    "causal_chain": [],
+    "confidence": 0.25,
+    "confidence_basis": "heuristic",
+    "missing_evidence": [
+      "Model timed out during round 1 assessment."
+    ],
+    "alternative_explanations": [
+      "External network congestion or upstream gateway overload caused the timeout.",
+      "A recent code change introduced a performance regression or infinite loop.",
+      "Misconfigured timeout settings or resource limits prevented proper error handling."
+    ],
+    "outcome": "inconclusive",
+    "severity": null,
+    "domain": "unknown",
+    "affected_components": [
+      "invoice_portal"
+    ],
+    "causal_sequence": [],
+    "limitations": [
+      "Model timed out during round 1 assessment."
+    ]
+  },
+  "recommendation": {
+    "action": "Collect more evidence",
+    "target": {
+      "component": "invoice_portal",
+      "file": null
+    },
+    "proposed_change": "Collect additional verified telemetry or resolve model availability before making any change.",
+    "reason": "Inconclusive. Model timeout.",
+    "status": "proposed_not_applied",
+    "risk": "Acting on incomplete evidence may worsen the incident.",
+    "impact": [
+      "invoice_portal"
+    ],
+    "validation_plan": [
+      "Review audit trace limitations before re-running investigation."
+    ],
+    "rollback_plan": "No system change proposed.",
+    "evidence_refs": []
+  },
+  "approval": {
+    "status": "pending_approval",
+    "reviewer": null,
+    "decision": null,
+    "comments": null,
+    "decided_at": null,
+    "changes_applied": false
+  },
+  "audit": {
+    "incident_id": "LIVE-H14-QWEN",
+    "run": 1,
+    "trace": [
+      {
+        "sequence": 1,
+        "stage": "observe",
+        "event": "Signal received · 9 source types · openai / qwen3.5:4b (multi-round)",
+        "timestamp": "2026-12-23T16:02:34.073232+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "mode": "model_multi_round",
+          "available_sources": [
+            "changes",
+            "configuration",
+            "dependencies",
+            "git",
+            "logs",
+            "metrics",
+            "runs",
+            "schema",
+            "signal"
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "stage": "observe",
+        "event": "Retrieved 1 signal records",
+        "timestamp": "2026-12-23T16:02:34.076141+00:00",
+        "tool": "read_signal",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-17T08:30:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "tool": "read_signal",
+          "purpose": "Read initial incident signal",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 3,
+        "stage": "investigate",
+        "event": "Generated 3 competing hypotheses",
+        "timestamp": "2026-12-23T16:05:19.862385+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "infrastructure",
+            "description": "External network congestion or upstream gateway overload caused the timeout.",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Network latency exceeding API timeout threshold",
+            "rationale": "Gateway timeouts often stem from external dependencies rather than internal code, especially when signal mentions 'Gateway API' specifically.",
+            "evidence_needed": [
+              "latency metrics",
+              "upstream gateway status"
+            ],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "deployment",
+            "description": "A recent code change introduced a performance regression or infinite loop.",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "New logic causing excessive processing time before response",
+            "rationale": "The incident timestamp aligns with potential deployment windows; regressions are a common cause of sudden latency spikes.",
+            "evidence_needed": [
+              "recent commit diffs",
+              "pipeline run logs"
+            ],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "configuration",
+            "description": "Misconfigured timeout settings or resource limits prevented proper error handling.",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "model",
+            "mechanism": "Timeout value too low for current load or insufficient memory/CPU allocation",
+            "rationale": "Configuration drift is a frequent root cause; the alert might be a symptom of misaligned thresholds rather than actual network issues.",
+            "evidence_needed": [
+              "runtime config",
+              "resource utilization metrics"
+            ],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": {
+          "hypotheses": [
+            {
+              "id": "H-01",
+              "domain": "infrastructure",
+              "description": "External network congestion or upstream gateway overload caused the timeout."
+            },
+            {
+              "id": "H-02",
+              "domain": "deployment",
+              "description": "A recent code change introduced a performance regression or infinite loop."
+            },
+            {
+              "id": "H-03",
+              "domain": "configuration",
+              "description": "Misconfigured timeout settings or resource limits prevented proper error handling."
+            }
+          ],
+          "planned_tools": [
+            "get_metric_series",
+            "trace_dependencies",
+            "get_recent_changes",
+            "inspect_git_history",
+            "inspect_configuration",
+            "get_metric_series"
+          ]
+        }
+      },
+      {
+        "sequence": 4,
+        "stage": "investigate",
+        "event": "Round 1 · execute selected read-only tools",
+        "timestamp": "2026-12-23T16:05:19.862993+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "requested_tools": [
+            "get_metric_series",
+            "trace_dependencies",
+            "get_recent_changes",
+            "inspect_git_history",
+            "inspect_configuration",
+            "get_metric_series"
+          ]
+        }
+      },
+      {
+        "sequence": 5,
+        "stage": "investigate",
+        "event": "Retrieved 0 metrics records",
+        "timestamp": "2026-12-23T16:05:19.864868+00:00",
+        "tool": "get_metric_series",
+        "parameters": {
+          "component": "gateway_api",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "get_metric_series",
+          "purpose": "Check latency trends and threshold breaches",
+          "retrieved": 0,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 6,
+        "stage": "investigate",
+        "event": "Retrieved 1 dependencies records",
+        "timestamp": "2026-12-23T16:05:19.865691+00:00",
+        "tool": "trace_dependencies",
+        "parameters": {
+          "component": "invoice_portal",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-002"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "trace_dependencies",
+          "purpose": "Identify upstream gateway nodes",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 7,
+        "stage": "investigate",
+        "event": "Retrieved 0 changes records",
+        "timestamp": "2026-12-23T16:05:19.865974+00:00",
+        "tool": "get_recent_changes",
+        "parameters": {
+          "component": "invoice_portal",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "get_recent_changes",
+          "purpose": "List recent deploys in the last 24h",
+          "retrieved": 0,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 8,
+        "stage": "investigate",
+        "event": "Retrieved 0 git records",
+        "timestamp": "2026-12-23T16:05:19.866230+00:00",
+        "tool": "inspect_git_history",
+        "parameters": {
+          "component": "invoice_portal",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "inspect_git_history",
+          "purpose": "Review commit messages for performance-related changes",
+          "retrieved": 0,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 9,
+        "stage": "investigate",
+        "event": "Retrieved 0 configuration records",
+        "timestamp": "2026-12-23T16:05:19.866366+00:00",
+        "tool": "inspect_configuration",
+        "parameters": {
+          "component": "invoice_portal",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "inspect_configuration",
+          "purpose": "Review timeout and resource limit settings",
+          "retrieved": 0,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 10,
+        "stage": "investigate",
+        "event": "Retrieved 0 metrics records",
+        "timestamp": "2026-12-23T16:05:19.866566+00:00",
+        "tool": "get_metric_series",
+        "parameters": {
+          "component": "invoice_portal",
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": null,
+          "limit": 40
+        },
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": {
+          "tool": "get_metric_series",
+          "purpose": "Check CPU/Memory usage against limits",
+          "retrieved": 0,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 11,
+        "stage": "diagnose",
+        "event": "inconclusive · Model timeout",
+        "timestamp": "2026-12-23T16:09:19.888636+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 12,
+        "stage": "diagnose",
+        "event": "Model timed out during round 1 assessment.",
+        "timestamp": "2026-12-23T16:09:19.889063+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 13,
+        "stage": "recommend",
+        "event": "Collect more evidence · proposed only",
+        "timestamp": "2026-12-23T16:09:19.889182+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 14,
+        "stage": "approval",
+        "event": "Awaiting human review · no changes applied",
+        "timestamp": "2026-12-23T16:09:19.893412+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      }
+    ]
+  },
+  "usage": {
+    "provider": "openai",
+    "model": "qwen3.5:4b",
+    "returned_model": "qwen3.5:4b",
+    "prompt_version": "agent-1.0",
+    "temperature": 0.0,
+    "seed": null,
+    "input_tokens": 519,
+    "output_tokens": 430,
+    "tool_calls": 7,
+    "rounds": 1,
+    "rounds_completed": 1,
+    "duration_ms": 405821,
+    "external_services": [
+      "127.0.0.1"
+    ],
+    "limits": {
+      "seconds": 900.0,
+      "calls": 8,
+      "hypotheses": 3,
+      "rounds": 3,
+      "tokens": 16384,
+      "model_calls": 8,
+      "evidence_records": 100,
+      "evidence_bytes": 12000,
+      "model_timeout_seconds": 240.0
+    },
+    "stop_reason": "Model timeout",
+    "playbook_version": "496074d7afef",
+    "mode": "model_multi_round",
+    "model_calls": 1,
+    "fallback_count": 0
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-16T13:20:00Z", "component": "partner_sync", "change": "Scheduled service credential key rotation invalidated previous signing key"},
+  {"timestamp": "2026-12-16T13:35:00Z", "component": "oauth_refresher", "change": "Consumer secret mount skipped reload after rotation"}
+]

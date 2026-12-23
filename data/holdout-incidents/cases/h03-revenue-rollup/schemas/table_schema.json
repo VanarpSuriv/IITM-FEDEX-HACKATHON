@@ -1,0 +1,5 @@
+{
+  "component": "revenue_sql",
+  "table": "billing_joined",
+  "columns": ["region", "net_revenue", "discount_count"]
+}

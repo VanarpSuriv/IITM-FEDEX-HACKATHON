@@ -1,0 +1,5 @@
+2026-12-15T09:04:00Z component=settlement_extract INFO pipeline completed 18420 rows
+2026-12-16T08:58:00Z component=settlement_extract WARN scheduler queue backlog rising: 42 pending tasks
+2026-12-16T09:02:00Z component=settlement_extract ERROR worker lost heartbeat and no workers available in pool batch_default; missed schedule for partition 2026-12-16
+2026-12-16T09:18:00Z component=settlement_transform ERROR upstream failed for dependency settlement_extract
+2026-12-16T09:25:00Z component=finance_ledger WARN freshness lag 54 minutes exceeds 15 minute SLA

@@ -1,0 +1,4 @@
+{
+  "component": "sensor_validator",
+  "rules": ["temperature_c not null", "sensor_id unique per minute", "valid numeric payload"]
+}

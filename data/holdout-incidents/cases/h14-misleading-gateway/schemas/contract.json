@@ -1,0 +1,6 @@
+{
+  "component": "invoice_transform",
+  "expected": "tax_amount_cents",
+  "received": "vat_amount_cents",
+  "validation": "incompatible schema: field tax_amount_cents renamed to vat_amount_cents"
+}

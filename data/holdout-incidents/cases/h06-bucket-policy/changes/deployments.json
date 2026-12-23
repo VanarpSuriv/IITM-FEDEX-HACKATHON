@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T14:32:00Z", "component": "archive_export", "change": "IAM role binding objectViewer revoked from service principal during ACL cleanup"}
+]

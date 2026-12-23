@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-17T08:02:00Z","component":"invoice_transform","commit":"c44e119","message":"renamed schema field tax_amount_cents to vat_amount_cents"}

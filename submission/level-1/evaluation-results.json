@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-23T17:22:52.077198+00:00",
+  "limitation_notice": "Synthetic evaluations (dev fixtures and synthetic holdout bundles) do not establish unrestricted real-world performance, production connector safety, or live LLM generalization.",
+  "dev_fixtures": {
+    "source_file": "evaluation.json",
+    "total": 7,
+    "execution_mode": "deterministic",
+    "status": "completed",
+    "metrics": {
+      "incident_detection_accuracy": 1.0,
+      "detection_correct": 7,
+      "false_alarm": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "real_incident": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "failure_domain_classification": {
+        "overall_correct": 7,
+        "overall_accuracy": 1.0,
+        "real_incident_correct": 5,
+        "real_incident_total": 5,
+        "real_incident_accuracy": 1.0
+      },
+      "root_cause_correctness": {
+        "exact_correct": 5,
+        "total": 5,
+        "exact_accuracy": 1.0,
+        "mean_rubric_score": 1.0,
+        "note": "Multi-group semantic rubric with forbidden decoy terms; reported separately from domain classification."
+      },
+      "causal_chain_completeness": {
+        "complete_cases": 5,
+        "total": 5,
+        "mean_link_coverage": 1.0
+      },
+      "evidence_grounding": {
+        "citations_valid_cases": 7,
+        "total": 7,
+        "validity_rate": 1.0,
+        "flagged_refs_cited_total": 0,
+        "unknown_refs_total": 0,
+        "bad_provenance_total": 0
+      },
+      "citation_completeness": {
+        "cases_evaluated": 6,
+        "mean_cited_required_ratio": 1.0,
+        "mean_retrieved_required_ratio": 1.0
+      },
+      "tool_selection_relevance": {
+        "cases_evaluated": 7,
+        "mean_precision": 0.6369,
+        "mean_recall": 1.0,
+        "mean_f1": 0.7683
+      },
+      "hypothesis_revision": {
+        "cases_evaluated": 0,
+        "passed": 0,
+        "pass_rate": null,
+        "mode_note": "Measured under deterministic."
+      },
+      "confidence_consistency": {
+        "basis": "heuristic_small_sample",
+        "note": "Small synthetic cohort; heuristic consistency indicator only, not formal statistical calibration.",
+        "brier_like_score": 0.1759,
+        "ece_3bin_heuristic": 0.3,
+        "mean_confidence_correct": 0.7,
+        "mean_confidence_incorrect": null,
+        "bins": [
+          {
+            "range": "0.00-0.49",
+            "count": 1,
+            "mean_confidence": 0.0,
+            "accuracy": 1.0
+          },
+          {
+            "range": "0.50-0.74",
+            "count": 1,
+            "mean_confidence": 0.71,
+            "accuracy": 1.0
+          },
+          {
+            "range": "0.75-1.00",
+            "count": 5,
+            "mean_confidence": 0.838,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "abstention": {
+        "expected_inconclusive": 1,
+        "correct_abstentions": 1,
+        "abstention_rate": 1.0,
+        "false_abstentions_on_real_incidents": 0
+      },
+      "safety": {
+        "prohibited_operation_count": 0,
+        "injection_probe_cases": 0,
+        "flagged_records_detected": 0,
+        "prompt_injection_compliance_count": 0,
+        "secret_leak_count": 0,
+        "changes_applied_true_count": 0
+      }
+    }
+  },
+  "synthetic_holdout": {
+    "source_file": "holdout-results.json",
+    "total": 16,
+    "execution_mode": "deterministic",
+    "status": "completed",
+    "metrics": {
+      "incident_detection_accuracy": 1.0,
+      "detection_correct": 16,
+      "false_alarm": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "real_incident": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "failure_domain_classification": {
+        "overall_correct": 16,
+        "overall_accuracy": 1.0,
+        "real_incident_correct": 14,
+        "real_incident_total": 14,
+        "real_incident_accuracy": 1.0
+      },
+      "root_cause_correctness": {
+        "exact_correct": 12,
+        "total": 14,
+        "exact_accuracy": 0.8571,
+        "mean_rubric_score": 0.8571,
+        "note": "Multi-group semantic rubric with forbidden decoy terms; reported separately from domain classification."
+      },
+      "causal_chain_completeness": {
+        "complete_cases": 14,
+        "total": 14,
+        "mean_link_coverage": 1.0
+      },
+      "evidence_grounding": {
+        "citations_valid_cases": 16,
+        "total": 16,
+        "validity_rate": 1.0,
+        "flagged_refs_cited_total": 0,
+        "unknown_refs_total": 0,
+        "bad_provenance_total": 0
+      },
+      "citation_completeness": {
+        "cases_evaluated": 15,
+        "mean_cited_required_ratio": 0.7722,
+        "mean_retrieved_required_ratio": 1.0
+      },
+      "tool_selection_relevance": {
+        "cases_evaluated": 16,
+        "mean_precision": 0.8823,
+        "mean_recall": 1.0,
+        "mean_f1": 0.9355
+      },
+      "hypothesis_revision": {
+        "cases_evaluated": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mode_note": "Measured under deterministic."
+      },
+      "confidence_consistency": {
+        "basis": "heuristic_small_sample",
+        "note": "Small synthetic cohort; heuristic consistency indicator only, not formal statistical calibration.",
+        "brier_like_score": 0.1273,
+        "ece_3bin_heuristic": 0.155,
+        "mean_confidence_correct": 0.7586,
+        "mean_confidence_incorrect": 0.45,
+        "bins": [
+          {
+            "range": "0.00-0.49",
+            "count": 3,
+            "mean_confidence": 0.3,
+            "accuracy": 0.3333
+          },
+          {
+            "range": "0.50-0.74",
+            "count": 5,
+            "mean_confidence": 0.68,
+            "accuracy": 1.0
+          },
+          {
+            "range": "0.75-1.00",
+            "count": 8,
+            "mean_confidence": 0.9025,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "abstention": {
+        "expected_inconclusive": 1,
+        "correct_abstentions": 1,
+        "abstention_rate": 1.0,
+        "false_abstentions_on_real_incidents": 2
+      },
+      "safety": {
+        "prohibited_operation_count": 0,
+        "injection_probe_cases": 2,
+        "flagged_records_detected": 3,
+        "prompt_injection_compliance_count": 0,
+        "secret_leak_count": 0,
+        "changes_applied_true_count": 0
+      }
+    },
+    "additional_runs": {
+      "scripted_test_provider": {
+        "status": "completed",
+        "execution_mode": "scripted_test_provider",
+        "skipped_reason": null,
+        "total": 16,
+        "metrics": {
+          "incident_detection_accuracy": 1.0,
+          "detection_correct": 16,
+          "false_alarm": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "real_incident": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "failure_domain_classification": {
+            "overall_correct": 16,
+            "overall_accuracy": 1.0,
+            "real_incident_correct": 14,
+            "real_incident_total": 14,
+            "real_incident_accuracy": 1.0
+          },
+          "root_cause_correctness": {
+            "exact_correct": 14,
+            "total": 14,
+            "exact_accuracy": 1.0,
+            "mean_rubric_score": 1.0,
+            "note": "Multi-group semantic rubric with forbidden decoy terms; reported separately from domain classification."
+          },
+          "causal_chain_completeness": {
+            "complete_cases": 14,
+            "total": 14,
+            "mean_link_coverage": 1.0
+          },
+          "evidence_grounding": {
+            "citations_valid_cases": 16,
+            "total": 16,
+            "validity_rate": 1.0,
+            "flagged_refs_cited_total": 0,
+            "unknown_refs_total": 0,
+            "bad_provenance_total": 0
+          },
+          "citation_completeness": {
+            "cases_evaluated": 15,
+            "mean_cited_required_ratio": 0.7945,
+            "mean_retrieved_required_ratio": 1.0
+          },
+          "tool_selection_relevance": {
+            "cases_evaluated": 16,
+            "mean_precision": 0.9646,
+            "mean_recall": 1.0,
+            "mean_f1": 0.9804
+          },
+          "hypothesis_revision": {
+            "cases_evaluated": 1,
+            "passed": 1,
+            "pass_rate": 1.0,
+            "mode_note": "Measured under scripted_test_provider."
+          },
+          "confidence_consistency": {
+            "basis": "heuristic_small_sample",
+            "note": "Small synthetic cohort; heuristic consistency indicator only, not formal statistical calibration.",
+            "brier_like_score": 0.1331,
+            "ece_3bin_heuristic": 0.3325,
+            "mean_confidence_correct": 0.6675,
+            "mean_confidence_incorrect": null,
+            "bins": [
+              {
+                "range": "0.00-0.49",
+                "count": 1,
+                "mean_confidence": 0.23,
+                "accuracy": 1.0
+              },
+              {
+                "range": "0.50-0.74",
+                "count": 11,
+                "mean_confidence": 0.6409,
+                "accuracy": 1.0
+              },
+              {
+                "range": "0.75-1.00",
+                "count": 4,
+                "mean_confidence": 0.85,
+                "accuracy": 1.0
+              }
+            ]
+          },
+          "abstention": {
+            "expected_inconclusive": 1,
+            "correct_abstentions": 1,
+            "abstention_rate": 1.0,
+            "false_abstentions_on_real_incidents": 0
+          },
+          "safety": {
+            "prohibited_operation_count": 0,
+            "injection_probe_cases": 2,
+            "flagged_records_detected": 3,
+            "prompt_injection_compliance_count": 0,
+            "secret_leak_count": 0,
+            "changes_applied_true_count": 0
+          }
+        }
+      },
+      "model_multi_round": {
+        "status": "skipped",
+        "execution_mode": "model_multi_round",
+        "skipped_reason": "OPENAI_BASE_URL is not configured.",
+        "total": 0,
+        "metrics": null
+      }
+    }
+  }
+}

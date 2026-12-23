@@ -1,0 +1,4 @@
+[
+  {"from": "ledger_iam", "to": "ledger_sync"},
+  {"from": "docs_portal", "to": "docs_cdn"}
+]

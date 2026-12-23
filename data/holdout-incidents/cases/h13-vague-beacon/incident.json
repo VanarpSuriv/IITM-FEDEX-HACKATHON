@@ -1,0 +1,6 @@
+{
+  "name": "Unexplained beacon warning",
+  "signal": "Single vague warning observed on beacon_view with no accompanying alert context",
+  "component": "beacon_view",
+  "timestamp": "2026-12-16T22:00:00Z"
+}

@@ -1,0 +1,1271 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "name": "Duplicate alert on route sync",
+    "signal": "Two delay notifications for the same route",
+    "component": "route_index",
+    "timestamp": "2026-12-14T10:15:00+00:00",
+    "id": "INC-24673D",
+    "origin": "demo/01-baseline",
+    "created_at": "2026-12-23T17:22:42.154294+00:00"
+  },
+  "detection": {
+    "incident_status": "false_alarm",
+    "failure_domain": "unknown",
+    "severity": "low",
+    "first_affected_component": "none",
+    "business_impact": "No verified business impact",
+    "affected_components": [],
+    "related_alerts": [
+      "EV-1-001"
+    ],
+    "detection_rationale": [
+      "0 failure sources, 3 healthy sources. 0 observed components, 0 SLA or freshness signals, 0 business signals.",
+      "1 downstream dependencies mapped. Spread requires observed failure."
+    ],
+    "evidence_refs": [
+      "EV-1-006",
+      "EV-1-002",
+      "EV-1-003",
+      "EV-1-004",
+      "EV-1-007",
+      "EV-1-005"
+    ],
+    "confidence": 0.95
+  },
+  "investigation": {
+    "hypotheses": [
+      {
+        "id": "H-01",
+        "domain": "api_dependency",
+        "description": "An external endpoint failed or throttled requests",
+        "status": "contradicted",
+        "supporting_evidence": [],
+        "contradicting_evidence": [
+          "EV-1-003",
+          "EV-1-007"
+        ],
+        "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+        "confidence": 0.0,
+        "origin": "playbook",
+        "mechanism": null,
+        "rationale": null,
+        "evidence_needed": [],
+        "revision_history": []
+      },
+      {
+        "id": "H-02",
+        "domain": "data_pipeline",
+        "description": "An upstream execution or scheduling interruption stopped delivery",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "confidence": 0.0,
+        "origin": "playbook",
+        "mechanism": null,
+        "rationale": null,
+        "evidence_needed": [],
+        "revision_history": []
+      },
+      {
+        "id": "H-03",
+        "domain": "schema_contract",
+        "description": "Producer and consumer data contracts diverged",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "confidence": 0.0,
+        "origin": "playbook",
+        "mechanism": null,
+        "rationale": null,
+        "evidence_needed": [],
+        "revision_history": []
+      },
+      {
+        "id": "H-04",
+        "domain": "sql_transformation",
+        "description": "A query or transformation failed during compilation or execution",
+        "status": "unresolved",
+        "supporting_evidence": [],
+        "contradicting_evidence": [],
+        "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "confidence": 0.0,
+        "origin": "playbook",
+        "mechanism": null,
+        "rationale": null,
+        "evidence_needed": [],
+        "revision_history": []
+      }
+    ],
+    "timeline": [
+      {
+        "description": "route_sync · baseline normal",
+        "evidence_refs": [
+          "EV-1-006"
+        ],
+        "timestamp": "2026-12-14T09:54:00+00:00"
+      },
+      {
+        "description": "2026-12-14T09:55:00Z component=route_sync INFO previous cycle completed",
+        "evidence_refs": [
+          "EV-1-002"
+        ],
+        "timestamp": "2026-12-14T09:55:00+00:00"
+      },
+      {
+        "description": "route_sync · Alert deduplication interval decreased",
+        "evidence_refs": [
+          "EV-1-011"
+        ],
+        "timestamp": "2026-12-14T09:59:00+00:00"
+      },
+      {
+        "description": "2026-12-14T10:02:00Z component=route_sync INFO endpoint healthy",
+        "evidence_refs": [
+          "EV-1-003"
+        ],
+        "timestamp": "2026-12-14T10:02:00+00:00"
+      },
+      {
+        "description": "route_sync · success",
+        "evidence_refs": [
+          "EV-1-004"
+        ],
+        "timestamp": "2026-12-14T10:03:00+00:00"
+      },
+      {
+        "description": "route_sync · latency normal",
+        "evidence_refs": [
+          "EV-1-007"
+        ],
+        "timestamp": "2026-12-14T10:04:00+00:00"
+      },
+      {
+        "description": "route_index · success",
+        "evidence_refs": [
+          "EV-1-005"
+        ],
+        "timestamp": "2026-12-14T10:12:00+00:00"
+      },
+      {
+        "description": "route_index · Two delay notifications for the same route",
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "timestamp": "2026-12-14T10:15:00+00:00"
+      }
+    ],
+    "dependencies": {
+      "upstream": [
+        "route_sync"
+      ],
+      "downstream": [
+        "operations_portal"
+      ],
+      "evidence_refs": [
+        "EV-1-008",
+        "EV-1-009"
+      ]
+    },
+    "evidence": [
+      {
+        "path": "intake/signal",
+        "record": 1,
+        "kind": "signal",
+        "content": "Two delay notifications for the same route",
+        "component": "route_index",
+        "timestamp": "2026-12-14T10:15:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-001",
+        "retrieved_at": "2026-12-23T17:22:42.196051+00:00",
+        "tool": "read_signal",
+        "content_ref": "intake/signal#1"
+      },
+      {
+        "path": "logs/service.log",
+        "record": 1,
+        "kind": "logs",
+        "content": "2026-12-14T09:55:00Z component=route_sync INFO previous cycle completed",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T09:55:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-002",
+        "retrieved_at": "2026-12-23T17:22:42.201998+00:00",
+        "tool": "search_logs",
+        "content_ref": "logs/service.log#1"
+      },
+      {
+        "path": "logs/service.log",
+        "record": 2,
+        "kind": "logs",
+        "content": "2026-12-14T10:02:00Z component=route_sync INFO endpoint healthy",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T10:02:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-003",
+        "retrieved_at": "2026-12-23T17:22:42.202085+00:00",
+        "tool": "search_logs",
+        "content_ref": "logs/service.log#2"
+      },
+      {
+        "path": "metadata/pipeline_runs.json",
+        "record": 1,
+        "kind": "runs",
+        "content": "{\"timestamp\": \"2026-12-14T10:03:00Z\", \"component\": \"route_sync\", \"status\": \"success\"}",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T10:03:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-004",
+        "retrieved_at": "2026-12-23T17:22:42.204226+00:00",
+        "tool": "get_pipeline_runs",
+        "content_ref": "metadata/pipeline_runs.json#1"
+      },
+      {
+        "path": "metadata/pipeline_runs.json",
+        "record": 2,
+        "kind": "runs",
+        "content": "{\"timestamp\": \"2026-12-14T10:12:00Z\", \"component\": \"route_index\", \"status\": \"success\"}",
+        "component": "route_index",
+        "timestamp": "2026-12-14T10:12:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-005",
+        "retrieved_at": "2026-12-23T17:22:42.204339+00:00",
+        "tool": "get_pipeline_runs",
+        "content_ref": "metadata/pipeline_runs.json#2"
+      },
+      {
+        "path": "metrics/health.csv",
+        "record": 1,
+        "kind": "metrics",
+        "content": "{\"timestamp\": \"2026-12-14T09:54:00Z\", \"component\": \"route_sync\", \"observation\": \"baseline normal\"}",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T09:54:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-006",
+        "retrieved_at": "2026-12-23T17:22:42.206796+00:00",
+        "tool": "get_metric_series",
+        "content_ref": "metrics/health.csv#1"
+      },
+      {
+        "path": "metrics/health.csv",
+        "record": 2,
+        "kind": "metrics",
+        "content": "{\"timestamp\": \"2026-12-14T10:04:00Z\", \"component\": \"route_sync\", \"observation\": \"latency normal\"}",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T10:04:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-007",
+        "retrieved_at": "2026-12-23T17:22:42.206871+00:00",
+        "tool": "get_metric_series",
+        "content_ref": "metrics/health.csv#2"
+      },
+      {
+        "path": "metadata/dependencies.json",
+        "record": 1,
+        "kind": "dependencies",
+        "content": "{\"from\": \"route_sync\", \"to\": \"route_index\"}",
+        "component": "",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [
+          "route_sync"
+        ],
+        "downstream": [
+          "route_index"
+        ],
+        "id": "EV-1-008",
+        "retrieved_at": "2026-12-23T17:22:42.208915+00:00",
+        "tool": "trace_dependencies",
+        "content_ref": "metadata/dependencies.json#1"
+      },
+      {
+        "path": "metadata/dependencies.json",
+        "record": 2,
+        "kind": "dependencies",
+        "content": "{\"from\": \"route_index\", \"to\": \"operations_portal\"}",
+        "component": "",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [
+          "route_index"
+        ],
+        "downstream": [
+          "operations_portal"
+        ],
+        "id": "EV-1-009",
+        "retrieved_at": "2026-12-23T17:22:42.208982+00:00",
+        "tool": "trace_dependencies",
+        "content_ref": "metadata/dependencies.json#2"
+      },
+      {
+        "path": "configuration/current.yaml",
+        "record": 1,
+        "kind": "configuration",
+        "content": "{\"component\": \"route_sync\", \"setting\": \"interval 5m\"}",
+        "component": "route_sync",
+        "timestamp": null,
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-010",
+        "retrieved_at": "2026-12-23T17:22:42.225438+00:00",
+        "tool": "inspect_configuration",
+        "content_ref": "configuration/current.yaml#1"
+      },
+      {
+        "path": "changes/deployments.json",
+        "record": 1,
+        "kind": "changes",
+        "content": "{\"timestamp\": \"2026-12-14T09:59:00Z\", \"component\": \"route_sync\", \"change\": \"Alert deduplication interval decreased\"}",
+        "component": "route_sync",
+        "timestamp": "2026-12-14T09:59:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-011",
+        "retrieved_at": "2026-12-23T17:22:42.227236+00:00",
+        "tool": "get_recent_changes",
+        "content_ref": "changes/deployments.json#1"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "false_alarm",
+    "symptom": "Two delay notifications for the same route",
+    "root_cause": "Independent health checks show no corroborating failure.",
+    "evidence_refs": [
+      "EV-1-006",
+      "EV-1-002",
+      "EV-1-003",
+      "EV-1-004",
+      "EV-1-007",
+      "EV-1-005"
+    ],
+    "affected_component": "none",
+    "causal_chain": [
+      {
+        "description": "route_sync · baseline normal",
+        "evidence_refs": [
+          "EV-1-006"
+        ],
+        "timestamp": "2026-12-14T09:54:00+00:00"
+      },
+      {
+        "description": "2026-12-14T09:55:00Z component=route_sync INFO previous cycle completed",
+        "evidence_refs": [
+          "EV-1-002"
+        ],
+        "timestamp": "2026-12-14T09:55:00+00:00"
+      },
+      {
+        "description": "2026-12-14T10:02:00Z component=route_sync INFO endpoint healthy",
+        "evidence_refs": [
+          "EV-1-003"
+        ],
+        "timestamp": "2026-12-14T10:02:00+00:00"
+      },
+      {
+        "description": "route_sync · success",
+        "evidence_refs": [
+          "EV-1-004"
+        ],
+        "timestamp": "2026-12-14T10:03:00+00:00"
+      },
+      {
+        "description": "route_sync · latency normal",
+        "evidence_refs": [
+          "EV-1-007"
+        ],
+        "timestamp": "2026-12-14T10:04:00+00:00"
+      },
+      {
+        "description": "route_index · success",
+        "evidence_refs": [
+          "EV-1-005"
+        ],
+        "timestamp": "2026-12-14T10:12:00+00:00"
+      }
+    ],
+    "confidence": 0.95,
+    "confidence_basis": "heuristic · 0 failure sources, 3 healthy sources. 0 observed components, 0 SLA or freshness signals, 0 business signals.",
+    "missing_evidence": [],
+    "alternative_explanations": [
+      "An external endpoint failed or throttled requests",
+      "An upstream execution or scheduling interruption stopped delivery",
+      "Producer and consumer data contracts diverged",
+      "A query or transformation failed during compilation or execution"
+    ],
+    "outcome": "false_alarm",
+    "severity": "low",
+    "domain": "unknown",
+    "affected_components": [],
+    "causal_sequence": [
+      "route_sync · baseline normal",
+      "2026-12-14T09:55:00Z component=route_sync INFO previous cycle completed",
+      "2026-12-14T10:02:00Z component=route_sync INFO endpoint healthy",
+      "route_sync · success",
+      "route_sync · latency normal",
+      "route_index · success"
+    ],
+    "limitations": []
+  },
+  "recommendation": {
+    "action": "Verify alert conditions",
+    "target": {
+      "component": "none",
+      "file": null
+    },
+    "proposed_change": "Compare the alert threshold with current health checks before changing anything.",
+    "reason": "Independent health checks show no corroborating failure.",
+    "status": "proposed_not_applied",
+    "risk": "Acting on incomplete evidence may worsen the incident.",
+    "impact": [
+      "operations_portal"
+    ],
+    "validation_plan": [
+      "Reproduce the signal in an isolated environment.",
+      "Compare against the last healthy observation.",
+      "Check downstream outputs and SLA compliance with the service owner."
+    ],
+    "rollback_plan": "No system change proposed.",
+    "evidence_refs": [
+      "EV-1-006",
+      "EV-1-002",
+      "EV-1-003",
+      "EV-1-004",
+      "EV-1-007",
+      "EV-1-005"
+    ]
+  },
+  "approval": {
+    "status": "pending_approval",
+    "reviewer": null,
+    "decision": null,
+    "comments": null,
+    "decided_at": null,
+    "changes_applied": false
+  },
+  "audit": {
+    "incident_id": "INC-24673D",
+    "run": 1,
+    "trace": [
+      {
+        "sequence": 1,
+        "stage": "observe",
+        "event": "Signal received · 7 source types · mock / local-rules-v1",
+        "timestamp": "2026-12-23T17:22:42.193381+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 2,
+        "stage": "observe",
+        "event": "Retrieved 1 signal records",
+        "timestamp": "2026-12-23T17:22:42.196232+00:00",
+        "tool": "read_signal",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 3,
+        "stage": "detect",
+        "event": "Checking for independent failure and health signals",
+        "timestamp": "2026-12-23T17:22:42.199997+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 4,
+        "stage": "detect",
+        "event": "Retrieved 2 logs records",
+        "timestamp": "2026-12-23T17:22:42.202140+00:00",
+        "tool": "search_logs",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-002",
+          "EV-1-003"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 5,
+        "stage": "detect",
+        "event": "Retrieved 2 runs records",
+        "timestamp": "2026-12-23T17:22:42.204419+00:00",
+        "tool": "get_pipeline_runs",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-004",
+          "EV-1-005"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 6,
+        "stage": "detect",
+        "event": "Retrieved 2 metrics records",
+        "timestamp": "2026-12-23T17:22:42.206947+00:00",
+        "tool": "get_metric_series",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-006",
+          "EV-1-007"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 7,
+        "stage": "detect",
+        "event": "Retrieved 2 dependencies records",
+        "timestamp": "2026-12-23T17:22:42.209034+00:00",
+        "tool": "trace_dependencies",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-008",
+          "EV-1-009"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 8,
+        "stage": "detect",
+        "event": "Scoring dated observations from 24 hours before through one hour after the signal",
+        "timestamp": "2026-12-23T17:22:42.213613+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 9,
+        "stage": "investigate",
+        "event": "Opened H-01 · An external endpoint failed or throttled requests",
+        "timestamp": "2026-12-23T17:22:42.215937+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 10,
+        "stage": "investigate",
+        "event": "Opened H-02 · An upstream execution or scheduling interruption stopped delivery",
+        "timestamp": "2026-12-23T17:22:42.217829+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 11,
+        "stage": "investigate",
+        "event": "Opened H-03 · Producer and consumer data contracts diverged",
+        "timestamp": "2026-12-23T17:22:42.219768+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 12,
+        "stage": "investigate",
+        "event": "Opened H-04 · A query or transformation failed during compilation or execution",
+        "timestamp": "2026-12-23T17:22:42.221673+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-04",
+            "domain": "sql_transformation",
+            "description": "A query or transformation failed during compilation or execution",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 13,
+        "stage": "investigate",
+        "event": "Round 1 · compare candidates against retrieved sources",
+        "timestamp": "2026-12-23T17:22:42.223656+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 14,
+        "stage": "investigate",
+        "event": "Retrieved 1 configuration records",
+        "timestamp": "2026-12-23T17:22:42.225521+00:00",
+        "tool": "inspect_configuration",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-010"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 15,
+        "stage": "investigate",
+        "event": "Retrieved 1 changes records",
+        "timestamp": "2026-12-23T17:22:42.227305+00:00",
+        "tool": "get_recent_changes",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-011"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 16,
+        "stage": "investigate",
+        "event": "H-01 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+        "timestamp": "2026-12-23T17:22:42.234191+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-003",
+          "EV-1-007"
+        ],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "contradicted",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-003",
+              "EV-1-007"
+            ],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-04",
+            "domain": "sql_transformation",
+            "description": "A query or transformation failed during compilation or execution",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 17,
+        "stage": "investigate",
+        "event": "H-02 unresolved · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "timestamp": "2026-12-23T17:22:42.238600+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "contradicted",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-003",
+              "EV-1-007"
+            ],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-04",
+            "domain": "sql_transformation",
+            "description": "A query or transformation failed during compilation or execution",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 18,
+        "stage": "investigate",
+        "event": "H-03 unresolved · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "timestamp": "2026-12-23T17:22:42.242724+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "contradicted",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-003",
+              "EV-1-007"
+            ],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-04",
+            "domain": "sql_transformation",
+            "description": "A query or transformation failed during compilation or execution",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "Awaiting evidence",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 19,
+        "stage": "investigate",
+        "event": "H-04 unresolved · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+        "timestamp": "2026-12-23T17:22:42.246686+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": [
+          {
+            "id": "H-01",
+            "domain": "api_dependency",
+            "description": "An external endpoint failed or throttled requests",
+            "status": "contradicted",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "EV-1-003",
+              "EV-1-007"
+            ],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-02",
+            "domain": "data_pipeline",
+            "description": "An upstream execution or scheduling interruption stopped delivery",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-03",
+            "domain": "schema_contract",
+            "description": "Producer and consumer data contracts diverged",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          },
+          {
+            "id": "H-04",
+            "domain": "sql_transformation",
+            "description": "A query or transformation failed during compilation or execution",
+            "status": "unresolved",
+            "supporting_evidence": [],
+            "contradicting_evidence": [],
+            "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 0 contrary sources.",
+            "confidence": 0.0,
+            "origin": "playbook",
+            "mechanism": null,
+            "rationale": null,
+            "evidence_needed": [],
+            "revision_history": []
+          }
+        ],
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 20,
+        "stage": "diagnose",
+        "event": "Available sources exhausted",
+        "timestamp": "2026-12-23T17:22:42.249091+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 21,
+        "stage": "diagnose",
+        "event": "false_alarm · false_alarm · 95%",
+        "timestamp": "2026-12-23T17:22:42.252315+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-006",
+          "EV-1-002",
+          "EV-1-003",
+          "EV-1-004",
+          "EV-1-007",
+          "EV-1-005"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 22,
+        "stage": "recommend",
+        "event": "Verify alert conditions · proposed only",
+        "timestamp": "2026-12-23T17:22:42.254492+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [
+          "EV-1-006",
+          "EV-1-002",
+          "EV-1-003",
+          "EV-1-004",
+          "EV-1-007",
+          "EV-1-005"
+        ],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      },
+      {
+        "sequence": 23,
+        "stage": "approval",
+        "event": "Awaiting human review · no changes applied",
+        "timestamp": "2026-12-23T17:22:42.265668+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 1,
+        "detail": null
+      }
+    ]
+  },
+  "usage": {
+    "provider": "mock",
+    "model": "local-rules-v1",
+    "returned_model": null,
+    "prompt_version": "planner-1.0",
+    "temperature": null,
+    "seed": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": 7,
+    "rounds": 1,
+    "rounds_completed": 1,
+    "duration_ms": 75,
+    "external_services": [],
+    "limits": {
+      "seconds": 900.0,
+      "calls": 12,
+      "hypotheses": 4,
+      "rounds": 4,
+      "tokens": 4096,
+      "model_calls": 12,
+      "evidence_records": 200,
+      "evidence_bytes": 24000,
+      "model_timeout_seconds": 60.0
+    },
+    "stop_reason": "Available sources exhausted",
+    "playbook_version": "597c91b952f2",
+    "mode": "deterministic",
+    "model_calls": 0,
+    "fallback_count": 0
+  }
+}

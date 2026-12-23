@@ -1,0 +1,5 @@
+timestamp,component,metric,value,observation
+2026-12-16T08:40:00Z,settlement_extract,freshness_lag_min,6,baseline normal
+2026-12-16T09:05:00Z,settlement_extract,active_workers,0,no workers available
+2026-12-16T09:10:00Z,settlement_extract,queue_depth,64,queue full backlog
+2026-12-16T09:25:00Z,finance_ledger,freshness_lag_min,54,stale partition

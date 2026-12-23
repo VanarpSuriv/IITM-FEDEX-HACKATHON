@@ -1,0 +1,6 @@
+{
+  "name": "Pricing API unhandled crash",
+  "signal": "Pricing calculation requests crashing after v4.12.0 release",
+  "component": "pricing_service",
+  "timestamp": "2026-12-16T20:00:00Z"
+}

@@ -1,0 +1,3 @@
+component: checkout_service
+dependency_endpoint: settlement_gateway
+timeout_ms: 2000

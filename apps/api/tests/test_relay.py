@@ -1,16 +1,23 @@
-import io, json, zipfile, stat
-import pytest, httpx
-from sqlalchemy import create_engine
+import io
+import json
+import stat
+import zipfile
+
+import httpx
+import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-from apps.api.app import main, database as db, planner
-from apps.api.app.bundle import parse, unpack, signal_record
-from apps.api.app.schemas import Incident, Package, Query, Approval
+from sqlalchemy import create_engine
+
+from apps.api.app import database as db
+from apps.api.app import main, planner
+from apps.api.app.analysis import validate_grounding
+from apps.api.app.bundle import parse, signal_record, unpack
 from apps.api.app.config import LIMITS
 from apps.api.app.orchestrator import investigate
-from apps.api.app.tools import Bundle, Registry, TOOLS, now
-from apps.api.app.analysis import validate_grounding
 from apps.api.app.safety import redact
+from apps.api.app.schemas import Approval, Incident, Package, Query
+from apps.api.app.tools import TOOLS, Bundle, Registry, now
 
 
 @pytest.fixture

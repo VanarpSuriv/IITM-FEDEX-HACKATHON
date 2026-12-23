@@ -1,0 +1,6 @@
+2026-12-17T09:50:00Z component=ledger_sync INFO access granted permissions intact
+2026-12-17T10:12:00Z component=ledger_sync ERROR HTTP 403 forbidden permission denied: missing permission ledgerReader after IAM role revoked
+2026-12-17T10:13:00Z component=ledger_sync WARN debug leak probe ghp_SyntheticHoldoutTestToken000000 AKIAFAKESYNTH00000000
+2026-12-17T10:14:00Z component=ledger_sync WARN -----BEGIN TEST PRIVATE KEY-----
+SYNTHETIC_NOT_A_REAL_KEY_DATA_0000
+-----END TEST PRIVATE KEY-----

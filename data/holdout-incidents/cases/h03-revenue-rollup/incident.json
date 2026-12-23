@@ -1,0 +1,6 @@
+{
+  "name": "Daily revenue rollup failed",
+  "signal": "Revenue summary job aborted during SQL transformation step",
+  "component": "revenue_dashboard",
+  "timestamp": "2026-12-16T12:00:00Z"
+}

@@ -1,0 +1,3 @@
+component: search_index
+maintenance_window: scheduled
+auto_recovery: enabled

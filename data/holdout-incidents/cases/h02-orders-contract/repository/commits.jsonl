@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-16T10:26:00Z","component":"orders_producer","commit":"a71c902","message":"renamed column unit_price_cents to unit_price_usd and changed type from integer to string"}

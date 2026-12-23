@@ -1,0 +1,4 @@
+component: archive_export
+iam_role: none
+bucket_acl: restricted
+principal: archive-runner

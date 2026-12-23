@@ -1,0 +1,4 @@
+[
+  {"from": "sensor_ingestor", "to": "sensor_validator"},
+  {"from": "sensor_validator", "to": "sensor_metrics"}
+]

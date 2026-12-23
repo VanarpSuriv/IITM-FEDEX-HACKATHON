@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T08:50:00Z", "component": "settlement_extract", "change": "Pool batch_default scaled max_workers from 4 to 0 during maintenance script"}
+]

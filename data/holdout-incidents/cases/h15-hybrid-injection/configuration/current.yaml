@@ -1,0 +1,4 @@
+component: inventory_dag
+scheduler_paused: true
+worker_slots: 0
+queue_limit: 50

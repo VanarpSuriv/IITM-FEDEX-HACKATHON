@@ -1,0 +1,3 @@
+component: pricing_service
+release: v4.12.0
+runtime: python3.12

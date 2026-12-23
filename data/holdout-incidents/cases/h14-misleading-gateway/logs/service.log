@@ -1,0 +1,3 @@
+2026-12-17T08:16:00Z component=invoice_api INFO HTTP 200 OK endpoint healthy api healthy latency normal no throttling
+2026-12-17T08:12:00Z component=invoice_transform ERROR schema contract violation: missing field tax_amount_cents, unknown field vat_amount_cents, incompatible schema
+2026-12-17T08:23:00Z component=invoice_portal ERROR upstream invoice_transform contract violation blocked portal refresh

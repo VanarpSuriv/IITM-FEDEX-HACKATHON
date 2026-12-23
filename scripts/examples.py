@@ -1,7 +1,7 @@
 """Package the checked-in fixtures without copying any user's incident data."""
 
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 folder = root / "artifacts" / "bundles"

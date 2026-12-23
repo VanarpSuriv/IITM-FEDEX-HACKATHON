@@ -1,0 +1,6 @@
+{
+  "name": "Nightly settlement batch stale",
+  "signal": "Settlement ledger freshness SLA breached after nightly batch failed to publish",
+  "component": "finance_ledger",
+  "timestamp": "2026-12-16T09:30:00Z"
+}

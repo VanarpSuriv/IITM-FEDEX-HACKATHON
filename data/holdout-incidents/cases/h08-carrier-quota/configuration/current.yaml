@@ -1,0 +1,4 @@
+component: tracking_client
+target_endpoint: carrier_api
+max_concurrency: 80
+retry_backoff_ms: 0

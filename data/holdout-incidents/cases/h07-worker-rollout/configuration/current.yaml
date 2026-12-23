@@ -1,0 +1,4 @@
+component: fulfillment_worker
+replicas: 2
+memory_limit: 512Mi
+worker_concurrency: 16

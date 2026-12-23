@@ -1,0 +1,3 @@
+timestamp,component,metric,value,observation
+2026-12-16T18:22:00Z,sensor_validator,null_rate_pct,0.2,quality healthy
+2026-12-16T18:49:00Z,sensor_validator,null_rate_pct,68.4,unexpected null malformed duplicate quality violation

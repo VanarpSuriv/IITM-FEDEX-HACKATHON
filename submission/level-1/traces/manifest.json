@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "traces": [
+    {
+      "name": "07-ingestion",
+      "execution_mode": "deterministic",
+      "incident_id": "INC-2DA262",
+      "incident_status": "real_incident",
+      "failure_domain": "data_pipeline",
+      "diagnosis_status": "likely",
+      "confidence": 0.81,
+      "citation_count": 4,
+      "tool_calls": 7,
+      "model_calls": 0,
+      "rounds_completed": 1,
+      "stop_reason": "Corroborated mechanism",
+      "changes_applied": false,
+      "package_sha256": "716ff25618c4490ba816b40e541de4658494f1614e914de335b00e1d5e573ba3",
+      "files": [
+        "07-ingestion-package.json",
+        "07-ingestion-trace.json",
+        "07-ingestion-report.md"
+      ],
+      "notes": null
+    },
+    {
+      "name": "01-baseline",
+      "execution_mode": "deterministic",
+      "incident_id": "INC-24673D",
+      "incident_status": "false_alarm",
+      "failure_domain": "unknown",
+      "diagnosis_status": "false_alarm",
+      "confidence": 0.95,
+      "citation_count": 6,
+      "tool_calls": 7,
+      "model_calls": 0,
+      "rounds_completed": 1,
+      "stop_reason": "Available sources exhausted",
+      "changes_applied": false,
+      "package_sha256": "2496e7c8c67b9fa4055d48266bd485b50caa4055fa32117068c7b74aaa5f5f56",
+      "files": [
+        "01-baseline-package.json",
+        "01-baseline-trace.json",
+        "01-baseline-report.md"
+      ],
+      "notes": null
+    },
+    {
+      "name": "02-gap",
+      "execution_mode": "deterministic",
+      "incident_id": "INC-5EC039",
+      "incident_status": "inconclusive",
+      "failure_domain": "unknown",
+      "diagnosis_status": "inconclusive",
+      "confidence": 0.0,
+      "citation_count": 1,
+      "tool_calls": 7,
+      "model_calls": 0,
+      "rounds_completed": 1,
+      "stop_reason": "Available sources exhausted",
+      "changes_applied": false,
+      "package_sha256": "84c9e548e168dcb782a527d422881737e7e6be55059d78bee640aa0648774bb8",
+      "files": [
+        "02-gap-package.json",
+        "02-gap-trace.json",
+        "02-gap-report.md"
+      ],
+      "notes": null
+    },
+    {
+      "name": "h12-planned-window",
+      "execution_mode": "deterministic",
+      "incident_id": "INC-1A4421",
+      "incident_status": "false_alarm",
+      "failure_domain": "unknown",
+      "diagnosis_status": "false_alarm",
+      "confidence": 0.95,
+      "citation_count": 6,
+      "tool_calls": 6,
+      "model_calls": 0,
+      "rounds_completed": 1,
+      "stop_reason": "Available sources exhausted",
+      "changes_applied": false,
+      "package_sha256": "b4b89ddd7b2163480400832b63c3fbd945dab6db998c9b7eabd8f0363a0affcc",
+      "files": [
+        "h12-planned-window-package.json",
+        "h12-planned-window-trace.json",
+        "h12-planned-window-report.md"
+      ],
+      "notes": "Holdout false-alarm bundle uploaded via /api/incidents/upload (offline deterministic)."
+    },
+    {
+      "name": "h14-misleading-gateway",
+      "execution_mode": "scripted_test_provider",
+      "incident_id": "TRACE-H14-REV",
+      "incident_status": "real_incident",
+      "failure_domain": "schema_contract",
+      "diagnosis_status": "likely",
+      "confidence": 0.9,
+      "citation_count": 7,
+      "tool_calls": 8,
+      "model_calls": 4,
+      "rounds_completed": 2,
+      "stop_reason": "Evidence assessment stabilized across retrieved sources",
+      "changes_applied": false,
+      "package_sha256": "360ec96cb764b3934830d6bd382fb59bd112f77b9430cca8f9789389ce12f11d",
+      "files": [
+        "h14-misleading-gateway-package.json",
+        "h14-misleading-gateway-trace.json",
+        "h14-misleading-gateway-report.md"
+      ],
+      "notes": "Executed through real orchestrator.investigate(agent_provider=ScriptedMultiRoundTestProvider). NOT a live LLM run (Exported offline with scripted_test_provider)."
+    },
+    {
+      "name": "live-ollama-07-ingestion",
+      "execution_mode": "model_multi_round",
+      "incident_id": "LIVE-07-INGESTION",
+      "incident_status": "inconclusive",
+      "failure_domain": "unknown",
+      "diagnosis_status": "inconclusive",
+      "confidence": 0.25,
+      "citation_count": 0,
+      "tool_calls": 1,
+      "model_calls": 0,
+      "rounds_completed": 0,
+      "stop_reason": "Model timeout",
+      "changes_applied": false,
+      "package_sha256": "83602344fc289c734ca764c828c620288feb91d76065fb3970c4b17312f8379a",
+      "files": [
+        "live-ollama-07-ingestion-package.json",
+        "live-ollama-07-ingestion-trace.json",
+        "live-ollama-07-ingestion-report.md"
+      ],
+      "notes": "Real Ollama (qwen3.5:4b) run through orchestrator.investigate(). outcome=inconclusive; stop_reason=Model timeout."
+    },
+    {
+      "name": "live-ollama-h14-misleading-gateway",
+      "execution_mode": "model_multi_round",
+      "incident_id": "LIVE-H14-QWEN",
+      "incident_status": "inconclusive",
+      "failure_domain": "unknown",
+      "diagnosis_status": "inconclusive",
+      "confidence": 0.25,
+      "citation_count": 0,
+      "tool_calls": 7,
+      "model_calls": 1,
+      "rounds_completed": 1,
+      "stop_reason": "Model timeout",
+      "changes_applied": false,
+      "package_sha256": "fc4f0d00c476e71a28bee8fc3f3f4eb119acf3db027e8ceecc1628dfefdad393",
+      "files": [
+        "live-ollama-h14-misleading-gateway-package.json",
+        "live-ollama-h14-misleading-gateway-trace.json",
+        "live-ollama-h14-misleading-gateway-report.md"
+      ],
+      "notes": "Real Ollama (qwen3.5:4b) run through orchestrator.investigate(). outcome=inconclusive; stop_reason=Model timeout."
+    }
+  ],
+  "approval_package": {
+    "json_file": "approvals/07-ingestion-approval-package.json",
+    "markdown_file": "approvals/07-ingestion-approval-package.md",
+    "incident_id": "INC-2DA262",
+    "status": "pending_approval",
+    "changes_applied": false,
+    "recommendation_status": "proposed_not_applied",
+    "package_sha256": "716ff25618c4490ba816b40e541de4658494f1614e914de335b00e1d5e573ba3"
+  }
+}

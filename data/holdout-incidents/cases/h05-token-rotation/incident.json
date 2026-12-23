@@ -1,0 +1,6 @@
+{
+  "name": "Partner sync authentication errors",
+  "signal": "Partner sync stopped ingesting events after HTTP 401 failures",
+  "component": "partner_sync",
+  "timestamp": "2026-12-16T14:00:00Z"
+}

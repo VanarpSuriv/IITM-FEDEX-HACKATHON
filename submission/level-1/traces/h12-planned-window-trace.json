@@ -1,0 +1,807 @@
+{
+  "incident_id": "INC-1A4421",
+  "run": 1,
+  "trace": [
+    {
+      "sequence": 1,
+      "stage": "observe",
+      "event": "Signal received · 6 source types · mock / local-rules-v1",
+      "timestamp": "2026-12-23T17:22:42.577904+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 2,
+      "stage": "observe",
+      "event": "Retrieved 1 signal records",
+      "timestamp": "2026-12-23T17:22:42.582540+00:00",
+      "tool": "read_signal",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-001"
+      ],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 3,
+      "stage": "detect",
+      "event": "Checking for independent failure and health signals",
+      "timestamp": "2026-12-23T17:22:42.584705+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 4,
+      "stage": "detect",
+      "event": "Retrieved 3 logs records",
+      "timestamp": "2026-12-23T17:22:42.587623+00:00",
+      "tool": "search_logs",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-002",
+        "EV-1-003",
+        "EV-1-004"
+      ],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 5,
+      "stage": "detect",
+      "event": "Retrieved 1 runs records",
+      "timestamp": "2026-12-23T17:22:42.591690+00:00",
+      "tool": "get_pipeline_runs",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-005"
+      ],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 6,
+      "stage": "detect",
+      "event": "Retrieved 2 metrics records",
+      "timestamp": "2026-12-23T17:22:42.593876+00:00",
+      "tool": "get_metric_series",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-006",
+        "EV-1-007"
+      ],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 7,
+      "stage": "detect",
+      "event": "Retrieved 1 dependencies records",
+      "timestamp": "2026-12-23T17:22:42.596535+00:00",
+      "tool": "trace_dependencies",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-008"
+      ],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 8,
+      "stage": "detect",
+      "event": "Scoring dated observations from 24 hours before through one hour after the signal",
+      "timestamp": "2026-12-23T17:22:42.604125+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 9,
+      "stage": "investigate",
+      "event": "Opened H-01 · A resource limit or runtime setting disrupted execution",
+      "timestamp": "2026-12-23T17:22:42.608862+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 10,
+      "stage": "investigate",
+      "event": "Opened H-02 · An external endpoint failed or throttled requests",
+      "timestamp": "2026-12-23T17:22:42.611896+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 11,
+      "stage": "investigate",
+      "event": "Opened H-03 · An upstream execution or scheduling interruption stopped delivery",
+      "timestamp": "2026-12-23T17:22:42.617464+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 12,
+      "stage": "investigate",
+      "event": "Opened H-04 · A code regression interrupted the application",
+      "timestamp": "2026-12-23T17:22:42.620100+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-04",
+          "domain": "application_code",
+          "description": "A code regression interrupted the application",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 0,
+      "detail": null
+    },
+    {
+      "sequence": 13,
+      "stage": "investigate",
+      "event": "Round 1 · compare candidates against retrieved sources",
+      "timestamp": "2026-12-23T17:22:42.624904+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 14,
+      "stage": "investigate",
+      "event": "Retrieved 1 configuration records",
+      "timestamp": "2026-12-23T17:22:42.627289+00:00",
+      "tool": "inspect_configuration",
+      "parameters": {
+        "component": null,
+        "keywords": [],
+        "start": null,
+        "end": null,
+        "near": "2026-12-16T21:00:00+00:00",
+        "limit": 40
+      },
+      "evidence_refs": [
+        "EV-1-009"
+      ],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 15,
+      "stage": "investigate",
+      "event": "H-01 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+      "timestamp": "2026-12-23T17:22:42.638209+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-007",
+        "EV-1-004"
+      ],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-007",
+            "EV-1-004"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-04",
+          "domain": "application_code",
+          "description": "A code regression interrupted the application",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 16,
+      "stage": "investigate",
+      "event": "H-02 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+      "timestamp": "2026-12-23T17:22:42.644893+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-003",
+        "EV-1-007"
+      ],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-007",
+            "EV-1-004"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-003",
+            "EV-1-007"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-04",
+          "domain": "application_code",
+          "description": "A code regression interrupted the application",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 17,
+      "stage": "investigate",
+      "event": "H-03 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.",
+      "timestamp": "2026-12-23T17:22:42.652587+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-002"
+      ],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-007",
+            "EV-1-004"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-003",
+            "EV-1-007"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-002"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-04",
+          "domain": "application_code",
+          "description": "A code regression interrupted the application",
+          "status": "unresolved",
+          "supporting_evidence": [],
+          "contradicting_evidence": [],
+          "reasoning_summary": "Awaiting evidence",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 18,
+      "stage": "investigate",
+      "event": "H-04 contradicted · 0% to 0% · 0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.",
+      "timestamp": "2026-12-23T17:22:42.659585+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-004"
+      ],
+      "hypotheses": [
+        {
+          "id": "H-01",
+          "domain": "infrastructure_configuration",
+          "description": "A resource limit or runtime setting disrupted execution",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-007",
+            "EV-1-004"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-02",
+          "domain": "api_dependency",
+          "description": "An external endpoint failed or throttled requests",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-003",
+            "EV-1-007"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 2 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-03",
+          "domain": "data_pipeline",
+          "description": "An upstream execution or scheduling interruption stopped delivery",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-002"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        },
+        {
+          "id": "H-04",
+          "domain": "application_code",
+          "description": "A code regression interrupted the application",
+          "status": "contradicted",
+          "supporting_evidence": [],
+          "contradicting_evidence": [
+            "EV-1-004"
+          ],
+          "reasoning_summary": "0 distinct supporting sources, 0 mechanism matches, 0 observed failures, 1 contrary sources.",
+          "confidence": 0.0,
+          "origin": "playbook",
+          "mechanism": null,
+          "rationale": null,
+          "evidence_needed": [],
+          "revision_history": []
+        }
+      ],
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 19,
+      "stage": "diagnose",
+      "event": "Available sources exhausted",
+      "timestamp": "2026-12-23T17:22:42.663139+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 20,
+      "stage": "diagnose",
+      "event": "false_alarm · false_alarm · 95%",
+      "timestamp": "2026-12-23T17:22:42.668163+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-006",
+        "EV-1-005",
+        "EV-1-002",
+        "EV-1-003",
+        "EV-1-007",
+        "EV-1-004"
+      ],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 21,
+      "stage": "recommend",
+      "event": "Verify alert conditions · proposed only",
+      "timestamp": "2026-12-23T17:22:42.672055+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [
+        "EV-1-006",
+        "EV-1-005",
+        "EV-1-002",
+        "EV-1-003",
+        "EV-1-007",
+        "EV-1-004"
+      ],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    },
+    {
+      "sequence": 22,
+      "stage": "approval",
+      "event": "Awaiting human review · no changes applied",
+      "timestamp": "2026-12-23T17:22:42.684414+00:00",
+      "tool": null,
+      "parameters": null,
+      "evidence_refs": [],
+      "hypotheses": null,
+      "round": 1,
+      "detail": null
+    }
+  ],
+  "usage": {
+    "provider": "mock",
+    "model": "local-rules-v1",
+    "returned_model": null,
+    "prompt_version": "planner-1.0",
+    "temperature": null,
+    "seed": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": 6,
+    "rounds": 1,
+    "rounds_completed": 1,
+    "duration_ms": 110,
+    "external_services": [],
+    "limits": {
+      "seconds": 900.0,
+      "calls": 12,
+      "hypotheses": 4,
+      "rounds": 4,
+      "tokens": 4096,
+      "model_calls": 12,
+      "evidence_records": 200,
+      "evidence_bytes": 24000,
+      "model_timeout_seconds": 60.0
+    },
+    "stop_reason": "Available sources exhausted",
+    "playbook_version": "597c91b952f2",
+    "mode": "deterministic",
+    "model_calls": 0,
+    "fallback_count": 0
+  }
+}

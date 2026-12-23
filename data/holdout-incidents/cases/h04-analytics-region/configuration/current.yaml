@@ -1,0 +1,5 @@
+component: bq_writer
+provider: gcp
+service: bigquery
+region: us-central1
+dataset: logistics_prod

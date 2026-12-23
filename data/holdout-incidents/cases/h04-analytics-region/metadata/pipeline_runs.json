@@ -1,0 +1,4 @@
+[
+  {"timestamp": "2026-12-16T12:40:00Z", "component": "bq_writer", "status": "success"},
+  {"timestamp": "2026-12-16T13:02:00Z", "component": "bq_writer", "status": "failed", "reason": "bigquery region degraded in us-central1"}
+]

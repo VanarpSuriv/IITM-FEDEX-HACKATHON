@@ -1,5 +1,7 @@
-from typing import Literal, Annotated
+from typing import Annotated, Any, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
 from .config import Limits
 
 
@@ -78,11 +80,18 @@ class Hypothesis(Strict):
     id: str
     domain: str
     description: str
-    status: Literal["unresolved", "supported", "contradicted"] = "unresolved"
-    supporting_evidence: list[str] = []
-    contradicting_evidence: list[str] = []
+    status: Literal["unresolved", "supported", "contradicted", "abandoned"] = (
+        "unresolved"
+    )
+    supporting_evidence: list[str] = Field(default_factory=list)
+    contradicting_evidence: list[str] = Field(default_factory=list)
     reasoning_summary: str = "Awaiting evidence"
     confidence: Score = 0.0
+    origin: Literal["playbook", "model"] = "playbook"
+    mechanism: str | None = None
+    rationale: str | None = None
+    evidence_needed: list[str] = Field(default_factory=list)
+    revision_history: list[str] = Field(default_factory=list)
 
 
 class Claim(Strict):
@@ -125,9 +134,17 @@ class Diagnosis(Strict):
     affected_component: str
     causal_chain: list[Claim]
     confidence: Score
-    confidence_basis: str
+    confidence_basis: str = "heuristic"
     missing_evidence: list[str]
-    alternative_explanations: list[str]
+    alternative_explanations: list[str] = Field(default_factory=list)
+    outcome: Literal[
+        "strongly_supported", "probable", "inconclusive", "false_alarm"
+    ] = "inconclusive"
+    severity: Literal["critical", "high", "medium", "low", "none"] | None = None
+    domain: str | None = None
+    affected_components: list[str] = Field(default_factory=list)
+    causal_sequence: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
 
 
 class Target(Strict):
@@ -177,9 +194,10 @@ class Event(Strict):
     timestamp: str
     tool: str | None = None
     parameters: Query | None = None
-    evidence_refs: list[str] = []
+    evidence_refs: list[str] = Field(default_factory=list)
     hypotheses: list[Hypothesis] | None = None
-    round: int = 0
+    round: int | None = None
+    detail: dict[str, Any] | None = None
 
 
 class Audit(Strict):
@@ -199,11 +217,17 @@ class Usage(Strict):
     output_tokens: int | None = None
     tool_calls: int = 0
     rounds: int = 0
+    rounds_completed: int = 0
     duration_ms: int = 0
-    external_services: list[str] = []
+    external_services: list[str] = Field(default_factory=list)
     limits: Limits
-    stop_reason: str = ""
+    stop_reason: str | None = None
     playbook_version: str
+    mode: Literal["deterministic", "model_multi_round", "model_fallback"] = (
+        "deterministic"
+    )
+    model_calls: int = 0
+    fallback_count: int = 0
 
 
 class Package(Strict):

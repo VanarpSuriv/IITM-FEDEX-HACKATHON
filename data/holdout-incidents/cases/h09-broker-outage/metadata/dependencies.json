@@ -1,0 +1,4 @@
+[
+  {"from": "settlement_gateway", "to": "checkout_service"},
+  {"from": "checkout_service", "to": "order_confirmation"}
+]

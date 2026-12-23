@@ -1,13 +1,20 @@
-import csv, io, json, re, stat, zipfile
-from datetime import datetime, timezone
+import csv
+import io
+import json
+import re
+import stat
+import zipfile
+from datetime import UTC, datetime
+
 import yaml
+
+from .safety import INSTRUCTIONS, MASK, PEM, clean, redact
 from .schemas import Intake, Record
-from .safety import clean, redact, PEM, INSTRUCTIONS, MASK
 
 MAX_UPLOAD = 8 * 1024**2
 MAX_FILE = 2 * 1024**2
 MAX_TOTAL = 12 * 1024**2
-TYPES = "json jsonl csv yaml yml txt log md py ts js sql diff patch".split()
+TYPES = ["json", "jsonl", "csv", "yaml", "yml", "txt", "log", "md", "py", "ts", "js", "sql", "diff", "patch"]
 RULES = [
     ("dependencies", "dependenc|lineage|edges|topology"),
     ("history", "past.incident|history/|previous.incident"),
@@ -39,7 +46,28 @@ def classify(path):
     )
 
 
+def _read_bounded(z, info, remaining_total):
+    """Stream-decompress a ZIP entry up to the byte cap to defeat falsified headers."""
+    ratio_cap = max(1, info.compress_size) * 200
+    cap = min(MAX_FILE, remaining_total, ratio_cap)
+    if cap < 0:
+        raise ValueError("Archive exceeds decompression limits")
+    chunks = []
+    read_bytes = 0
+    with z.open(info, "r") as stream:
+        while True:
+            chunk = stream.read(min(65536, cap - read_bytes + 1))
+            if not chunk:
+                break
+            read_bytes += len(chunk)
+            if read_bytes > cap:
+                raise ValueError("Archive exceeds decompression limits")
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def unpack(raw):
+    """Safely extract text evidence files from an in-memory ZIP archive."""
     items = {}
     seen = set()
     total = 0
@@ -73,18 +101,24 @@ def unpack(raw):
             seen.add(path.casefold())
             if info.is_dir():
                 continue
-            total += info.file_size
-            if (
-                info.file_size > MAX_FILE
-                or total > MAX_TOTAL
-                or info.file_size > max(1, info.compress_size) * 200
-            ):
-                raise ValueError("Archive exceeds decompression limits")
-            if path.split(".")[-1].lower() not in TYPES and ".git/logs/" not in path:
+            filename = path.rsplit("/", 1)[-1]
+            ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+            if ext not in TYPES:
                 raise ValueError(
                     "Unsupported file type. Include only text evidence and Git log exports."
                 )
-            items[path] = z.read(info).decode("utf-8-sig")
+            if (
+                info.file_size > MAX_FILE
+                or total + info.file_size > MAX_TOTAL
+                or info.file_size > max(1, info.compress_size) * 200
+            ):
+                raise ValueError("Archive exceeds decompression limits")
+            try:
+                data = _read_bounded(z, info, MAX_TOTAL - total)
+            except zipfile.BadZipFile as exc:
+                raise ValueError("Archive exceeds decompression limits or failed integrity check") from exc
+            total += len(data)
+            items[path] = data.decode("utf-8-sig")
     return items
 
 
@@ -102,8 +136,8 @@ def timestamp(value):
     except ValueError:
         return None
     return (
-        (t if t.tzinfo else t.replace(tzinfo=timezone.utc))
-        .astimezone(timezone.utc)
+        (t if t.tzinfo else t.replace(tzinfo=UTC))
+        .astimezone(UTC)
         .isoformat()
     )
 
@@ -190,7 +224,18 @@ def parse(files):
     if not isinstance(meta, dict):
         raise ValueError("Invalid incident metadata")
     types = {}
-    for src in manifest.get("sources", []):
+    sources = manifest.get("sources", [])
+    if not isinstance(sources, list):
+        raise ValueError("Invalid manifest sources")
+    for src in sources:
+        if (
+            not isinstance(src, dict)
+            or not isinstance(src.get("path"), str)
+            or not src["path"].strip()
+            or not isinstance(src.get("kind"), str)
+            or not src["kind"].strip()
+        ):
+            raise ValueError("Invalid manifest source entry")
         path = src["path"]
         if path not in files:
             path = mf[: -len("manifest.json")] + path
@@ -224,7 +269,7 @@ def parse(files):
             if len(content) > 16000:
                 raise ValueError("Record too large. Split into smaller records.")
 
-            def first(keys):
+            def first(keys, row=row):
                 return next((row[k] for k in keys.split() if row.get(k)), None)
 
             comp = first("component service task job pipeline resource table")
@@ -232,7 +277,7 @@ def parse(files):
                 m = re.search(
                     r"\b(?:component|service|job|task)\s*[=:]\s*([\w.-]+)",
                     content,
-                    re.I,
+                    re.IGNORECASE,
                 )
                 if m:
                     comp = m[1]

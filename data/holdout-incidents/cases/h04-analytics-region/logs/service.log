@@ -1,0 +1,2 @@
+2026-12-16T13:02:00Z component=bq_writer ERROR gcp bigquery service unavailable in us-central1: quota exceeded and region mismatch on dataset logistics_prod
+2026-12-16T13:06:00Z component=bq_writer ERROR cloud storage staging bucket write returned regional outage error

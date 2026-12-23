@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T15:30:00Z", "component": "fulfillment_worker", "change": "Updated Kubernetes manifest memory limit from 4Gi to 512Mi and set concurrency env var to 16"}
+]

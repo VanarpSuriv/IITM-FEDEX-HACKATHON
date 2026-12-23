@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-23T17:23:36Z",
+  "passed": 15,
+  "total": 15,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": 1,
+      "name": "Required source files",
+      "passed": true,
+      "detail": "All 28 core source/build files present."
+    },
+    {
+      "id": 2,
+      "name": "README & one-command startup",
+      "passed": true,
+      "detail": "Root README.md and submission README.md document `python start.py`."
+    },
+    {
+      "id": 3,
+      "name": "Design document <= 4 pages",
+      "passed": true,
+      "detail": "3 page(s), 1382 words (Rendered to A4 PDF via msedge.exe).",
+      "extra": {
+        "pages": 3,
+        "words": 1382
+      }
+    },
+    {
+      "id": 4,
+      "name": "Demo guide",
+      "passed": true,
+      "detail": "submission/level-1/DEMO.md present."
+    },
+    {
+      "id": 5,
+      "name": "Usage declaration",
+      "passed": true,
+      "detail": "submission/level-1/USAGE.md present."
+    },
+    {
+      "id": 6,
+      "name": "Evaluation reports",
+      "passed": true,
+      "detail": "EVALUATION.md, evaluation-results.json, and holdout-results.json present."
+    },
+    {
+      "id": 7,
+      "name": "Required trace categories",
+      "passed": true,
+      "detail": "Statuses=['false_alarm', 'inconclusive', 'likely'], modes=['deterministic', 'model_multi_round'], count=7."
+    },
+    {
+      "id": 8,
+      "name": "Trace manifest references",
+      "passed": true,
+      "detail": "All 7 indexed trace triples exist and validate cleanly."
+    },
+    {
+      "id": 9,
+      "name": "Trace SHA-256 parity",
+      "passed": true,
+      "detail": "7/7 package SHA-256 digests match exact file bytes."
+    },
+    {
+      "id": 10,
+      "name": "Approval JSON/Markdown parity",
+      "passed": true,
+      "detail": "Matches 07-ingestion package (716ff25618c4...), changes_applied=False, proposed_not_applied."
+    },
+    {
+      "id": 11,
+      "name": "9-slide PPTX",
+      "passed": true,
+      "detail": "Valid 9-slide PPTX (1473158 B), all slides have text and speaker notes.",
+      "extra": {
+        "size_bytes": 1473158,
+        "slides": 9,
+        "empty_text_slides": [],
+        "empty_notes_slides": []
+      }
+    },
+    {
+      "id": 12,
+      "name": "Documentation links",
+      "passed": true,
+      "detail": "Checked 31 relative links; 0 missing."
+    },
+    {
+      "id": 13,
+      "name": "No exposed secrets",
+      "passed": true,
+      "detail": "Scanned 269 text files; 0 exposed secrets in submission or runtime code."
+    },
+    {
+      "id": 14,
+      "name": "Honest model reporting",
+      "passed": true,
+      "detail": "No false real-model completion claims (live h14 outcome=inconclusive, holdout live=skipped)."
+    },
+    {
+      "id": 15,
+      "name": "Read-only & no remediation execution",
+      "passed": true,
+      "detail": "All 12 tools read-only; 21 OpenAPI routes have 0 execution endpoints; Approval.changes_applied=False."
+    }
+  ]
+}

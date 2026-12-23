@@ -1,0 +1,3 @@
+2026-12-16T20:46:00Z component=search_sync INFO pipeline completed cleanly
+2026-12-16T20:52:00Z component=search_index INFO endpoint healthy, api healthy, no throttling, latency normal
+2026-12-16T20:55:00Z component=search_index INFO resources healthy, configuration unchanged, application healthy, no exceptions

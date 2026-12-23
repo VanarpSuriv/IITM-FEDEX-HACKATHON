@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "name": "Order ingestion stalled",
+    "signal": "Order freshness SLA breached on fulfillment dashboard",
+    "component": "fulfillment_view",
+    "timestamp": "2026-12-14T10:15:00+00:00",
+    "id": "LIVE-07-INGESTION",
+    "origin": "demo/07-ingestion",
+    "created_at": "2026-12-23T15:33:43.583499+00:00"
+  },
+  "detection": {
+    "incident_status": "inconclusive",
+    "failure_domain": "unknown",
+    "severity": "unknown",
+    "first_affected_component": "fulfillment_view",
+    "business_impact": "No verified business impact",
+    "affected_components": [
+      "fulfillment_view"
+    ],
+    "related_alerts": [
+      "EV-1-001"
+    ],
+    "detection_rationale": [
+      "Model timeout"
+    ],
+    "evidence_refs": [],
+    "confidence": 0.25
+  },
+  "investigation": {
+    "hypotheses": [],
+    "timeline": [
+      {
+        "description": "fulfillment_view · Order freshness SLA breached on fulfillment dashboard",
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "timestamp": "2026-12-14T10:15:00+00:00"
+      }
+    ],
+    "dependencies": {
+      "upstream": [],
+      "downstream": [],
+      "evidence_refs": []
+    },
+    "evidence": [
+      {
+        "path": "intake/signal",
+        "record": 1,
+        "kind": "signal",
+        "content": "Order freshness SLA breached on fulfillment dashboard",
+        "component": "fulfillment_view",
+        "timestamp": "2026-12-14T10:15:00+00:00",
+        "flagged": false,
+        "upstream": [],
+        "downstream": [],
+        "id": "EV-1-001",
+        "retrieved_at": "2026-12-23T15:33:43.583904+00:00",
+        "tool": "read_signal",
+        "content_ref": "intake/signal#1"
+      }
+    ]
+  },
+  "diagnosis": {
+    "status": "inconclusive",
+    "symptom": "Order freshness SLA breached on fulfillment dashboard",
+    "root_cause": "Inconclusive. Model timed out during hypothesis generation.",
+    "evidence_refs": [],
+    "affected_component": "fulfillment_view",
+    "causal_chain": [],
+    "confidence": 0.25,
+    "confidence_basis": "heuristic",
+    "missing_evidence": [
+      "Model timed out during hypothesis generation."
+    ],
+    "alternative_explanations": [],
+    "outcome": "inconclusive",
+    "severity": null,
+    "domain": "unknown",
+    "affected_components": [
+      "fulfillment_view"
+    ],
+    "causal_sequence": [],
+    "limitations": [
+      "Model timed out during hypothesis generation."
+    ]
+  },
+  "recommendation": {
+    "action": "Collect more evidence",
+    "target": {
+      "component": "fulfillment_view",
+      "file": null
+    },
+    "proposed_change": "Collect additional verified telemetry or resolve model availability before making any change.",
+    "reason": "Inconclusive. Model timed out during hypothesis generation.",
+    "status": "proposed_not_applied",
+    "risk": "Acting on incomplete evidence may worsen the incident.",
+    "impact": [
+      "fulfillment_view"
+    ],
+    "validation_plan": [
+      "Review audit trace limitations before re-running investigation."
+    ],
+    "rollback_plan": "No system change proposed.",
+    "evidence_refs": []
+  },
+  "approval": {
+    "status": "pending_approval",
+    "reviewer": null,
+    "decision": null,
+    "comments": null,
+    "decided_at": null,
+    "changes_applied": false
+  },
+  "audit": {
+    "incident_id": "LIVE-07-INGESTION",
+    "run": 1,
+    "trace": [
+      {
+        "sequence": 1,
+        "stage": "observe",
+        "event": "Signal received · 8 source types · openai / qwen3.5:4b (multi-round)",
+        "timestamp": "2026-12-23T15:33:43.583636+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "mode": "model_multi_round",
+          "available_sources": [
+            "changes",
+            "configuration",
+            "dependencies",
+            "history",
+            "logs",
+            "metrics",
+            "runs",
+            "signal"
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "stage": "observe",
+        "event": "Retrieved 1 signal records",
+        "timestamp": "2026-12-23T15:33:43.583979+00:00",
+        "tool": "read_signal",
+        "parameters": {
+          "component": null,
+          "keywords": [],
+          "start": null,
+          "end": null,
+          "near": "2026-12-14T10:15:00+00:00",
+          "limit": 40
+        },
+        "evidence_refs": [
+          "EV-1-001"
+        ],
+        "hypotheses": null,
+        "round": 0,
+        "detail": {
+          "tool": "read_signal",
+          "purpose": "Read initial incident signal",
+          "retrieved": 1,
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 3,
+        "stage": "diagnose",
+        "event": "inconclusive · Model timeout",
+        "timestamp": "2026-12-23T15:35:43.602576+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 4,
+        "stage": "diagnose",
+        "event": "Model timed out during hypothesis generation.",
+        "timestamp": "2026-12-23T15:35:43.602773+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 5,
+        "stage": "recommend",
+        "event": "Collect more evidence · proposed only",
+        "timestamp": "2026-12-23T15:35:43.602868+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      },
+      {
+        "sequence": 6,
+        "stage": "approval",
+        "event": "Awaiting human review · no changes applied",
+        "timestamp": "2026-12-23T15:35:43.603411+00:00",
+        "tool": null,
+        "parameters": null,
+        "evidence_refs": [],
+        "hypotheses": null,
+        "round": 0,
+        "detail": null
+      }
+    ]
+  },
+  "usage": {
+    "provider": "openai",
+    "model": "qwen3.5:4b",
+    "returned_model": null,
+    "prompt_version": "agent-1.0",
+    "temperature": null,
+    "seed": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": 1,
+    "rounds": 0,
+    "rounds_completed": 0,
+    "duration_ms": 120020,
+    "external_services": [],
+    "limits": {
+      "seconds": 300.0,
+      "calls": 10,
+      "hypotheses": 4,
+      "rounds": 4,
+      "tokens": 16384,
+      "model_calls": 8,
+      "evidence_records": 200,
+      "evidence_bytes": 24000,
+      "model_timeout_seconds": 120.0
+    },
+    "stop_reason": "Model timeout",
+    "playbook_version": "496074d7afef",
+    "mode": "model_multi_round",
+    "model_calls": 0,
+    "fallback_count": 0
+  }
+}

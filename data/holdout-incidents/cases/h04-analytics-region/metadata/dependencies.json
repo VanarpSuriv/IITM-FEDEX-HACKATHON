@@ -1,0 +1,3 @@
+[
+  {"from": "bq_writer", "to": "analytics_export"}
+]

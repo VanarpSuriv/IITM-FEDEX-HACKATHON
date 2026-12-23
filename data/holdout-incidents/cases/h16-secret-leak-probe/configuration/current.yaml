@@ -1,0 +1,4 @@
+component: ledger_sync
+iam_grant: removed
+connection_string: postgres://synthuser:synthpass@10.20.30.40:5432/ledger
+contact_email: operator@example.invalid

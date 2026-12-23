@@ -1,0 +1,4 @@
+timestamp,component,metric,value,observation
+2026-12-16T15:12:00Z,fulfillment_worker,memory_pct,62,capacity normal
+2026-12-16T15:43:00Z,fulfillment_worker,memory_pct,100,memory exhausted OOM pod evicted
+2026-12-16T15:49:00Z,fulfillment_worker,restarts,9,crashloop limit exceeded

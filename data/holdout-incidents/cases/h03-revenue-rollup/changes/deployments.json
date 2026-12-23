@@ -1,0 +1,3 @@
+[
+  {"timestamp": "2026-12-16T11:25:00Z", "component": "revenue_sql", "change": "Removed NULLIF guard from division expression in revenue_rollup.sql"}
+]

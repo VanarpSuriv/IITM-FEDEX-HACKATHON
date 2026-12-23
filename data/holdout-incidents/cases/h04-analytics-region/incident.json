@@ -1,0 +1,6 @@
+{
+  "name": "Warehouse export stalled in us-central1",
+  "signal": "Analytics export delayed with repeated BigQuery errors",
+  "component": "analytics_export",
+  "timestamp": "2026-12-16T13:15:00Z"
+}

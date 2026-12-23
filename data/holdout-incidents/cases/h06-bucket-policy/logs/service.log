@@ -1,0 +1,2 @@
+2026-12-16T14:20:00Z component=archive_export INFO access granted for prefix exports/2026-12-15
+2026-12-16T14:44:00Z component=archive_export ERROR HTTP 403 forbidden: permission denied, missing permission objectViewer grant revoked on bucket
